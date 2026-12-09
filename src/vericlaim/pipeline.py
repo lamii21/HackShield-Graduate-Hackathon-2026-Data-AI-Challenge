@@ -18,7 +18,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from . import __version__, arbiter, config, consistency, contract, fraud, letter
+from . import __version__, arbiter, config, consistency, contract, fraud, letter, router
 from .agents import document_agent, form_agent, image_agent
 from .contract import ClauseRetriever, default_retriever
 from .intake import IntakeError, normalise, validate
@@ -30,7 +30,6 @@ from .schemas import (
     EvidenceStore,
     PipelineError,
     StageTrace,
-    dominant_state,
 )
 
 SPECIALISTS = {
@@ -84,10 +83,11 @@ def _run_agent(name: str, fn, claim) -> AgentResult:
 
 
 def _failed_decision(claim_id: str, rule: str, errors: list[PipelineError]) -> Decision:
+    decision, route = router.outcome(rule)
     return Decision(
         claim_id=claim_id,
-        decision="undetermined",
-        route="human_review",
+        decision=decision,
+        route=route,
         fraud_score=0.0,
         fraud_risk="unknown",
         confidence=0.0,
@@ -96,33 +96,6 @@ def _failed_decision(claim_id: str, rule: str, errors: list[PipelineError]) -> D
         + " ".join(e.message for e in errors),
         rule=rule,
     )
-
-
-def _finalize(decision: Decision, upstream: list[PipelineError]) -> tuple[Decision, bool]:
-    """Merge upstream errors, apply the safety rule and set the named state.
-
-    Safety rule: never decide automatically when a stage reported a failure; the
-    decision is kept as a proposal for a human. Any non-automatic route without a
-    more severe error gets the ``needs_human_review`` state.
-
-    Returns:
-        The decision and whether the safety rule downgraded its route.
-    """
-    decision.errors = upstream + decision.errors
-    downgraded = decision.route == "automatic" and bool(upstream)
-    if downgraded:
-        decision.route = "human_review"
-        decision.needs_human_review = True
-        decision.explanation += (
-            " Proposition a confirmer par un gestionnaire : "
-            + "; ".join(f"{e.state.value} ({e.source_ref or e.stage})" for e in upstream)
-            + "."
-        )
-    state = dominant_state(decision.errors)
-    if state == "ok" and decision.route != "automatic":
-        state = ErrorState.NEEDS_HUMAN_REVIEW
-    decision.state = state
-    return decision, downgraded
 
 
 def _finish(
@@ -171,7 +144,7 @@ def process(raw: dict[str, Any], retriever: ClauseRetriever | None = None) -> di
                 errors=[exc.error],
             )
         )
-        decision, _ = _finalize(
+        decision, _ = router.finalize(
             _failed_decision(trace.claim_id, "R0-invalid-input", [exc.error]), [exc.error]
         )
         return _finish(trace, decision, None, t_start)
@@ -218,7 +191,7 @@ def process(raw: dict[str, Any], retriever: ClauseRetriever | None = None) -> di
         trace.stages.append(
             StageTrace(stage="evidence_store", status="error", duration_ms=_ms(t0), errors=[err])
         )
-        decision, _ = _finalize(
+        decision, _ = router.finalize(
             _failed_decision(claim.claim_id, "R0-evidence-store-rejected", [err]), errors + [err]
         )
         return _finish(trace, decision, None, t_start)
@@ -301,19 +274,14 @@ def process(raw: dict[str, Any], retriever: ClauseRetriever | None = None) -> di
 
     # 7. Routing safety rule and named state.
     t0 = time.perf_counter()
-    route_before = decision.route
-    decision, downgraded = _finalize(decision, errors)
+    decision, routing = router.finalize(decision, errors)
     trace.stages.append(
         StageTrace(
             stage="routing",
-            status="warning" if downgraded else "ok",
+            status="warning" if routing.downgraded else "ok",
             duration_ms=_ms(t0),
             input_refs=["decision"],
-            details={
-                "route_before": route_before,
-                "route": decision.route,
-                "state": getattr(decision.state, "value", decision.state),
-            },
+            details={"route_before": routing.route_before, "route": routing.route, "state": routing.state},
         )
     )
     return _finish(trace, decision, store, t_start)

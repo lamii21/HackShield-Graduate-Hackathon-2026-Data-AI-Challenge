@@ -1,0 +1,127 @@
+"""3-level citation validator and routing rules."""
+
+import inspect
+import re
+
+import pytest
+
+from vericlaim import arbiter, citations, contract, pipeline, router
+from vericlaim.contract import default_retriever
+from vericlaim.schemas import Decision, ErrorState, Evidence, EvidenceStore, PipelineError, Statement
+
+
+def _decision(statements, route="automatic"):
+    return Decision(
+        claim_id="CLM-T",
+        decision="covered" if route == "automatic" else "undetermined",
+        route=route,
+        fraud_score=0.0,
+        fraud_risk="low",
+        confidence=0.9,
+        needs_human_review=route != "automatic",
+        explanation=" ".join(s.text for s in statements),
+        statements=statements,
+    )
+
+
+STORE = EvidenceStore(
+    claim_id="CLM-T",
+    evidences=[
+        Evidence(
+            evidence_id="ev-pdf-amount",
+            source_type="pdf",
+            claim="Total 1850 EUR",
+            confidence=0.9,
+            attributes={"field": "estimate_amount", "amount_eur": 1850.0, "extraction": {"label": "Total"}},
+        ),
+        Evidence(
+            evidence_id="ev-form-empty",
+            source_type="form",
+            claim="no value",
+            confidence=0.9,
+            attributes={"field": "note", "extraction": {"raw": "x"}},
+        ),
+    ],
+)
+CLAUSES = {"C-01", "C-05"}
+
+
+@pytest.mark.parametrize(
+    ("text", "cites", "level"),
+    [
+        ("Montant 1850 EUR.", ["ev-pdf-amount", "C-05"], None),
+        ("Montant 1850 EUR.", ["ev-pdf-missing"], 1),
+        ("Montant 1850 EUR.", ["C-99"], 2),
+        ("Montant 2000 EUR.", ["ev-pdf-amount"], 3),
+        ("Une phrase quelconque.", ["ev-form-empty"], 3),  # no value -> cannot support
+    ],
+)
+def test_each_level_of_the_validator(text, cites, level):
+    checks = citations.check_citations(_decision([Statement(text=text, citations=cites)]), STORE, CLAUSES)
+    failed = [c.level_failed for c in checks if c.level_failed is not None]
+    assert (failed[0] if failed else None) == level
+
+
+def test_nested_metadata_is_not_support():
+    assert citations.support_values(STORE.get("ev-pdf-amount")) == ["1850"]
+
+
+def test_invalid_citations_are_zero_in_accepted_decisions(results):
+    reports = [r["decision"].citation_report for r in results.values()]
+    summary = citations.summarize(reports)
+    assert summary["citations"] > 0 and summary["valid_rate"] == 1.0
+    assert summary["failed_l1"] == summary["failed_l2"] == summary["failed_l3"] == 0
+
+
+def test_rejection_stays_visible_in_decision_and_trace(results):
+    store = results["CLM-SYN-001"]["evidence_store"]
+    retriever = default_retriever()
+
+    def unsupported(s, clauses):
+        return _decision(
+            [Statement(text="Montant de 99999 EUR.", citations=["ev-pdf-repair-estimate-amount"])]
+        )
+
+    clauses = contract.retrieve(store, retriever)
+    decision, rejected, attempts = arbiter.arbitrate(store, clauses, retriever.ids(), generator=unsupported)
+    assert decision.rule == "R0-citation-fallback" and decision.state == ErrorState.CITATION_INVALID
+    assert decision.citations == [] and decision.route == "human_review"
+    assert len(rejected) == attempts == 2 and all("L3" in e.message for e in rejected)
+    assert decision.errors == rejected
+
+
+def test_every_arbiter_rule_has_a_route():
+    src = inspect.getsource(arbiter) + inspect.getsource(pipeline)
+    used = set(re.findall(r'"(R\d-[a-z-]+)"', src))
+    assert used and used <= set(router.ROUTING_TABLE)
+
+
+def test_routing_table_matches_the_contract_logic():
+    assert router.outcome("R2-exclusion") == ("not_covered", "automatic")  # C-02
+    assert router.outcome("R4-missing-evidence") == ("undetermined", "human_review")  # C-03
+    assert router.outcome("R5-fraud-review") == ("undetermined", "fraud_review")  # C-04, never "fraud"
+    assert router.outcome("R7-covered") == ("covered", "automatic")  # C-01 + C-05
+    assert all(d != "covered" or r == "automatic" for d, r in router.ROUTING_TABLE.values())
+
+
+def test_safety_rule_downgrades_automatic_decision_after_upstream_error():
+    d = _decision([Statement(text="Montant 1850 EUR.", citations=["ev-pdf-amount"])])
+    err = PipelineError(
+        stage="image_agent", state=ErrorState.LOW_QUALITY, message="blurry", source_ref="a.jpg"
+    )
+    out, info = router.finalize(d, [err])
+    assert info.downgraded and info.route_before == "automatic" and out.route == "human_review"
+    assert out.needs_human_review and out.state == ErrorState.LOW_QUALITY
+    assert "low_quality (a.jpg)" in out.explanation
+
+
+def test_non_automatic_route_without_error_is_needs_human_review():
+    d = _decision([Statement(text="x", citations=["C-01"])], route="fraud_review")
+    out, info = router.finalize(d, [])
+    assert not info.downgraded and out.route == "fraud_review"
+    assert out.state == ErrorState.NEEDS_HUMAN_REVIEW
+
+
+def test_clean_automatic_decision_stays_ok():
+    out, info = router.finalize(_decision([Statement(text="x", citations=["C-01"])]), [])
+    assert out.route == "automatic" and out.state == "ok" and info.state == "ok"
