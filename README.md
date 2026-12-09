@@ -63,14 +63,14 @@ Dossier ─► Intake + validation (Pydantic) ─► Orchestrateur déterministe
 
 | Module | Rôle |
 |---|---|
-| `src/vericlaim/schemas.py` | Contrats de données : EvidenceStore (identique au schéma officiel), décisions, états d'erreur |
+| `src/vericlaim/schemas.py` | Contrats de données : EvidenceStore (champs officiels + détails structurés de fraude et de cohérence), clauses récupérées, décisions (règle, état, rapport de citations), traces typées |
 | `src/vericlaim/intake.py` | Chargement des deux formats de dossier, normalisation, validation |
 | `src/vericlaim/agents/` | Agents formulaire, document (.txt/.pdf), image (base colorimétrique ou YOLO VehiDE) |
-| `src/vericlaim/contract.py` | Découpage du contrat par clause + recherche BM25 |
+| `src/vericlaim/contract.py` | Découpage du contrat par clause, requêtes par thème de décision (BM25) exécutées avant l'arbitre |
 | `src/vericlaim/fraud.py` | Signaux de fraude explicables, score noisy-OR borné dans [0, 1] |
 | `src/vericlaim/consistency.py` | Contradictions entre modalités : consistent / ambiguous / inconsistent |
-| `src/vericlaim/arbiter.py` | Arbitre aveugle, règles de priorité, validateur de citations |
-| `src/vericlaim/pipeline.py` | Orchestrateur, parallélisme des agents, traces, chronométrage |
+| `src/vericlaim/arbiter.py` | Arbitre aveugle `decide(store, clauses)`, règles de priorité R1 à R7, validateur de citations à 3 niveaux |
+| `src/vericlaim/pipeline.py` | Orchestrateur, parallélisme des agents, état nommé de chaque décision, trace typée par dossier |
 | `src/vericlaim/eval/` | Banc d'évaluation et générateur de perturbations |
 | `app/streamlit_app.py` | Démonstration |
 
