@@ -31,3 +31,5 @@ models/
 runs/
 mlruns/
 .DS_Store
+# Reviewer decisions recorded from the demo (local)
+results/reviews/
