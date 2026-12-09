@@ -18,7 +18,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .. import config
+from .. import config, history
 from ..schemas import AgentResult, Attachment, ClaimFile, ErrorState, Evidence, PipelineError
 from .ids import unique_slugs
 
@@ -167,6 +167,8 @@ def _analyse(att: Attachment, img_slug: str, detector) -> AgentResult:
         return res
 
     dets = detector.detect(img)
+    fingerprint = history.pixel_sha(img)
+    photo_hash = history.dhash(img)
     sev = severity_from(dets)
     damaged = bool(dets)
     conf = max((d.confidence for d in dets), default=0.8)
@@ -196,6 +198,8 @@ def _analyse(att: Attachment, img_slug: str, detector) -> AgentResult:
                     for d in dets
                 ],
                 "backend": detector.name,
+                "pixel_sha": fingerprint,
+                "dhash": photo_hash,
             },
         )
     )
@@ -213,9 +217,35 @@ def run(claim: ClaimFile) -> AgentResult:
     """
     detector = get_detector()
     images = [a for a in claim.attachments if a.kind == "image" and a.exists]
-    out = AgentResult(agent="image_agent", input_refs=[a.ref for a in images], backend=detector.name)
+    refs = [a.ref for a in images] + (["history:image-index"] if images else [])
+    out = AgentResult(agent="image_agent", input_refs=refs, backend=detector.name)
     for att, img_slug in zip(images, unique_slugs([a.path for a in images]), strict=True):
         r = _analyse(att, img_slug, detector)
         out.evidences += r.evidences
         out.errors += r.errors
+    out.evidences += [d for ev in list(out.evidences) if (d := duplicate_evidence(ev, claim)) is not None]
     return out
+
+
+def duplicate_evidence(photo: Evidence, claim: ClaimFile) -> Evidence | None:
+    """Evidence that the exact same photo was already sent with an earlier claim, if any."""
+    matches = history.earlier_reuse(photo.attributes["pixel_sha"], claim.claim_id, claim.incident.date)
+    if not matches:
+        return None
+    match = matches[0]
+    return Evidence(
+        evidence_id=f"{photo.evidence_id}-history",
+        source_type="image",
+        source_ref=f"history:{match.claim_id}/{match.ref}",
+        claim=f"La photo {photo.source_ref} (empreinte {photo.attributes['pixel_sha']}) est identique a une "
+        f"photo du dossier {match.claim_id} du {match.incident_date.isoformat()}.",
+        confidence=1.0,
+        attributes={
+            "field": "image_duplicate",
+            "pixel_sha": photo.attributes["pixel_sha"],
+            "photo_evidence_id": photo.evidence_id,
+            "matched_claim_id": match.claim_id,
+            "matched_ref": match.ref,
+            "matched_incident_date": match.incident_date.isoformat(),
+        },
+    )

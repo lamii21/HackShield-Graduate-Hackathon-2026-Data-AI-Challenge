@@ -74,6 +74,11 @@ AMOUNT_MISMATCH_RATIO = 1.5
 NEW_POLICY_DAYS = 180
 LATE_REPORT_DAYS = 30
 
+# Claim history for the duplicate-photo check (C-04, "available history"). Only claims dated
+# strictly before the current one are compared. CLM-DEMO-001 is a demonstration copy of CLM-SYN-001.
+HISTORY_SOURCES = [SYNTHETIC_DIR / "claims.json"]
+HISTORY_EXCLUDE = {"CLM-DEMO-001"}
+
 # Arbiter: below this confidence on a key evidence, route to a human.
 MIN_KEY_EVIDENCE_CONFIDENCE = 0.6
 

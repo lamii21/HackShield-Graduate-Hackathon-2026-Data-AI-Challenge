@@ -144,23 +144,41 @@
             "area_ratio": 0.0222
           }
         ],
-        "backend": "heuristic-colour-v1"
+        "backend": "heuristic-colour-v1",
+        "pixel_sha": "e8fdea70d314cab8",
+        "dhash": "0661960f3b33b245"
+      }
+    },
+    {
+      "evidence_id": "ev-image-damage-left-side-history",
+      "source_type": "image",
+      "source_ref": "history:CLM-SYN-001/../sample-claim/damage-left-side.svg",
+      "claim": "La photo ../sample-claim/damage-left-side.svg (empreinte e8fdea70d314cab8) est identique a une photo du dossier CLM-SYN-001 du 2026-11-17.",
+      "confidence": 1.0,
+      "attributes": {
+        "field": "image_duplicate",
+        "pixel_sha": "e8fdea70d314cab8",
+        "photo_evidence_id": "ev-image-damage-left-side",
+        "matched_claim_id": "CLM-SYN-001",
+        "matched_ref": "../sample-claim/damage-left-side.svg",
+        "matched_incident_date": "2026-11-17"
       }
     }
   ],
   "fraud": {
-    "score": 0.6519,
+    "score": 0.7738,
     "signals": [
       "estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25).",
       "amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3).",
       "severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'.",
-      "recent_policy: Incident 177 jours apres la souscription."
+      "recent_policy: Incident 177 jours apres la souscription.",
+      "duplicate_image: Photo (empreinte e8fdea70d314cab8) deja fournie avec le dossier CLM-SYN-001 du 2026-11-17."
     ],
     "details": [
       {
         "code": "estimate_before_incident",
         "weight": 0.35,
-        "contribution": 0.1874,
+        "contribution": 0.1219,
         "material": true,
         "reason": "Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25).",
         "evidence_ids": [
@@ -171,7 +189,7 @@
       {
         "code": "amount_mismatch",
         "weight": 0.3,
-        "contribution": 0.1491,
+        "contribution": 0.097,
         "material": true,
         "reason": "Montant declare 9800 EUR vs devis 1850 EUR (x5.3).",
         "evidence_ids": [
@@ -182,7 +200,7 @@
       {
         "code": "severity_mismatch",
         "weight": 0.15,
-        "contribution": 0.0614,
+        "contribution": 0.04,
         "material": false,
         "reason": "Gravite declaree 'severe', gravite observee 'moderate'.",
         "evidence_ids": [
@@ -193,11 +211,22 @@
       {
         "code": "recent_policy",
         "weight": 0.1,
-        "contribution": 0.0386,
+        "contribution": 0.0252,
         "material": false,
         "reason": "Incident 177 jours apres la souscription.",
         "evidence_ids": [
           "ev-policy-period"
+        ]
+      },
+      {
+        "code": "duplicate_image",
+        "weight": 0.35,
+        "contribution": 0.1219,
+        "material": true,
+        "reason": "Photo (empreinte e8fdea70d314cab8) deja fournie avec le dossier CLM-SYN-001 du 2026-11-17.",
+        "evidence_ids": [
+          "ev-image-damage-left-side-history",
+          "ev-image-damage-left-side"
         ]
       }
     ],
@@ -208,7 +237,8 @@
     "issues": [
       "estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25). [ev-pdf-repair-estimate-date, ev-form-incident-date]",
       "amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3). [ev-form-declared-amount, ev-pdf-repair-estimate-amount]",
-      "severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'. [ev-form-description, ev-image-damage-left-side]"
+      "severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'. [ev-form-description, ev-image-damage-left-side]",
+      "duplicate_image: Photo (empreinte e8fdea70d314cab8) deja fournie avec le dossier CLM-SYN-001 du 2026-11-17. [ev-image-damage-left-side-history, ev-image-damage-left-side]"
     ],
     "details": [
       {
@@ -235,6 +265,15 @@
         "description": "Gravite declaree 'severe', gravite observee 'moderate'.",
         "evidence_ids": [
           "ev-form-description",
+          "ev-image-damage-left-side"
+        ]
+      },
+      {
+        "code": "duplicate_image",
+        "severity": "material",
+        "description": "Photo (empreinte e8fdea70d314cab8) deja fournie avec le dossier CLM-SYN-001 du 2026-11-17.",
+        "evidence_ids": [
+          "ev-image-damage-left-side-history",
           "ev-image-damage-left-side"
         ]
       }

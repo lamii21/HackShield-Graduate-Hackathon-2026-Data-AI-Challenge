@@ -7,8 +7,8 @@
     "required_citation_recall": 1.0,
     "human_review_rate": 0.5,
     "invalid_citation_rate": 0.0,
-    "latency_ms_mean": 45.1,
-    "latency_ms_p95": 109.48,
+    "latency_ms_mean": 458.15,
+    "latency_ms_p95": 1695.0,
     "estimated_cost_eur_per_claim": 0.0
   },
   "perturbations": {
@@ -167,8 +167,8 @@
       }
     },
     "held_out_outcome_accuracy": null,
-    "latency_ms_mean": 103.84,
-    "latency_ms_p95": 119.62,
+    "latency_ms_mean": 85.68,
+    "latency_ms_p95": 178.5,
     "estimated_cost_eur_per_claim": 0.0
   },
   "test": {
@@ -430,8 +430,8 @@
       }
     },
     "held_out_outcome_accuracy": 0.5522,
-    "latency_ms_mean": 68.77,
-    "latency_ms_p95": 129.39,
+    "latency_ms_mean": 83.82,
+    "latency_ms_p95": 165.42,
     "estimated_cost_eur_per_claim": 0.0
   },
   "protocol": {

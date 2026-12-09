@@ -146,7 +146,9 @@
             "area_ratio": 0.0222
           }
         ],
-        "backend": "heuristic-colour-v1"
+        "backend": "heuristic-colour-v1",
+        "pixel_sha": "e8fdea70d314cab8",
+        "dhash": "0661960f3b33b245"
       }
     }
   ],

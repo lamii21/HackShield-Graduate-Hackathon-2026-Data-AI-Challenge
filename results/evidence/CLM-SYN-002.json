@@ -100,7 +100,9 @@
         "damage_detected": false,
         "severity": "none",
         "detections": [],
-        "backend": "heuristic-colour-v1"
+        "backend": "heuristic-colour-v1",
+        "pixel_sha": "4cba7284ab34a79e",
+        "dhash": "708e960f33330e70"
       }
     }
   ],

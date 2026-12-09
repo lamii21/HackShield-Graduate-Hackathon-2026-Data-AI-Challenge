@@ -145,6 +145,23 @@ def compute_signals(store: EvidenceStore) -> list[FraudSignal]:
                 evidence_ids=[rep.evidence_id],
             )
         )
+
+    # 7. Photo already sent with an earlier claim (material contradiction with the history, C-04).
+    duplicates = store.find("image_duplicate")
+    if duplicates:
+        first = duplicates[0].attributes
+        signals.append(
+            FraudSignal(
+                code="duplicate_image",
+                weight=0.35,
+                material=True,
+                reason=f"Photo (empreinte {first['pixel_sha']}) deja fournie avec le dossier "
+                f"{first['matched_claim_id']} du {first['matched_incident_date']}.",
+                evidence_ids=[
+                    i for d in duplicates for i in (d.evidence_id, d.attributes["photo_evidence_id"])
+                ],
+            )
+        )
     return signals
 
 

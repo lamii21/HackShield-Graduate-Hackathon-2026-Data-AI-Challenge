@@ -37,7 +37,7 @@ Découpage : le fichier d'annotations `val` officiel de VehiDE sert de **split d
 |---|---|---|---|---|
 | CLM-SYN-001 | covered (1550 EUR) | automatic | low (0.00) | C-01, C-05 |
 | CLM-SYN-002 | undetermined | human_review | unknown | C-03 |
-| CLM-SYN-003 | undetermined | fraud_review | high (0.65) | C-01, C-04 |
+| CLM-SYN-003 | undetermined | fraud_review | high (0.77) | C-01, C-04 |
 | CLM-SYN-004 | not_covered | automatic | low (0.00) | C-02 |
 
 5 perturbations (devis supprimé, devis illisible, devis antidaté, fichier absent, dossier mal formé) : toutes gérées avec un état d'erreur explicite. Détails : `results/metrics.json`, `results/official-cases.json`, `results/perturbations.json`, exemple de sortie : `results/example-decision.json`.
@@ -86,6 +86,7 @@ Dossier ─► Intake + validation (Pydantic) ─► Orchestrateur déterministe
 | `src/vericlaim/agents/` | Agents formulaire, document (.txt/.pdf), image (base colorimétrique ou YOLO VehiDE) |
 | `src/vericlaim/contract.py` | Découpage du contrat par clause, requêtes par thème de décision (BM25) exécutées avant l'arbitre |
 | `src/vericlaim/fraud.py` | Signaux de fraude explicables, score noisy-OR borné dans [0, 1] |
+| `src/vericlaim/history.py` | Historique des dossiers : empreintes des photos des dossiers antérieurs (signal « photo déjà fournie ») |
 | `src/vericlaim/consistency.py` | Contradictions entre modalités : consistent / ambiguous / inconsistent |
 | `src/vericlaim/arbiter.py` | Arbitre aveugle `decide(store, clauses)`, règles de priorité R1 à R7, validateur de citations à 3 niveaux |
 | `src/vericlaim/pipeline.py` | Orchestrateur, parallélisme des agents, état nommé de chaque décision, trace typée par dossier |
