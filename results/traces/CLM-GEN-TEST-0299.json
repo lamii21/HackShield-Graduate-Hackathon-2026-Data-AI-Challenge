@@ -1,7 +1,7 @@
 {
   "claim_id": "CLM-GEN-TEST-0299",
-  "run_id": "d92725136fe2",
-  "started_at": "2026-12-09T16:49:31.652617Z",
+  "run_id": "9f868d5a66e1",
+  "started_at": "2026-12-09T18:40:30.360133Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
@@ -22,7 +22,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 2.99,
+      "duration_ms": 0.93,
       "input_refs": [
         "claims.json",
         "files/CLM-GEN-TEST-0299/photo-front.svg",
@@ -38,7 +38,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.37,
+      "duration_ms": 0.17,
       "input_refs": [
         "claims.json",
         "policy:POL-GEN-TEST-0299"
@@ -63,7 +63,7 @@
     {
       "stage": "document_agent",
       "status": "error",
-      "duration_ms": 4.99,
+      "duration_ms": 2.24,
       "input_refs": [
         "files/CLM-GEN-TEST-0299/repair-estimate.pdf"
       ],
@@ -88,7 +88,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 242.27,
+      "duration_ms": 94.08,
       "input_refs": [
         "files/CLM-GEN-TEST-0299/photo-front.svg",
         "files/CLM-GEN-TEST-0299/photo-side.svg",
@@ -110,7 +110,7 @@
     {
       "stage": "evidence_store",
       "status": "ok",
-      "duration_ms": 0.09,
+      "duration_ms": 0.03,
       "input_refs": [],
       "output_refs": [
         "ev-form-incident-date",
@@ -134,7 +134,7 @@
     {
       "stage": "fraud_aggregator",
       "status": "ok",
-      "duration_ms": 0.69,
+      "duration_ms": 0.17,
       "input_refs": [
         "evidence_store"
       ],
@@ -150,7 +150,7 @@
     {
       "stage": "consistency_auditor",
       "status": "ok",
-      "duration_ms": 0.04,
+      "duration_ms": 0.01,
       "input_refs": [
         "evidence_store"
       ],
@@ -165,7 +165,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 3.15,
+      "duration_ms": 0.72,
       "input_refs": [
         "evidence_store"
       ],
@@ -228,7 +228,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.28,
+      "duration_ms": 0.1,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -252,7 +252,7 @@
     {
       "stage": "routing",
       "status": "ok",
-      "duration_ms": 0.04,
+      "duration_ms": 0.02,
       "input_refs": [
         "decision"
       ],
@@ -268,7 +268,7 @@
     {
       "stage": "letter_writer",
       "status": "ok",
-      "duration_ms": 0.02,
+      "duration_ms": 0.01,
       "input_refs": [
         "decision"
       ],
@@ -333,5 +333,5 @@
     },
     "review": null
   },
-  "total_ms": 253.06
+  "total_ms": 97.28
 }

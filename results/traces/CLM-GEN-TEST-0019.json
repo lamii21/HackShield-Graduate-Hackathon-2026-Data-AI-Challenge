@@ -1,7 +1,7 @@
 {
   "claim_id": "CLM-GEN-TEST-0019",
-  "run_id": "7123567c5a12",
-  "started_at": "2026-12-09T16:49:29.975684Z",
+  "run_id": "16b35cdbbb79",
+  "started_at": "2026-12-09T18:40:28.675332Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
@@ -22,7 +22,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 3.36,
+      "duration_ms": 4.8,
       "input_refs": [
         "claims.json",
         "files/CLM-GEN-TEST-0019/photo-front.svg",
@@ -38,7 +38,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.45,
+      "duration_ms": 0.83,
       "input_refs": [
         "claims.json",
         "policy:POL-GEN-TEST-0019"
@@ -63,7 +63,7 @@
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 2.53,
+      "duration_ms": 3.62,
       "input_refs": [
         "files/CLM-GEN-TEST-0019/repair-estimate.txt"
       ],
@@ -82,7 +82,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 243.99,
+      "duration_ms": 259.72,
       "input_refs": [
         "files/CLM-GEN-TEST-0019/photo-front.svg",
         "files/CLM-GEN-TEST-0019/photo-side.svg",
@@ -129,7 +129,7 @@
     {
       "stage": "fraud_aggregator",
       "status": "ok",
-      "duration_ms": 0.3,
+      "duration_ms": 0.32,
       "input_refs": [
         "evidence_store"
       ],
@@ -245,7 +245,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.18,
+      "duration_ms": 0.19,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -372,5 +372,5 @@
     },
     "review": null
   },
-  "total_ms": 251.66
+  "total_ms": 270.4
 }

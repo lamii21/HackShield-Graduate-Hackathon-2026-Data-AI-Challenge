@@ -146,6 +146,11 @@ def test_bench_metrics_on_small_split(small_splits):
     assert m["citations"]["cited"] > 0 and m["citations"]["exist_rate"] == 1.0
     assert m["citations"]["support_rate"] == 1.0  # delivered decisions only; rejections counted apart
     assert "arbiter" in m["stage_latency_ms_mean"]
+    # Review rate = what the scenario mix imposes + the pipeline's unneeded reviews (+ missed reviews).
+    expected_auto = [r for r in rows if r["expected_route"] == "automatic"]
+    assert m["expected_automatic_n"] == len(expected_auto)
+    assert m["expected_review_n"] == m["n"] - len(expected_auto)
+    assert m["unneeded_review_n"] == sum(r["route"] != "automatic" for r in expected_auto)
 
 
 def test_first_wrong_stage_order():

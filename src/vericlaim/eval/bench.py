@@ -350,6 +350,15 @@ def split_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "automatic_precision": _rate(sum(r["outcome_ok"] for r in auto), len(auto)),
         "wrong_automatic_decisions": [r["claim_id"] for r in auto if not r["outcome_ok"]],
         "human_review_rate": _rate(n - len(auto), n),
+        # How much of that rate the scenario mix imposes, and how much is the pipeline's own caution.
+        "expected_review_n": n - sum(confusion["automatic"].values()),
+        "expected_review_rate": _rate(n - sum(confusion["automatic"].values()), n),
+        "expected_automatic_n": sum(confusion["automatic"].values()),
+        "unneeded_review_n": sum(confusion["automatic"].values()) - confusion["automatic"]["automatic"],
+        "unneeded_review_rate": _rate(
+            sum(confusion["automatic"].values()) - confusion["automatic"]["automatic"],
+            sum(confusion["automatic"].values()),
+        ),
         "required_citation_recall": _rate(sum(r["citations_ok"] for r in with_cites), len(with_cites)),
         "invalid_citation_rate": _rate(sum(r["invalid_citations"] > 0 for r in rows), n),
         "decisions_without_valid_citation": sum(r["rule"] == "R0-citation-fallback" for r in rows),
