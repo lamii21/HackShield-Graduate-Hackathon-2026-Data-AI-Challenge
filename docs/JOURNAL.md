@@ -98,3 +98,13 @@
 
 **Bloquants** : aucun.
 
+## Mer. 9 déc., 13:20 — cohérence de zone (lamii21)
+
+**Fait** : signal mineur `zone_mismatch` (D-15) à partir d'un champ optionnel `view` des photos et de la zone du devis ; aucun déclenchement sur les 500 dossiers générés honnêtes, revue humaine sur la plupart des variantes construites sur dev.
+
+**Ce qui a échoué et pourquoi** : aucune source fiable pour la zone d'une photo (ni l'agent image, ni le modèle VehiDE, et le nom de fichier est exclu) : la vue devient une donnée déclarée, documentée comme telle. L'agent formulaire lisait « pare-chocs arrière » comme « avant » ; corrigé.
+
+**Prochaine étape** : importer les sorties Kaggle (modèle ONNX, fiche du modèle).
+
+**Bloquants** : le signal ne passe par l'auditeur de cohérence qu'avec une ligne dans `consistency.py` (Saadblkk).
+
