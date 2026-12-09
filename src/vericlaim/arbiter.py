@@ -59,6 +59,25 @@ def clause_for(clauses: list[RetrievedClause], tag: str) -> str:
     return tagged[0].clause.clause_id
 
 
+def _state_evidence(text: str, store: EvidenceStore, evidence_ids: list[str]) -> str:
+    """Append what each cited evidence says when the sentence does not already state it.
+
+    A conflict description is written by the fraud aggregator in its own words (e.g. "zone
+    rear") while the evidence holds the raw value ("Pare-chocs arriere"). Citing the evidence
+    then requires stating its value, otherwise the citation validator (level 3) rightly
+    rejects the sentence. Prefers a short value (at most 60 characters) when there is one.
+    """
+    stated = []
+    for eid in evidence_ids:
+        ev = store.get(eid)
+        values = support_values(ev) if ev else []
+        if not values or any(v in text for v in values):
+            continue
+        short = [v for v in values if len(v) <= 60]
+        stated.append(f"{eid} : {(short or values)[0]}")
+    return text if not stated else f"{text} Pieces citees : {' ; '.join(stated)}."
+
+
 def decide(store: EvidenceStore, clauses: list[RetrievedClause]) -> Decision:
     """Deterministic, rule-based arbitration over the EvidenceStore and retrieved clauses only.
 
@@ -166,12 +185,15 @@ def decide(store: EvidenceStore, clauses: list[RetrievedClause]) -> Decision:
     issues = store.consistency.details
     if store.consistency.status == "inconsistent" or risk == "high":
         signal_ids = sorted({i for issue in issues for i in issue.evidence_ids})
+        text = (
+            f"Sinistre {incident_type} avec contradictions materielles entre les pieces "
+            f"(score de risque {score:g}) : "
+            + " ; ".join(f"{i.code}: {i.description.rstrip('.')}" for i in issues)
+            + ". Un signal n'est pas une preuve de fraude : revue fraude requise."
+        )
         st.append(
             Statement(
-                text=f"Sinistre {incident_type} avec contradictions materielles entre les pieces "
-                f"(score de risque {score:g}) : "
-                + " ; ".join(f"{i.code}: {i.description.rstrip('.')}" for i in issues)
-                + ". Un signal n'est pas une preuve de fraude : revue fraude requise.",
+                text=_state_evidence(text, store, signal_ids),
                 citations=[itype.evidence_id, clause_for(clauses, "collision"), clause_for(clauses, "fraud")]
                 + signal_ids,
             )

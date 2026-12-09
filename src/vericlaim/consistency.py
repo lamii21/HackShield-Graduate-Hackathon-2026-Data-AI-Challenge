@@ -11,7 +11,8 @@ from .fraud import BODY_WORDS
 from .schemas import ConsistencyBlock, ConsistencyIssue, EvidenceStore
 
 # Fraud signals that are minor cross-modal contradictions (material ones carry the flag).
-MINOR_SIGNALS = {"severity_mismatch", "declared_damage_not_visible"}
+# zone_mismatch (D-15): damage seen or repaired outside the declared impact zone.
+MINOR_SIGNALS = {"severity_mismatch", "declared_damage_not_visible", "zone_mismatch"}
 
 
 def audit(store: EvidenceStore) -> ConsistencyBlock:

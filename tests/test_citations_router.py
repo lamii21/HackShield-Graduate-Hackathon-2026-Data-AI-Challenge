@@ -125,3 +125,47 @@ def test_non_automatic_route_without_error_is_needs_human_review():
 def test_clean_automatic_decision_stays_ok():
     out, info = router.finalize(_decision([Statement(text="x", citations=["C-01"])]), [])
     assert out.route == "automatic" and out.state == "ok" and info.state == "ok"
+
+
+def test_zone_mismatch_is_a_minor_cross_modal_conflict():
+    """D-15: the zone signal makes the claim ambiguous (human review), never inconsistent alone."""
+    from vericlaim import consistency
+    from vericlaim.schemas import FraudBlock, FraudSignal
+
+    sig = FraudSignal(code="zone_mismatch", weight=0.3, reason="zone", evidence_ids=["ev-form-description"])
+    store = EvidenceStore(claim_id="CLM-T", fraud=FraudBlock.from_signals([sig], 0.3, "noisy-or-v1"))
+    block = consistency.audit(store)
+    assert block.status == "ambiguous"
+    assert [(i.code, i.severity) for i in block.details] == [("zone_mismatch", "minor")]
+
+
+def test_fraud_review_sentence_states_cited_evidence_values(results):
+    """R5 cites conflict evidence whose raw value is not in the conflict text (e.g. an estimate zone):
+    the sentence must state that value, otherwise the validator rejects it and the claim falls back."""
+    from vericlaim.schemas import ConsistencyBlock, ConsistencyIssue
+
+    base = results["CLM-SYN-001"]["evidence_store"]
+    zone = Evidence(
+        evidence_id="ev-pdf-repair-estimate-zone",
+        source_type="pdf",
+        claim="Zone du devis : hayon",
+        confidence=0.9,
+        attributes={"field": "estimate_zone", "zone": "hayon"},
+    )
+    store = base.model_copy(deep=True)
+    store.evidences.append(zone)
+    store.consistency = ConsistencyBlock(
+        status="inconsistent",
+        details=[
+            ConsistencyIssue(
+                code="zone_mismatch",
+                severity="material",
+                description="choc declare a l'avant, devis portant sur la zone rear",
+                evidence_ids=[zone.evidence_id],
+            )
+        ],
+    )
+    retriever = default_retriever()
+    decision, rejected, _ = arbiter.arbitrate(store, contract.retrieve(store, retriever), retriever.ids())
+    assert decision.rule == "R5-fraud-review" and not rejected
+    assert "ev-pdf-repair-estimate-zone : hayon" in decision.statements[-1].text
