@@ -235,3 +235,12 @@ Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une
 **Décision** : le gel du code passe de jeudi 14:00 à mercredi 21:00 (heure marocaine), parce qu'un membre de l'équipe a un examen jeudi. Garde-fou de `make freeze` et D-16 mis à jour ; les règles du gel ne changent pas.
 
 **Prochaine étape** : fin des corrections de documentation, intégration continue, import du modèle VehiDE, puis tirage du split final à 21:00.
+
+## Mer. 9 déc., 18:50 — documentation, verrouillage et intégration continue (lamii21)
+
+**Fait** :
+- limites du README à jour (modèle VehiDE activable, confiance fixe du détecteur de base, explications mesurées avec Ollama), option Colab documentée, D-15 mis à jour (`zone_mismatch` est maintenant une incohérence mineure de l'auditeur) ;
+- Python 3.12 ou 3.13 ; `requirements-lock.txt` verrouille toutes les dépendances, indirectes comprises ;
+- intégration continue GitHub Actions (`.github/workflows/ci.yml`) : lint, tests et cas officiels sous Linux et Windows, Python 3.12 et 3.13.
+
+**Bloquants** : aucun.

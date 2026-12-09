@@ -101,6 +101,7 @@ class HeuristicDetector:
         ys, xs = np.where(mask)
         h, w = mask.shape
         bbox = (xs.min() / w, ys.min() / h, xs.max() / w, ys.max() / h)
+        # Fixed value, not a measured probability: the heuristic has no calibration data (model card).
         return [Detection(label="damage", confidence=0.75, bbox=bbox, area_ratio=ratio)]
 
 
