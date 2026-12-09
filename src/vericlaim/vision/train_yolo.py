@@ -5,7 +5,7 @@ prepared by ``python -m vericlaim.vision.vehide``. Nothing in this module runs d
 the tests or the demo; ``ultralytics`` and ``torch`` are imported lazily.
 
 Usage:
-    python -m vericlaim.vision.train_yolo [--hours 2] [--model yolo11s.pt] [--fraction 1.0]
+    python -m vericlaim.vision.train_yolo [--hours 2] [--model yolo11n.pt] [--fraction 1.0]
     python -m vericlaim.vision.train_yolo --skip-train   # re-evaluate models/vehide-yolo.pt
 
 Outputs:
@@ -129,7 +129,7 @@ def parse_args() -> argparse.Namespace:
     """Command line options; defaults come from ``config``."""
     p = argparse.ArgumentParser(description="Time-boxed YOLO training on VehiDE")
     p.add_argument("--data", type=Path, default=config.VEHIDE_YOLO_DIR / "dataset.yaml")
-    p.add_argument("--model", default=config.YOLO_BASE_MODEL, help="base weights, e.g. yolo11s.pt")
+    p.add_argument("--model", default=config.YOLO_BASE_MODEL, help="base weights, e.g. yolo11n.pt")
     p.add_argument(
         "--hours", type=float, default=config.YOLO_TRAIN_HOURS, help="time budget (wins over epochs)"
     )

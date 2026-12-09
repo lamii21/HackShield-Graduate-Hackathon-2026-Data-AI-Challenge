@@ -16,20 +16,23 @@ make demo     # ou : streamlit run app/streamlit_app.py
 
 Sous Windows sans `make` : `set PYTHONPATH=src` (cmd) ou `$env:PYTHONPATH="src"` (PowerShell), puis les commandes `python -m ...` ci-dessus.
 
-Aucun téléchargement n'est nécessaire pour la démo : l'agent image utilise un détecteur de base. Le modèle entraîné sur VehiDE s'active avec `VERICLAIM_IMAGE_BACKEND=yolo` (poids dans `models/`, non versionnés).
+Aucun téléchargement n'est nécessaire pour la démo : l'agent image utilise un détecteur de base. Le modèle entraîné sur VehiDE s'active avec `VERICLAIM_IMAGE_BACKEND=onnx` (fichier `models/vehide-yolo.onnx`, exécuté avec onnxruntime, sans torch).
 
 ## Modèle image VehiDE (optionnel)
 
-Les tests et la démo n'en ont pas besoin. Ces étapes servent à entraîner et mesurer le détecteur de dommages sur [VehiDE](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection) (13 945 photos, licence Apache 2.0). Les images, les poids et le jeton Kaggle restent en local et ne sont jamais versionnés.
+Les tests et la démo n'en ont pas besoin. Le détecteur de dommages est entraîné sur [VehiDE](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection) (13 945 photos, licence Apache 2.0). Les images, le jeton Kaggle et les poids `.pt` restent hors du dépôt.
 
-1. **Dépendances** (GPU NVIDIA, environ 2,5 Go) : `pip install -r requirements-vision.txt`. Sans GPU NVIDIA, voir les commandes en tête de ce fichier (version CPU de torch).
-2. **Téléchargement**, version 1 du jeu épinglée, compte Kaggle requis : `python scripts/download_vehide.py`. Le jeu (environ 2,35 Go) va dans le cache kagglehub, hors du dépôt ; s'il y est déjà, rien n'est retéléchargé. Le script affiche le chemin local.
-3. **Chemin** : copier la ligne `VEHIDE_DIR=...` affichée dans un fichier `.env` local (modèle : `.env.example`). Sans cette variable, le code cherche les données dans `data/vehide/`.
-4. **Conversion VIA → YOLO** : `python -m vericlaim.vision.vehide`. Sortie : `data/processed/vehide-yolo/` (non versionné) et un rapport `results/vision/vehide_dataset.json` (classes, répartition par split, régions ignorées).
-5. **Entraînement limité dans le temps** : `python -m vericlaim.vision.train_yolo --hours 2`. Les meilleurs poids vont dans `models/vehide-yolo.pt` ; les métriques du split de test (mAP50 et mAP50-95, globales et par classe, latence, matériel) dans `results/vision/vehide_metrics.json`.
-6. **Activation dans le pipeline** : `VERICLAIM_IMAGE_BACKEND=yolo` dans `.env`.
+**Entraînement sur Kaggle** (GPU gratuit, jeu déjà monté, rien à télécharger en local) :
 
-Découpage : le fichier d'annotations `val` officiel de VehiDE sert de **split de test réservé** (jamais utilisé pour l'entraînement ni pour le choix du modèle) ; 10 % du `train` officiel, tirés avec une graine fixe, servent de validation pendant l'entraînement. Les commandes `python -m vericlaim...` supposent `PYTHONPATH=src` (voir ci-dessus).
+1. Importer `notebooks/vehide_train_kaggle.ipynb` dans Kaggle (*File → Import notebook*).
+2. Réglages : *Add Input* → le jeu VehiDE ; *Accelerator* → **GPU T4 x2** (le P100 n'est plus pris en charge par les versions récentes de PyTorch) ; *Internet* → **On**.
+3. *Save Version → Save & Run All*. Le carnet affiche la structure du jeu, le format des annotations et la distribution des classes, convertit les annotations VIA en YOLO, entraîne un YOLO11n pendant 2 h au plus, l'évalue sur le split de test réservé (mAP50 et mAP50-95 par classe, matrice de confusion, latence) et exporte `best.onnx` (opset 12). Un court essai d'une époque passe d'abord par toutes les étapes, pour qu'une erreur apparaisse en quelques minutes plutôt qu'après l'entraînement.
+4. Télécharger la sortie (`vehide_outputs/`, environ 20 Mo), puis : `python scripts/import_kaggle_outputs.py <dossier ou .zip>`. Le script vérifie l'empreinte SHA-256 du modèle et range les fichiers : `models/vehide-yolo.onnx`, `results/vision/vehide_metrics.json`, `results/vision/vehide_dataset.json`, les figures dans `results/vision/`, et 20 images de test de référence dans `models/vehide-samples/` (local, jamais versionné).
+5. **Activation** : `VERICLAIM_IMAGE_BACKEND=onnx` dans `.env`. L'inférence locale utilise onnxruntime (déjà installé avec PyMuPDF) et numpy, sans torch ni ultralytics. Si le fichier du modèle manque, l'agent revient au détecteur de base, avec un avertissement.
+
+Découpage : le fichier d'annotations `val` officiel de VehiDE sert de **split de test réservé** (jamais utilisé pour l'entraînement, l'arrêt anticipé ni le choix du modèle) ; 10 % du `train` officiel, tirés avec la graine 42, servent de validation. Les images du `train` identiques octet pour octet à une image de test en sont retirées. L'orientation EXIF des photos est déterminée à partir des annotations elles-mêmes (voir D-13).
+
+**Variante locale** (bonne connexion nécessaire : environ 2,35 Go d'images, plus torch) : `pip install -r requirements-vision.txt`, `python scripts/download_vehide.py` (version 1 du jeu épinglée, compte Kaggle requis ; copier la ligne `VEHIDE_DIR=...` affichée dans `.env`), puis `python -m vericlaim.vision.vehide` (conversion) et `python -m vericlaim.vision.train_yolo --hours 2`. Les commandes `python -m vericlaim...` supposent `PYTHONPATH=src` (voir ci-dessus).
 
 ## Résultats actuels (cas officiels de `data/synthetic-dataset/`)
 
@@ -83,7 +86,9 @@ Dossier ─► Intake + validation (Pydantic) ─► Orchestrateur déterministe
 |---|---|
 | `src/vericlaim/schemas.py` | Contrats de données : EvidenceStore (champs officiels + détails structurés de fraude et de cohérence), clauses récupérées, décisions (règle, état, rapport de citations), traces typées |
 | `src/vericlaim/intake.py` | Chargement des deux formats de dossier, normalisation, validation |
-| `src/vericlaim/agents/` | Agents formulaire, document (.txt/.pdf), image (base colorimétrique ou YOLO VehiDE) |
+| `src/vericlaim/agents/` | Agents formulaire, document (.txt/.pdf), image (base colorimétrique ou modèle VehiDE en ONNX) |
+| `src/vericlaim/vision/` | VehiDE : conversion VIA → YOLO (`vehide.py`), entraînement local optionnel (`train_yolo.py`), inférence ONNX en numpy, letterbox et NMS comme ultralytics (`onnx_yolo.py`) |
+| `notebooks/vehide_train_kaggle.ipynb` | Entraînement et évaluation du détecteur VehiDE sur GPU Kaggle, export ONNX |
 | `src/vericlaim/contract.py` | Découpage du contrat par clause, requêtes par thème de décision (BM25) exécutées avant l'arbitre |
 | `src/vericlaim/fraud.py` | Signaux de fraude explicables, score noisy-OR borné dans [0, 1] |
 | `src/vericlaim/history.py` | Historique des dossiers : empreintes des photos des dossiers antérieurs (signal « photo déjà fournie ») |

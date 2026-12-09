@@ -42,9 +42,16 @@ GENERATED_DIR = Path(os.getenv("VERICLAIM_GENERATED_DIR") or DATA_DIR / "generat
 
 SEED = 42
 
-# Image agent backend: "heuristic" (no download needed) or "yolo" (VehiDE weights).
+# Image agent backend: "heuristic" (no download needed, used by the tests), "onnx" (VehiDE model
+# exported by notebooks/vehide_train_kaggle.ipynb, run with onnxruntime) or "yolo" (ultralytics .pt).
+# A missing model file falls back to "heuristic".
 IMAGE_BACKEND = os.getenv("VERICLAIM_IMAGE_BACKEND") or "heuristic"
+YOLO_ONNX = Path(os.getenv("VERICLAIM_YOLO_ONNX") or MODELS_DIR / "vehide-yolo.onnx")
 YOLO_WEIGHTS = Path(os.getenv("VERICLAIM_YOLO_WEIGHTS") or MODELS_DIR / "vehide-yolo.pt")
+# Detection thresholds of the VehiDE model (ultralytics prediction defaults).
+YOLO_CONF = 0.25
+YOLO_IOU = 0.7
+YOLO_MAX_DET = 300
 MIN_IMAGE_SIDE_PX = 200
 
 # VehiDE (Kaggle, Apache 2.0): images stay outside Git, in the kagglehub cache or data/vehide/.
@@ -57,7 +64,7 @@ VEHIDE_VAL_FRACTION = 0.10
 VISION_RESULTS_DIR = RESULTS_DIR / "vision"
 
 # YOLO training defaults (overridable from the command line). Time-boxed: `time` wins over epochs.
-YOLO_BASE_MODEL = "yolo11s.pt"
+YOLO_BASE_MODEL = "yolo11n.pt"
 YOLO_IMGSZ = 640
 YOLO_TRAIN_HOURS = 2.0
 YOLO_MAX_EPOCHS = 100

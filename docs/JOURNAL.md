@@ -74,3 +74,16 @@
 **Prochaine étape** : entraînement VehiDE dès que le téléchargement aboutit ; étiquetage à l'aveugle des dossiers `L01` à `L08` par Saadblkk.
 
 **Bloquants** : téléchargement VehiDE arrêté à 1,17 Gio depuis 08:14.
+
+## Mer. 9 déc., 11:00 — VehiDE sur Kaggle, backend ONNX (lamii21)
+
+**Fait** :
+- Carnet Kaggle d'entraînement et d'évaluation VehiDE (D-13), vérifié à sec sur un faux jeu au format VehiDE (orientation EXIF, noms de fichiers partagés entre dossiers, doublon train/test, image manquante).
+- Backend image `onnx` : inférence avec onnxruntime et numpy, sans torch. Le détecteur de base reste la valeur par défaut.
+- Script d'import des sorties Kaggle avec vérification SHA-256.
+
+**Ce qui a échoué et pourquoi** : téléchargement local de VehiDE interrompu à 55 % après 1 h 48 (connexion d'environ 190 ko/s). Le plan passe à un entraînement sur Kaggle ; torch CUDA est retiré de `requirements-vision.txt`.
+
+**Prochaine étape** : lancer le carnet sur Kaggle, importer les sorties, mesurer le modèle sur les échantillons de référence et sur nos images synthétiques.
+
+**Bloquants** : aucun.
