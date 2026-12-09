@@ -1,8 +1,11 @@
 """Image agent: detects vehicle damage on claim photos.
 
 Backends (selected by ``VERICLAIM_IMAGE_BACKEND``):
-- ``heuristic``: colour-anomaly baseline, works without any download (demo default);
-- ``yolo``: detector fine-tuned on VehiDE (weights in ``models/``, never committed).
+- ``heuristic``: colour-anomaly baseline, works without any download (default, used by the tests);
+- ``onnx``: detector fine-tuned on VehiDE (``notebooks/vehide_train_kaggle.ipynb``), exported to
+  ONNX and run with onnxruntime + numpy, no torch needed;
+- ``yolo``: the same detector as ultralytics ``.pt`` weights (optional ``ultralytics`` install).
+A selected model whose file is missing falls back to ``heuristic``, with a warning.
 
 Important: SVG ``<title>``, ``<desc>`` and ``<text>`` elements are NEVER model input.
 They are removed before rasterisation (:func:`strip_svg_text`), so neither their
@@ -12,6 +15,8 @@ truth to evaluate this agent (see eval/).
 
 from __future__ import annotations
 
+import functools
+import logging
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
@@ -21,6 +26,8 @@ import numpy as np
 from .. import config, history
 from ..schemas import AgentResult, Attachment, ClaimFile, ErrorState, Evidence, PipelineError
 from .ids import unique_slugs
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -123,9 +130,51 @@ class YoloDetector:
         return out
 
 
+class OnnxDetector:
+    """VehiDE-trained detector exported to ONNX (onnxruntime + numpy, no torch)."""
+
+    name = "yolo-vehide-onnx"
+
+    def __init__(self, path: Path = config.YOLO_ONNX):
+        from ..vision.onnx_yolo import OnnxYolo
+
+        self.model = OnnxYolo(path, conf=config.YOLO_CONF, iou=config.YOLO_IOU, max_det=config.YOLO_MAX_DET)
+
+    def detect(self, img: np.ndarray) -> list[Detection]:
+        boxes, scores, classes = self.model.predict(img)
+        h, w = img.shape[:2]
+        return [
+            Detection(
+                label=self.model.names[int(c)],
+                confidence=float(s),
+                bbox=(float(x0) / w, float(y0) / h, float(x1) / w, float(y1) / h),
+                area_ratio=float((x1 - x0) * (y1 - y0)) / (w * h),
+            )
+            for (x0, y0, x1, y1), s, c in zip(boxes, scores, classes, strict=True)
+        ]
+
+
+@functools.lru_cache(maxsize=4)
+def _onnx_detector(path: Path) -> OnnxDetector:
+    """One ONNX session per model file, reused across claims."""
+    return OnnxDetector(path)
+
+
 def get_detector():
-    if config.IMAGE_BACKEND == "yolo" and config.YOLO_WEIGHTS.is_file():
-        return YoloDetector()
+    """The detector selected by ``config.IMAGE_BACKEND``, or the heuristic if its model file is missing."""
+    backend = config.IMAGE_BACKEND
+    if backend == "onnx":
+        if config.YOLO_ONNX.is_file():
+            return _onnx_detector(config.YOLO_ONNX)
+        logger.warning("ONNX model %s not found: using the heuristic image backend", config.YOLO_ONNX.name)
+    elif backend == "yolo":
+        if config.YOLO_WEIGHTS.is_file():
+            return YoloDetector()
+        logger.warning(
+            "YOLO weights %s not found: using the heuristic image backend", config.YOLO_WEIGHTS.name
+        )
+    elif backend != "heuristic":
+        logger.warning("Unknown image backend %r: using the heuristic image backend", backend)
     return HeuristicDetector()
 
 
