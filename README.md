@@ -5,7 +5,7 @@ Le système reçoit un dossier, analyse trois modalités (formulaire, devis, pho
 
 ## Démarrage rapide
 
-Prérequis : **Python 3.12 ou plus récent** (minimum imposé par numpy 2.5 ; testé avec Python 3.13 sous Windows). Versions des dépendances épinglées dans `requirements.txt`.
+Prérequis : **Python 3.12 ou 3.13** (3.12 est le minimum imposé par numpy 2.5 ; les deux versions sont testées par l'intégration continue, sous Linux et Windows, `.github/workflows/ci.yml`). Dépendances directes épinglées dans `requirements.txt` ; verrouillage complet, dépendances indirectes comprises, dans `requirements-lock.txt` (`pip install -r requirements-lock.txt` pour reconstruire exactement notre environnement).
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows : .venv\Scripts\activate
@@ -29,11 +29,13 @@ Les tests et la démo n'en ont pas besoin. Le détecteur de dommages est entraî
 
 1. Importer `notebooks/vehide_train_kaggle.ipynb` dans Kaggle (*File → Import notebook*).
 2. Réglages : *Add Input* → le jeu VehiDE ; *Accelerator* → **GPU T4 x2** (le P100 n'est plus pris en charge par les versions récentes de PyTorch) ; *Internet* → **On**.
-3. *Save Version → Save & Run All*. Le carnet affiche la structure du jeu, le format des annotations et la distribution des classes, convertit les annotations VIA en YOLO, entraîne un YOLO11n pendant 2 h au plus, l'évalue sur le split de test réservé (mAP50 et mAP50-95 par classe, matrice de confusion, latence) et exporte `best.onnx` (opset 12). Un court essai d'une époque passe d'abord par toutes les étapes, pour qu'une erreur apparaisse en quelques minutes plutôt qu'après l'entraînement.
+3. *Save Version → Save & Run All*. Le carnet affiche la structure du jeu, le format des annotations et la distribution des classes, convertit les annotations VIA en YOLO, entraîne un YOLO11n pendant 2 h au plus, l'évalue sur le split de test réservé (mAP50 et mAP50-95 par classe, matrice de confusion, latence) et exporte `best.onnx` (opset 12). Un essai rapide sur environ 200 images (conversion, une époque, évaluation, export) passe d'abord par toutes les étapes, pour qu'une erreur apparaisse en quelques minutes ; une image illisible est ignorée et signalée, sans arrêter l'exécution.
 4. Télécharger la sortie (`vehide_outputs/`, environ 20 Mo), puis : `python scripts/import_kaggle_outputs.py <dossier ou .zip>`. Le script vérifie l'empreinte SHA-256 du modèle et range les fichiers : `models/vehide-yolo.onnx`, `results/vision/vehide_metrics.json`, `results/vision/vehide_dataset.json`, les figures dans `results/vision/`, et 20 images de test de référence dans `models/vehide-samples/` (local, jamais versionné).
-5. **Activation** : `VERICLAIM_IMAGE_BACKEND=onnx` dans `.env`. L'inférence locale utilise onnxruntime (déjà installé avec PyMuPDF) et numpy, sans torch ni ultralytics. Si le fichier du modèle manque, l'agent revient au détecteur de base, avec un avertissement.
+5. **Activation** : `VERICLAIM_IMAGE_BACKEND=onnx` dans `.env`. L'inférence locale utilise onnxruntime (épinglé dans `requirements.txt`) et numpy, sans torch ni ultralytics. Si le fichier du modèle manque, l'agent revient au détecteur de base, avec un avertissement.
 
 Découpage : le fichier d'annotations `val` officiel de VehiDE sert de **split de test réservé** (jamais utilisé pour l'entraînement, l'arrêt anticipé ni le choix du modèle) ; 10 % du `train` officiel, tirés avec la graine 42, servent de validation. Les images du `train` identiques octet pour octet à une image de test en sont retirées. L'orientation EXIF des photos est déterminée à partir des annotations elles-mêmes (voir D-13).
+
+**Sur Google Colab** (si la file GPU de Kaggle est longue) : ouvrir le même carnet dans Colab, choisir un GPU T4, puis *Tout exécuter*. Le carnet détecte Colab, télécharge VehiDE (version 1) avec `kagglehub` et produit `/content/vehide_outputs.zip`, à importer avec le même script. Les identifiants Kaggle éventuels se mettent dans les secrets de Colab, jamais dans le carnet.
 
 **Variante locale** (bonne connexion nécessaire : environ 2,35 Go d'images, plus torch) : `pip install -r requirements-vision.txt`, `python scripts/download_vehide.py` (version 1 du jeu épinglée, compte Kaggle requis ; copier la ligne `VEHIDE_DIR=...` affichée dans `.env`), puis `python -m vericlaim.vision.vehide` (conversion) et `python -m vericlaim.vision.train_yolo --hours 2`. Les commandes `python -m vericlaim...` supposent `PYTHONPATH=src` (voir ci-dessus).
 
@@ -135,11 +137,11 @@ Choix techniques : [docs/DECISIONS.md](docs/DECISIONS.md) · Journal : [docs/JOU
 
 ## Limites connues (à ce stade)
 
-- Agent image : détecteur de base par couleur, adapté aux illustrations synthétiques ; le modèle VehiDE est en cours d'intégration.
+- Agent image : par défaut, un détecteur de base par couleur, conçu pour les illustrations synthétiques du défi ; sa confiance est une valeur fixe (0,75), pas une probabilité mesurée. Le modèle VehiDE (YOLO11n exporté en ONNX) s'active avec `VERICLAIM_IMAGE_BACKEND=onnx` ; ses résultats sur photos réelles et ses limites sont dans [docs/MODEL_CARD.md](docs/MODEL_CARD.md). Les chiffres du banc synthétique sont obtenus avec le détecteur de base.
 - Labels des cas générés dérivés des règles du contrat et splits rendus avec nos propres gabarits : le banc mesure la logique de décision et la robustesse, pas la perception réelle. À compléter par des cas étiquetés à la main.
 - Cohérence de zone ([D-15](docs/DECISIONS.md)) : la vue d'une photo (avant, arrière, côté) n'est connue que si le dossier la déclare, dans le champ optionnel `view` d'une pièce jointe image (`{"type": "image", "path": ..., "view": "rear"}`), comme le ferait une application de déclaration qui guide la prise de vue. Elle n'est jamais déduite des pixels ni du nom du fichier. Sans vue déclarée, seule la zone du devis est comparée à la déclaration. Sur de vraies photos sans vue déclarée, il faudrait un modèle de segmentation des pièces du véhicule (le modèle VehiDE détecte des types de dommages, pas des pièces).
 - Agent document : règles guidées par les libellés (français et anglais, montants européens et anglo-saxons, dates numériques et en toutes lettres) ; un libellé inconnu fait échouer l'extraction, et le dossier part en revue humaine.
-- Pas de LLM dans la boucle de décision (choix délibéré de traçabilité). Un LLM local peut, en option, reformuler les phrases de la décision : chaque reformulation repasse le validateur de citations, sinon la phrase du gabarit est conservée ([D-18](docs/DECISIONS.md)). Pas encore mesuré avec un vrai modèle.
+- Pas de LLM dans la boucle de décision (choix délibéré de traçabilité). Un LLM local peut, en option, reformuler les phrases de la décision : chaque reformulation repasse le validateur de citations, sinon la phrase du gabarit est conservée ([D-18](docs/DECISIONS.md)). Mesuré avec Ollama (llama3.2 3B) sur les 4 cas officiels : `results/explainer.json`.
 
 ## Équipe
 
