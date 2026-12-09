@@ -265,3 +265,14 @@ Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une
 - rapport : section 5.6 (incertitude), règle de trois pour les faux positifs (4.3), formulation du split de développement « vu pendant le développement ».
 
 **Bloquants** : aucun. En attente du zip Colab ; gel à 21:00.
+
+## Mer. 9 déc., 20:05 — validateur durci, diapositives (Saadblkk)
+
+**Fait** :
+- validateur de citations : le niveau 2 n'accepte que les clauses retrouvées pour le dossier (celles que l'arbitre a reçues), le niveau 3 exige la valeur précise de la preuve comme mot entier (montant, dates, garanties ; plus les métadonnées comme le numéro de police ou la référence du devis). Sur les 200 dossiers dev, aucune décision ni aucun routage ne change. Révision notée dans D-03 et `docs/ARCHITECTURE.md`, avec la note sur la nouvelle tentative : pour l'arbitre déterministe, elle ne corrige rien, le repli R0 est son filet ; elle sert aux générateurs non déterministes (LLM, D-18) ;
+- test de l'arbitre aveugle : bloque aussi `Path.read_bytes`, `Path.open`, `pymupdf.open` et `PIL.Image.open`, et vérifie que le blocage mord avant de lancer l'arbitre ;
+- `python tasks.py slides` : 8 diapositives 16:9 (`report/slides.pdf`, non versionné), chiffres lus dans `results/` ; la diapositive de résultats prend le split final dès que `results/metrics-final.json` existe.
+
+**Prochaine étape** : gel à 21:00, puis `python tasks.py report slides` pour intégrer les chiffres du split final.
+
+**Bloquants** : aucun.
