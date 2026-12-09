@@ -198,3 +198,9 @@
 Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une exécution à blanc sur un faux VehiDE contenant un JPEG tronqué volontairement, et par des tests.
 
 **Bloquants** : relancer le carnet sur Kaggle.
+
+## Mer. 9 déc., 16:10 — dépendances épinglées (lamii21)
+
+**Fait** : toutes les dépendances de `requirements.txt` sont épinglées (dont matplotlib et onnxruntime, utilisé directement par le backend image ONNX et qui n'arrivait jusqu'ici qu'à travers PyMuPDF) ; `requires-python = ">=3.12"`, minimum réel imposé par numpy 2.5 et contourpy ; version de Python indiquée dans le démarrage rapide ; `.env.example` liste les trois backends image. Vérifié dans un environnement virtuel neuf (Python 3.13, installation depuis le cache de pip) : 204 tests passent.
+
+**Bloquants** : aucun.
