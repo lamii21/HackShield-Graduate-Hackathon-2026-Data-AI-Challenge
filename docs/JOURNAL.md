@@ -136,3 +136,9 @@
 **Règle** : ce fichier décrit les erreurs, il ne sert jamais à changer une règle ou un seuil (réglage sur dev uniquement). Il sera régénéré sur le nouveau split test au gel du code.
 
 **Bloquants** : aucun.
+
+## Mer. 9 déc., 14:40 — préparation du gel (lamii21)
+
+**Fait** : `make freeze SEED=<n>` (D-16) tire le split test final une seule fois, après jeudi 14:00, sur du code commité, avec deux emplacements pour les perturbations de devis réservées de Saadblkk (`freeze_slots.py`). Garde-fous testés sans jamais générer le split final. Splits dev et test inchangés (empreintes identiques).
+
+**Bloquants** : les deux perturbations de devis (Saadblkk), nécessaires avant le tirage.

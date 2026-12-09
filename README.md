@@ -49,7 +49,7 @@ Découpage : le fichier d'annotations `val` officiel de VehiDE sert de **split d
 
 ## Banc d'évaluation (dev / test)
 
-`make eval` génère deux splits avec une graine fixe (`data/generated/`, non versionné, recréé à l'identique), exécute le pipeline sur chaque dossier et compare chaque étape à la vérité terrain. Les labels sont déduits du scénario latent et des règles du contrat, jamais de la sortie du pipeline. Le split **test** contient 4 types de perturbations qui n'apparaissent jamais en **dev**. Les seuils se règlent sur dev uniquement (`make tune` → `results/tuning.json`). Méthode et limites : [D-10](docs/DECISIONS.md).
+`make eval` génère deux splits avec une graine fixe (`data/generated/`, non versionné, recréé à l'identique), exécute le pipeline sur chaque dossier et compare chaque étape à la vérité terrain. Les labels sont déduits du scénario latent et des règles du contrat, jamais de la sortie du pipeline. Le split **test** contient 4 types de perturbations qui n'apparaissent jamais en **dev**. Les seuils se règlent sur dev uniquement (`make tune` → `results/tuning.json`). Méthode et limites : [D-10](docs/DECISIONS.md). Le split test ayant servi pendant la construction, la mesure finale se fait au gel du code sur un nouveau split tiré une seule fois (`make freeze SEED=<n>`, [D-16](docs/DECISIONS.md)).
 
 | Métrique | dev (200) | test (300) |
 |---|---|---|
