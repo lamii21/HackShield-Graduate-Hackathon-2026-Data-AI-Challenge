@@ -69,6 +69,8 @@ Qualité des données (champs manquants, doublons, équilibre des routages, fuit
 
 Fiche modèle (détecteur de dommages et score de fraude) : [docs/MODEL_CARD.md](docs/MODEL_CARD.md), rendue depuis `results/` par `make docs` ; aucun chiffre saisi à la main.
 
+Exemples d'erreurs du split test, chacun avec sa trace : [results/error_examples.md](results/error_examples.md), regénéré par `make eval` ou `make errors` (description seulement : aucune règle n'est modifiée à partir de ce fichier).
+
 Des dossiers écrits à la main par l'équipe et étiquetés à l'aveugle complètent le banc (`data/hand-labelled/`, protocole avec pré-enregistrement des labels : [D-11](docs/DECISIONS.md)).
 
 ## Architecture
