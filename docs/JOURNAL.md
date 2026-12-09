@@ -213,3 +213,11 @@ Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une
 **Fait** : toutes les dépendances de `requirements.txt` sont épinglées (dont matplotlib et onnxruntime, utilisé directement par le backend image ONNX et qui n'arrivait jusqu'ici qu'à travers PyMuPDF) ; `requires-python = ">=3.12"`, minimum réel imposé par numpy 2.5 et contourpy ; version de Python indiquée dans le démarrage rapide ; `.env.example` liste les trois backends image. Vérifié dans un environnement virtuel neuf (Python 3.13, installation depuis le cache de pip) : 204 tests passent.
 
 **Bloquants** : aucun.
+
+## Mer. 9 déc., 17:00 — métriques manquantes et score de fraude (lamii21)
+
+**Fait** :
+- `metrics.json` contient maintenant l'exact match par champ extrait (formulaire, devis, image), les taux de citations existantes et qui soutiennent la conclusion, les tentatives rejetées, les régénérations, les erreurs de schéma et la latence moyenne par étape (attendus de RESULTS_EXPECTATIONS) ;
+- D-19 : une contradiction matérielle porte le score au moins au seuil « élevé », de sorte que le risque affiché concorde avec la revue fraude ; aucun routage ne change.
+
+**Bloquants** : aucun.
