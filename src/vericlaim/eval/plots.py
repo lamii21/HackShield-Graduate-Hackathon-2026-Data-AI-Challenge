@@ -112,7 +112,7 @@ def fraud_scores(plt, rows: list[dict[str, Any]]) -> Path:
     ax.set_yticks([])
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("score de risque de fraude (noisy-OR, dans [0, 1])")
-    ax.set_title("Distribution des scores — split test", loc="left", fontsize=11)
+    ax.set_title("Score de fraude de chaque dossier — split test", loc="left", fontsize=11)
     return _save(fig, "fraud_scores_test.png")
 
 
@@ -155,7 +155,15 @@ def perturbation_accuracy(plt, metrics: dict[str, Any], held_out: set[str]) -> P
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("dossiers correctement décidés (%)")
     handles = [plt.Rectangle((0, 0), 1, 1, color=c) for c in SERIES]
-    ax.legend(handles, ["vue en dev", "réservée au test"], loc="lower right", frameon=False, fontsize=9)
+    ax.legend(
+        handles,
+        ["vue en dev", "réservée au test"],
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.14),
+        ncol=2,
+        frameon=False,
+        fontsize=9,
+    )
     ax.set_title("Exactitude par type de perturbation — split test", loc="left", fontsize=11)
     return _save(fig, "perturbation_accuracy_test.png")
 
