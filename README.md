@@ -53,15 +53,17 @@ Découpage : le fichier d'annotations `val` officiel de VehiDE sert de **split d
 
 | Métrique | dev (200) | test (300) |
 |---|---|---|
-| Dossiers correctement décidés (décision + routage) | 100 % | 89,3 % |
-| … dont perturbations réservées au test | — | 55,2 % |
-| Décisions automatiques correctes | 90 / 90 | 116 / 119 |
-| Revue fraude : précision / rappel | 1,00 / 1,00 | 1,00 / 0,80 |
-| AUC du score de fraude | 0,98 | 0,86 |
-| Citations requises présentes | 100 % | 90,8 % |
+| Dossiers correctement décidés (décision + routage) | 100 % | 95,3 % |
+| … dont perturbations réservées au test | — | 82,1 % |
+| Décisions automatiques correctes | 90 / 90 | 130 / 133 |
+| Revue fraude : précision / rappel | 1,00 / 1,00 | 1,00 / 0,89 |
+| AUC du score de fraude | 0,98 | 0,94 |
+| Citations requises présentes | 100 % | 96,2 % |
 | Citations invalides | 0 % | 0 % |
 
-Erreurs du split test par étape (première étape fautive) : agent document 29, fraude / cohérence 2, agent image 1. Elles viennent surtout de mises en page de devis inconnues : faute de pouvoir lire le devis, le système envoie le dossier en revue humaine. Détails par dossier : `results/eval/test-cases.json` ; figures : `results/plots/`.
+Erreurs du split test par étape (première étape fautive) : agent document 11, fraude / cohérence 2, agent image 1. Les 11 erreurs de l'agent document viennent toutes du gabarit de devis en anglais réservé au test (3 dossiers sur 14 corrects) : faute de pouvoir lire le devis, le système envoie le dossier en revue humaine, jamais en décision automatique. Les 3 décisions automatiques fausses sont deux montants gonflés d'un facteur 1,41 et 1,42 (sous le seuil de 1,5) et un véhicule rouge pris pour un dommage. Détails par dossier : `results/eval/test-cases.json` ; figures : `results/plots/`.
+
+Prudence sur ces chiffres : le split test a été examiné pendant la construction du banc. L'agent document a été amélioré à partir de conventions générales de devis, vérifié sur dev et sur des tests unitaires, sans ouvrir les dossiers test en échec ; les chiffres finaux viendront d'un nouveau split test tiré au gel du code, avec de nouveaux types de perturbations ([D-10](docs/DECISIONS.md), [D-14](docs/DECISIONS.md)).
 
 Des dossiers écrits à la main par l'équipe et étiquetés à l'aveugle complètent le banc (`data/hand-labelled/`, protocole avec pré-enregistrement des labels : [D-11](docs/DECISIONS.md)).
 
@@ -106,7 +108,7 @@ Choix techniques : [docs/DECISIONS.md](docs/DECISIONS.md) · Journal : [docs/JOU
 
 - Agent image : détecteur de base par couleur, adapté aux illustrations synthétiques ; le modèle VehiDE est en cours d'intégration.
 - Labels des cas générés dérivés des règles du contrat et splits rendus avec nos propres gabarits : le banc mesure la logique de décision et la robustesse, pas la perception réelle. À compléter par des cas étiquetés à la main.
-- Agent document : extraction par expressions régulières, en échec sur les mises en page de devis inconnues (revue humaine dans ce cas).
+- Agent document : règles guidées par les libellés (français et anglais, montants européens et anglo-saxons, dates numériques et en toutes lettres) ; un libellé inconnu fait échouer l'extraction, et le dossier part en revue humaine.
 - Pas de LLM dans la boucle de décision (choix délibéré de traçabilité) ; extraction LLM locale optionnelle prévue avec validation de schéma.
 
 ## Équipe
