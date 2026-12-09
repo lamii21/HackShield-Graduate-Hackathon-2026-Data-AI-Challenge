@@ -1,11 +1,13 @@
 """Evaluation bench -> results/metrics.json.
 
-Four blocks, never mixed:
+Blocks, never mixed:
 - ``official_cases``: the 4 organizer cases (visible development labels);
 - ``perturbations``: hand-written perturbations of CLM-SYN-001;
 - ``dev``: generated split used for tuning and error analysis;
 - ``test``: generated split for the final numbers, with perturbation types that never
-  appear in dev (held out). Nothing is tuned on it.
+  appear in dev (held out). Nothing is tuned on it;
+- ``hand_labelled``: cases written by the team, scored against the adjudicated labels
+  of ``data/hand-labelled/labels/final.csv`` once they exist.
 
 Usage: ``python -m vericlaim.eval.evaluate [--skip-generate]``
 """
@@ -21,7 +23,7 @@ import tempfile
 from pathlib import Path
 
 from .. import config, intake, pipeline
-from . import bench, generator, plots
+from . import bench, generator, handlabel, plots
 from .perturbations import PERTURBATIONS
 
 RESULTS = config.RESULTS_DIR
@@ -180,6 +182,7 @@ def main(argv: list[str] | None = None) -> None:
     official = evaluate_official()
     perturbed = evaluate_perturbations()
     splits = evaluate_splits(regenerate=not args.skip_generate)
+    hand = handlabel.evaluate_final()
     n = len(official)
     lat = [r["latency_ms"] for r in official]
     metrics = {
@@ -200,6 +203,7 @@ def main(argv: list[str] | None = None) -> None:
             "pass_rate": sum(r["ok"] for r in perturbed) / len(perturbed),
         },
         **splits,
+        **({"hand_labelled": {k: v for k, v in hand.items() if k != "cases"}} if hand else {}),
         "protocol": {
             "generator": generator.GENERATOR_VERSION,
             "seed": config.SEED,
@@ -215,6 +219,10 @@ def main(argv: list[str] | None = None) -> None:
     (RESULTS / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     (RESULTS / "official-cases.json").write_text(json.dumps(official, indent=2), encoding="utf-8")
     (RESULTS / "perturbations.json").write_text(json.dumps(perturbed, indent=2), encoding="utf-8")
+    if hand:
+        (EVAL_DIR / "hand-labelled-cases.json").write_text(
+            json.dumps(hand["cases"], indent=2), encoding="utf-8"
+        )
     _write_example_decision()
     figures = plots.make_all()
     _print_summary(official, perturbed, splits)

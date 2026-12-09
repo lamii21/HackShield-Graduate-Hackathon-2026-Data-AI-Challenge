@@ -1,0 +1,128 @@
+[
+  {
+    "claim_id": "CLM-HL-L01",
+    "policy_id": "POL-HL-L01",
+    "incident": {
+      "date": "2026-10-03",
+      "type": "glass",
+      "description": "Impact de gravillon sur le pare-brise sur la voie rapide, fissure qui s'agrandit."
+    },
+    "estimated_amount_eur": 450,
+    "declared_at": "2026-10-04",
+    "attachments": [
+      "files/CLM-HL-L01/photo-front.svg",
+      "files/CLM-HL-L01/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HL-L02",
+    "policy_id": "POL-HL-L02",
+    "incident": {
+      "date": "2026-09-14",
+      "type": "collision",
+      "description": "Choc avec un vehicule qui reculait sur un parking de supermarche, portiere avant gauche enfoncee."
+    },
+    "estimated_amount_eur": 6200,
+    "declared_at": "2026-09-15",
+    "attachments": [
+      "files/CLM-HL-L02/photo-side.svg",
+      "files/CLM-HL-L02/repair-estimate.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HL-L03",
+    "policy_id": "POL-HL-L03",
+    "incident": {
+      "date": "2026-07-08",
+      "type": "collision",
+      "description": "Rear-ended at a red light, rear bumper cracked."
+    },
+    "estimated_amount_eur": 800,
+    "declared_at": "2026-07-08",
+    "attachments": [
+      "files/CLM-HL-L03/photo-rear.svg",
+      "files/CLM-HL-L03/repair-estimate.pdf"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HL-L04",
+    "policy_id": "POL-HL-L04",
+    "incident": {
+      "date": "2026-05-02",
+      "type": "collision",
+      "description": "Collision avec un muret en reculant dans une allee, aile arriere gauche touchee."
+    },
+    "estimated_amount_eur": 2700,
+    "declared_at": "2026-06-20",
+    "attachments": [
+      "files/CLM-HL-L04/photo-side.svg",
+      "files/CLM-HL-L04/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HL-L05",
+    "policy_id": "POL-HL-L05",
+    "incident": {
+      "date": "2026-04-11",
+      "type": "theft",
+      "description": "Vehicule vole dans la nuit devant le domicile, plainte deposee au commissariat."
+    },
+    "estimated_amount_eur": 14000,
+    "declared_at": "2026-04-11",
+    "attachments": [],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HL-L06",
+    "policy_id": "POL-HL-L06",
+    "incident": {
+      "date": "2026-08-21",
+      "type": "collision",
+      "description": "Un vehicule m'a percute par l'arriere a un feu rouge, pare-chocs arriere et hayon endommages."
+    },
+    "estimated_amount_eur": 2300,
+    "declared_at": "2026-08-22",
+    "attachments": [
+      "files/CLM-HL-L06/photo-front.svg",
+      "files/CLM-HL-L06/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HL-L07",
+    "policy_id": "POL-HL-L07",
+    "incident": {
+      "date": "2026-03-17",
+      "type": "collision",
+      "description": "Le moteur a casse net sur l'autoroute, aucun choc ; depanneuse jusqu'au garage."
+    },
+    "estimated_amount_eur": 1900,
+    "declared_at": "2026-03-18",
+    "attachments": [
+      "files/CLM-HL-L07/photo-side.svg",
+      "files/CLM-HL-L07/repair-estimate.txt"
+    ],
+    "reported_by": "policyholder"
+  },
+  {
+    "claim_id": "CLM-HL-L08",
+    "policy_id": "POL-HL-L08",
+    "incident": {
+      "date": "2026-06-30",
+      "type": "collision",
+      "description": "Accrochage leger en sortant d'une place de parking, aile arriere gauche rayee."
+    },
+    "estimated_amount_eur": 640,
+    "declared_at": "2026-06-30",
+    "attachments": [
+      "files/CLM-HL-L08/photo-side.svg",
+      "files/CLM-HL-L08/photo-rear.svg",
+      "files/CLM-HL-L08/repair-estimate.pdf"
+    ],
+    "reported_by": "policyholder"
+  }
+]

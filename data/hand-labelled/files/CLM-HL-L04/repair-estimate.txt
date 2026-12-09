@@ -1,0 +1,9 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-HL-L04
+Vehicule: modele fictif VC-07
+Zone: aile arriere gauche
+Pieces: 900 EUR
+Main d'oeuvre: 700 EUR
+Peinture: 400 EUR
+Montant total TTC: 2000 EUR
+Date du devis: 2026-05-05
