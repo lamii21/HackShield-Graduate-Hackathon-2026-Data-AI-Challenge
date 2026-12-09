@@ -1,11 +1,12 @@
-pydantic>=2.6,<3
-numpy>=1.26
-pillow>=10
-pymupdf>=1.24
-pypdf>=4
-rank-bm25>=0.2.2
-jsonschema>=4.21
-streamlit>=1.40
-pytest>=8
-ruff>=0.5
-# Optional, image model trained on VehiDE: pip install ultralytics
+# Core runtime and test dependencies, pinned so both machines and the judges get the same numbers.
+# Requires Python >= 3.12 (numpy 2.5 needs it). Optional image model: requirements-vision.txt
+pydantic==2.14.4
+numpy==2.5.5
+pillow==13.0.0
+pymupdf==2.2
+pypdf==7.3.1
+rank-bm25==0.2.2
+jsonschema==4.26.0
+streamlit==1.68.0
+pytest==9.2.0
+ruff==0.17.6
