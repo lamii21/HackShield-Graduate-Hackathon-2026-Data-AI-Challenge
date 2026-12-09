@@ -1,0 +1,8 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-HL-L01
+Vehicule: modele fictif VC-07
+Zone: pare-brise
+Pare-brise: 310 EUR
+Pose: 110 EUR
+Montant total TTC: 420 EUR
+Date du devis: 2026-10-05

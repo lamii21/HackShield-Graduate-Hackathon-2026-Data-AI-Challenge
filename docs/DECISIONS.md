@@ -75,3 +75,9 @@ Ordre de priorité : police absente → exclusion / garantie absente (C-02) → 
   - aucune citation invalide, aucune décision sans citation valide.
 - **Limite assumée** : les splits synthétiques partagent nos conventions de rendu (marqueurs rouges, gabarits de devis). Ils mesurent la logique de décision et la robustesse aux perturbations, pas la perception réelle : les images réelles sont mesurées sur VehiDE, et des cas étiquetés à la main par l'équipe compléteront le banc. Le split test ayant été examiné pendant la construction du banc, un nouveau test sera tiré avec une autre graine au gel du code.
 - **Auteur** : lamii21.
+
+## D-11 · Cas étiquetés à la main : étiquetage croisé à l'aveugle avec pré-enregistrement
+- **Contexte** : les labels générés viennent de nos propres règles ; il faut aussi des labels posés par des personnes, sur des situations que les gabarits ne couvrent pas.
+- **Décision** : chaque membre écrit environ 8 dossiers et les étiquette ; l'autre les étiquette à l'aveugle à partir des seules pièces. L'empreinte SHA-256 des labels d'auteur est versionnée avant le fichier, ce qui prouve qu'ils n'ont pas été retouchés après lecture des labels à l'aveugle. `handlabel agree` calcule l'accord et le kappa de Cohen ; les désaccords sont arbitrés à deux et notés ; `make eval` mesure le pipeline sur les labels arbitrés. Protocole : `data/hand-labelled/README.md`.
+- **Premiers dossiers** (lamii21, `CLM-HL-L01` à `L08`) : bris de glace, police récente, franchise supérieure au devis, déclaration tardive avec écart de montant, vol sans pièce, photo de l'avant pour un choc arrière, panne moteur déclarée en collision, dossier de contrôle complet.
+- **Auteur** : lamii21.

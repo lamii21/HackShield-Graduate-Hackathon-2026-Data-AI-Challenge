@@ -1,0 +1,9 @@
+DOCUMENT SYNTHETIQUE - DEVIS DE REPARATION
+Reference: DEV-HL-L06
+Vehicule: modele fictif VC-07
+Zone: pare-chocs arriere et hayon
+Pieces: 1200 EUR
+Main d'oeuvre: 650 EUR
+Peinture: 400 EUR
+Montant total TTC: 2250 EUR
+Date du devis: 2026-08-23

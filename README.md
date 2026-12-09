@@ -60,6 +60,8 @@ Découpage : le fichier d'annotations `val` officiel de VehiDE sert de **split d
 
 Erreurs du split test par étape (première étape fautive) : agent document 29, fraude / cohérence 2, agent image 1. Elles viennent surtout de mises en page de devis inconnues : faute de pouvoir lire le devis, le système envoie le dossier en revue humaine. Détails par dossier : `results/eval/test-cases.json` ; figures : `results/plots/`.
 
+Des dossiers écrits à la main par l'équipe et étiquetés à l'aveugle complètent le banc (`data/hand-labelled/`, protocole avec pré-enregistrement des labels : [D-11](docs/DECISIONS.md)).
+
 ## Architecture
 
 ```text
