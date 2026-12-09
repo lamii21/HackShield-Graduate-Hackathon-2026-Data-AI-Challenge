@@ -3,6 +3,8 @@
 import ast
 import json
 import random
+import sys
+import types
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -110,9 +112,48 @@ def test_notebook_survives_corrupt_images_and_fails_fast(notebook):
 def test_notebook_also_runs_on_colab(notebook):
     """Plan B when the Kaggle GPU queue is long: same notebook on Colab, Kaggle paths unchanged."""
     text = "".join("".join(c["source"]) for c in notebook["cells"])
-    assert 'ON_COLAB = not ON_KAGGLE and ("COLAB_RELEASE_TAG" in os.environ' in text
+    assert 'ON_COLAB = "COLAB_RELEASE_TAG" in os.environ or "google.colab" in sys.modules' in text
     assert 'OUT_DIR = Path("/content/vehide_outputs")' in text
     assert 'kagglehub.dataset_download(f"{VEHIDE_HANDLE}/versions/{VEHIDE_VERSION}")' in text
     assert 'KAGGLEHUB_VERSION = "1.0.3"' in text and "VEHIDE_VERSION = 1" in text
     assert "shutil.make_archive(str(OUT_DIR)" in text  # one zip for scripts/import_kaggle_outputs.py
     assert "KAGGLE_KEY" in text and "userdata.get" in text  # credentials from Colab secrets only
+
+
+def _settings(notebook, monkeypatch, env: dict[str, str], colab_module: bool) -> dict:
+    """Run the settings cell under a fake environment and return its variables."""
+    for var in ("COLAB_RELEASE_TAG", "KAGGLE_KERNEL_RUN_TYPE"):
+        monkeypatch.delenv(var, raising=False)
+    for var, value in env.items():
+        monkeypatch.setenv(var, value)
+    if colab_module:
+        monkeypatch.setitem(sys.modules, "google.colab", types.ModuleType("google.colab"))
+    else:
+        monkeypatch.delitem(sys.modules, "google.colab", raising=False)
+    cell = next(
+        "".join(c["source"]) for c in notebook["cells"] if "".join(c["source"]).startswith("# Settings")
+    )
+    scope: dict = {}
+    exec(compile(cell, "settings", "exec"), scope)  # noqa: S102 - our own notebook cell
+    return scope
+
+
+@pytest.mark.parametrize(
+    ("env", "colab_module", "expected"),
+    [
+        ({"KAGGLE_KERNEL_RUN_TYPE": "Batch"}, False, "kaggle"),
+        ({"COLAB_RELEASE_TAG": "release-colab-x"}, False, "colab"),
+        ({}, True, "colab"),
+        ({"COLAB_RELEASE_TAG": "x", "KAGGLE_KERNEL_RUN_TYPE": "Interactive"}, False, "colab"),
+        ({}, False, "other"),
+    ],
+)
+def test_environment_detection(notebook, monkeypatch, env, colab_module, expected):
+    s = _settings(notebook, monkeypatch, env, colab_module)
+    got = "colab" if s["ON_COLAB"] else "kaggle" if s["ON_KAGGLE"] else "other"
+    assert got == expected
+    assert not (s["ON_COLAB"] and s["ON_KAGGLE"])
+    if expected == "colab":
+        assert s["OUT_DIR"] == Path("/content/vehide_outputs") and s["WORK_DIR"] == Path("/content/work")
+    else:
+        assert s["OUT_DIR"] == Path("/kaggle/working/vehide_outputs")
