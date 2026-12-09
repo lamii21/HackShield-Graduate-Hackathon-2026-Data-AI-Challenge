@@ -42,8 +42,8 @@ REVIEWS_DIR = Path(os.getenv("VERICLAIM_REVIEWS_DIR") or RESULTS_DIR / "reviews"
 GENERATED_DIR = Path(os.getenv("VERICLAIM_GENERATED_DIR") or DATA_DIR / "generated")
 
 SEED = 42
-# Final test split (eval/freeze.py, D-16): never drawn before the code freeze (Moroccan time, UTC+1).
-FREEZE_NOT_BEFORE = os.getenv("VERICLAIM_FREEZE_NOT_BEFORE") or "2026-12-10T14:00:00+01:00"
+# Final test split (eval/freeze.py, D-16): not drawn before the freeze, Wed Dec 9 21:00 (Morocco, UTC+1).
+FREEZE_NOT_BEFORE = os.getenv("VERICLAIM_FREEZE_NOT_BEFORE") or "2026-12-09T21:00:00+01:00"
 
 # Image agent backend: "heuristic" (no download needed, used by the tests), "onnx" (VehiDE model
 # exported by notebooks/vehide_train_kaggle.ipynb, run with onnxruntime) or "yolo" (ultralytics .pt).
