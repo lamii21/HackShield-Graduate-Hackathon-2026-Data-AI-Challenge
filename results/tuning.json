@@ -1,0 +1,385 @@
+{
+  "split": "dev",
+  "n": 200,
+  "costs": {
+    "wrong_automatic": 5,
+    "missed_fraud_review": 3,
+    "other_route_error": 1
+  },
+  "current": {
+    "AMOUNT_MISMATCH_RATIO": 1.5,
+    "FRAUD_LOW_MAX": 0.3,
+    "FRAUD_HIGH_MIN": 0.6
+  },
+  "recommended": {
+    "AMOUNT_MISMATCH_RATIO": 1.5,
+    "FRAUD_LOW_MAX": 0.3,
+    "FRAUD_HIGH_MIN": 0.6
+  },
+  "changes": {},
+  "amount_ratio_sweep": [
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.2
+      },
+      "cost": 6,
+      "outcome_accuracy": 0.97,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 6,
+        "fn": 0,
+        "tn": 162,
+        "precision": 0.8421,
+        "recall": 1.0,
+        "f1": 0.9143
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.25
+      },
+      "cost": 3,
+      "outcome_accuracy": 0.985,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 3,
+        "fn": 0,
+        "tn": 165,
+        "precision": 0.9143,
+        "recall": 1.0,
+        "f1": 0.9552
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.3
+      },
+      "cost": 1,
+      "outcome_accuracy": 0.995,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 1,
+        "fn": 0,
+        "tn": 167,
+        "precision": 0.9697,
+        "recall": 1.0,
+        "f1": 0.9846
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.35
+      },
+      "cost": 1,
+      "outcome_accuracy": 0.995,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 1,
+        "fn": 0,
+        "tn": 167,
+        "precision": 0.9697,
+        "recall": 1.0,
+        "f1": 0.9846
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.4
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.45
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.5
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.6
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.8
+      },
+      "cost": 3,
+      "outcome_accuracy": 0.995,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 31,
+        "fp": 0,
+        "fn": 1,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 0.9688,
+        "f1": 0.9842
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 2.0
+      },
+      "cost": 3,
+      "outcome_accuracy": 0.995,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 31,
+        "fp": 0,
+        "fn": 1,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 0.9688,
+        "f1": 0.9842
+      },
+      "official_cases_pass": true
+    }
+  ],
+  "risk_threshold_sweep": [
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.5,
+        "FRAUD_LOW_MAX": 0.2,
+        "FRAUD_HIGH_MIN": 0.5
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.5,
+        "FRAUD_LOW_MAX": 0.2,
+        "FRAUD_HIGH_MIN": 0.6
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.5,
+        "FRAUD_LOW_MAX": 0.2,
+        "FRAUD_HIGH_MIN": 0.7
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": false
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.5,
+        "FRAUD_LOW_MAX": 0.3,
+        "FRAUD_HIGH_MIN": 0.5
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.5,
+        "FRAUD_LOW_MAX": 0.3,
+        "FRAUD_HIGH_MIN": 0.6
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.5,
+        "FRAUD_LOW_MAX": 0.3,
+        "FRAUD_HIGH_MIN": 0.7
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": false
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.5,
+        "FRAUD_LOW_MAX": 0.4,
+        "FRAUD_HIGH_MIN": 0.5
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.5,
+        "FRAUD_LOW_MAX": 0.4,
+        "FRAUD_HIGH_MIN": 0.6
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": true
+    },
+    {
+      "params": {
+        "AMOUNT_MISMATCH_RATIO": 1.5,
+        "FRAUD_LOW_MAX": 0.4,
+        "FRAUD_HIGH_MIN": 0.7
+      },
+      "cost": 0,
+      "outcome_accuracy": 1.0,
+      "wrong_automatic": 0,
+      "fraud_review": {
+        "tp": 32,
+        "fp": 0,
+        "fn": 0,
+        "tn": 168,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "official_cases_pass": false
+    }
+  ],
+  "note": "Tuned on dev only. Ties keep the documented prior. The test split was not read."
+}
