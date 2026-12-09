@@ -11,3 +11,22 @@ participants-github.csv
 invite-results-*.csv
 HackShield-2026-Data-AI-participants.xlsx
 participants-email-list*.txt
+# --- TwinNeurons ---
+.venv/
+venv/
+*.pyc
+.ipynb_checkpoints/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+# Datasets and model weights stay local (licences, size)
+data/vehide/*
+!data/vehide/README.md
+data/processed/
+models/
+*.pt
+*.onnx
+runs/
+mlruns/
+.DS_Store

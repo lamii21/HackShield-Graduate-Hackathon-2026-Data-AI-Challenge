@@ -1,0 +1,11 @@
+pydantic>=2.6,<3
+numpy>=1.26
+pillow>=10
+pymupdf>=1.24
+pypdf>=4
+rank-bm25>=0.2.2
+jsonschema>=4.21
+streamlit>=1.40
+pytest>=8
+ruff>=0.5
+# Optional, image model trained on VehiDE: pip install ultralytics

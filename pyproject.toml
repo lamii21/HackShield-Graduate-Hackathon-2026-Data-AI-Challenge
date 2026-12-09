@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vericlaim"
+version = "0.1.0"
+description = "Explainable and traceable automobile insurance claim processing (HackShield 2026, team TwinNeurons)"
+requires-python = ">=3.10"
+dependencies = [
+  "pydantic>=2.6",
+  "numpy>=1.26",
+  "pillow>=10",
+  "pymupdf>=1.24",
+  "pypdf>=4",
+  "rank-bm25>=0.2.2",
+  "jsonschema>=4.21",
+]
+
+[project.optional-dependencies]
+app = ["streamlit>=1.40"]
+vision = ["ultralytics>=8.2"]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]
