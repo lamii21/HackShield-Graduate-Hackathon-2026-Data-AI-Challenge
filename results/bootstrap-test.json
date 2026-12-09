@@ -1,0 +1,60 @@
+{
+  "split": "test",
+  "n": 300,
+  "n_resamples": 2000,
+  "confidence": 0.95,
+  "seed": 42,
+  "method": "percentile bootstrap over cases, metrics recomputed by bench.split_metrics",
+  "metrics": {
+    "outcome_accuracy": {
+      "estimate": 0.9533,
+      "low": 0.93,
+      "high": 0.9767,
+      "undefined_resamples": 0
+    },
+    "route_accuracy": {
+      "estimate": 0.9533,
+      "low": 0.93,
+      "high": 0.9767,
+      "undefined_resamples": 0
+    },
+    "automatic_precision": {
+      "estimate": 0.9774,
+      "low": 0.9496,
+      "high": 1.0,
+      "undefined_resamples": 0
+    },
+    "human_review_rate": {
+      "estimate": 0.5567,
+      "low": 0.5,
+      "high": 0.6101,
+      "undefined_resamples": 0
+    },
+    "required_citation_recall": {
+      "estimate": 0.9615,
+      "low": 0.9365,
+      "high": 0.9843,
+      "undefined_resamples": 0
+    },
+    "fraud_review_precision": {
+      "estimate": 1.0,
+      "low": 1.0,
+      "high": 1.0,
+      "undefined_resamples": 0,
+      "rule_of_three_low": 0.9268,
+      "denominator": 41
+    },
+    "fraud_review_recall": {
+      "estimate": 0.8913,
+      "low": 0.7931,
+      "high": 0.9767,
+      "undefined_resamples": 0
+    },
+    "fraud_score_auc": {
+      "estimate": 0.9538,
+      "low": 0.9035,
+      "high": 0.9946,
+      "undefined_resamples": 0
+    }
+  }
+}
