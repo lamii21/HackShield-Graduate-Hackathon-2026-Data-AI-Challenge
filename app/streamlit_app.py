@@ -5,7 +5,6 @@ Run: streamlit run app/streamlit_app.py
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
@@ -38,6 +37,8 @@ c3.metric("Risque de fraude", f"{d.fraud_score:.2f}", d.fraud_risk, delta_color=
 c4.metric("Montant éligible", f"{d.eligible_amount_eur:g} EUR" if d.eligible_amount_eur is not None else "-")
 
 st.subheader("Raisonnement de l'arbitre (aveugle aux pièces brutes)")
+state = getattr(d.state, "value", d.state)
+st.caption(f"Règle appliquée : `{d.rule}` · état : `{state}`")
 for s in d.statements:
     st.markdown(f"- {s.text}  \n  ↳ citations : `{'`, `'.join(s.citations)}`")
 if d.errors:
@@ -66,9 +67,8 @@ with tab_ev:
         for i in store.consistency.issues:
             st.markdown(f"- {i}")
 with tab_fraud:
-    stage = next((s for s in trace["stages"] if s.get("stage") == "fraud_aggregator"), None)
-    if stage and stage["signals"]:
-        st.dataframe(stage["signals"], width="stretch")
+    if store and store.fraud.details:
+        st.dataframe([s.model_dump() for s in store.fraud.details], width="stretch")
     else:
         st.info("Aucun signal de fraude.")
     st.caption("Un signal n'est pas une preuve de fraude (clause C-04) : il déclenche une revue humaine.")
@@ -83,7 +83,7 @@ with tab_img:
 with tab_letter:
     st.text(d.letter or "")
 with tab_trace:
-    st.json(trace)
+    st.json(trace.model_dump(mode="json"))
     st.download_button(
-        "Télécharger la trace", json.dumps(trace, indent=2, default=str), file_name=f"{d.claim_id}-trace.json"
+        "Télécharger la trace", trace.model_dump_json(indent=2), file_name=f"{d.claim_id}-trace.json"
     )

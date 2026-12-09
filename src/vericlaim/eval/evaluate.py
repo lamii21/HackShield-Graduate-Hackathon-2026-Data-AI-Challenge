@@ -49,13 +49,10 @@ def evaluate_official() -> list[dict]:
                 "fraud_risk_ok": d.fraud_risk == exp["fraud_risk"],
                 "citations_ok": set(exp["required_citations"]) <= cites,
                 "eligible_amount_eur": d.eligible_amount_eur,
-                "latency_ms": res["trace"]["total_ms"],
-                "invalid_citations": sum(
-                    1
-                    for s in res["trace"]["stages"]
-                    if s.get("stage") == "arbiter"
-                    for _ in s.get("rejected_citations", [])
-                ),
+                "state": getattr(d.state, "value", d.state),
+                "rule": d.rule,
+                "latency_ms": res["trace"].total_ms,
+                "invalid_citations": d.citation_report.rejected_attempts if d.citation_report else 0,
             }
         )
     return rows
@@ -83,7 +80,7 @@ def evaluate_perturbations() -> list[dict]:
                 "error_states": sorted(states),
                 "expected": exp,
                 "ok": ok,
-                "latency_ms": res["trace"].get("total_ms"),
+                "latency_ms": res["trace"].total_ms,
             }
         )
     return rows

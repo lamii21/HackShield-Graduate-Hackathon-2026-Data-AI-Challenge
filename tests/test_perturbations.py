@@ -18,4 +18,4 @@ def test_perturbation_behaviour(synthetic, tmp_path, name):
     if "error_state" in exp:
         assert exp["error_state"] in {e.state.value for e in d.errors}
     # The pipeline always produces an observable trace, even on failure.
-    assert res["trace"]["stages"]
+    assert res["trace"].stages

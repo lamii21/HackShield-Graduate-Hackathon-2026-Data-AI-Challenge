@@ -17,6 +17,7 @@ import numpy as np
 
 from .. import config
 from ..schemas import AgentResult, Attachment, ClaimFile, ErrorState, Evidence, PipelineError
+from .ids import unique_slugs
 
 
 @dataclass
@@ -107,11 +108,7 @@ def severity_from(detections: list[Detection]) -> str:
     return "severe"
 
 
-def _slug(path: Path) -> str:
-    return "".join(c if c.isalnum() else "-" for c in path.stem.lower()).strip("-")
-
-
-def _analyse(att: Attachment, detector) -> AgentResult:
+def _analyse(att: Attachment, img_slug: str, detector) -> AgentResult:
     res = AgentResult(agent="image_agent")
     try:
         img = load_rgb(att.path)
@@ -148,12 +145,13 @@ def _analyse(att: Attachment, detector) -> AgentResult:
     )
     res.evidences.append(
         Evidence(
-            evidence_id=f"ev-img-{_slug(att.path)}",
+            evidence_id=f"ev-image-{img_slug}",
             source_type="image",
             source_ref=att.ref,
             claim=claim,
             confidence=round(conf, 2),
             attributes={
+                "field": "damage",
                 "damage_detected": damaged,
                 "severity": sev,
                 "detections": [
@@ -173,11 +171,19 @@ def _analyse(att: Attachment, detector) -> AgentResult:
 
 
 def run(claim: ClaimFile) -> AgentResult:
-    """Analyse every image attachment of the claim."""
-    out = AgentResult(agent="image_agent")
+    """Analyse every image attachment of the claim.
+
+    Args:
+        claim: The normalised claim.
+
+    Returns:
+        One ``damage`` evidence per usable image, quality errors, images read and backend.
+    """
     detector = get_detector()
-    for att in (a for a in claim.attachments if a.kind == "image" and a.exists):
-        r = _analyse(att, detector)
+    images = [a for a in claim.attachments if a.kind == "image" and a.exists]
+    out = AgentResult(agent="image_agent", input_refs=[a.ref for a in images], backend=detector.name)
+    for att, img_slug in zip(images, unique_slugs([a.path for a in images]), strict=True):
+        r = _analyse(att, img_slug, detector)
         out.evidences += r.evidences
         out.errors += r.errors
     return out
