@@ -8,13 +8,14 @@ Le système reçoit un dossier, analyse trois modalités (formulaire, devis, pho
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
-make run      # ou : PYTHONPATH=src python -m vericlaim --all
-make test     # ou : python -m pytest -q
-make eval     # ou : PYTHONPATH=src python -m vericlaim.eval.evaluate
-make demo     # ou : streamlit run app/streamlit_app.py
+python tasks.py run      # ou : make run   (4 cas officiels -> results/)
+python tasks.py test     # ou : make test
+python tasks.py eval     # ou : make eval  (banc dev/test -> results/metrics.json)
+python tasks.py demo     # ou : make demo  (interface Streamlit)
+python tasks.py report   # ou : make report (report/report.pdf depuis results/)
 ```
 
-Sous Windows sans `make` : `set PYTHONPATH=src` (cmd) ou `$env:PYTHONPATH="src"` (PowerShell), puis les commandes `python -m ...` ci-dessus.
+`tasks.py` fonctionne à l'identique sous Windows, macOS et Linux, sans `make` ni variable `PYTHONPATH` à régler : il ajoute `src/` lui-même. Pour lancer directement un module `python -m vericlaim...`, définir d'abord `PYTHONPATH=src` (`$env:PYTHONPATH="src"` sous PowerShell, `set PYTHONPATH=src` sous cmd). Le `Makefile` ne fait que lui transmettre ses cibles. `python tasks.py help` liste toutes les tâches (`setup`, `run`, `sample`, `generate`, `eval`, `tune`, `plots`, `test`, `lint`, `format`, `demo`, `report`, `all`).
 
 Aucun téléchargement n'est nécessaire pour la démo : l'agent image utilise un détecteur de base. Le modèle entraîné sur VehiDE s'active avec `VERICLAIM_IMAGE_BACKEND=onnx` (fichier `models/vehide-yolo.onnx`, exécuté avec onnxruntime, sans torch).
 
