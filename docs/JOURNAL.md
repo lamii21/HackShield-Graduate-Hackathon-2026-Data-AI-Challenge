@@ -87,3 +87,14 @@
 **Prochaine étape** : lancer le carnet sur Kaggle, importer les sorties, mesurer le modèle sur les échantillons de référence et sur nos images synthétiques.
 
 **Bloquants** : aucun.
+
+## Mer. 9 déc., 12:10 — agent document (lamii21)
+
+**Fait** : agent document réécrit avec des règles guidées par les libellés (D-14), 18 tests unitaires sur des devis écrits pour l'occasion. Dev inchangé (100 %) ; test : 95,3 % de dossiers correctement décidés (contre 89,3 %), erreurs de l'agent document 29 → 11, aucune nouvelle décision automatique fausse.
+
+**Ce qui a échoué et pourquoi** : les premières métadonnées d'extraction (devise, libellé) étaient des attributs de premier niveau, donc des valeurs de support pour le validateur de citations : « EUR » suffisait à valider une affirmation fausse sur le montant. Le test de traçabilité l'a détecté ; elles sont maintenant dans un dictionnaire imbriqué, ignoré par le validateur.
+
+**Prochaine étape** : importer les sorties Kaggle dès la fin de l'entraînement, commit du modèle ONNX avec sa fiche.
+
+**Bloquants** : aucun.
+

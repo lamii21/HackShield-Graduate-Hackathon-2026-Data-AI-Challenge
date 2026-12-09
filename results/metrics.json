@@ -7,8 +7,8 @@
     "required_citation_recall": 1.0,
     "human_review_rate": 0.5,
     "invalid_citation_rate": 0.0,
-    "latency_ms_mean": 458.15,
-    "latency_ms_p95": 1695.0,
+    "latency_ms_mean": 59.2,
+    "latency_ms_p95": 167.09,
     "estimated_cost_eur_per_claim": 0.0
   },
   "perturbations": {
@@ -167,19 +167,19 @@
       }
     },
     "held_out_outcome_accuracy": null,
-    "latency_ms_mean": 85.68,
-    "latency_ms_p95": 178.5,
+    "latency_ms_mean": 54.1,
+    "latency_ms_p95": 100.27,
     "estimated_cost_eur_per_claim": 0.0
   },
   "test": {
     "n": 300,
-    "outcome_accuracy": 0.8933,
-    "decision_accuracy": 0.94,
-    "route_accuracy": 0.8933,
+    "outcome_accuracy": 0.9533,
+    "decision_accuracy": 0.9733,
+    "route_accuracy": 0.9533,
     "route_confusion": {
       "automatic": {
-        "automatic": 116,
-        "human_review": 22,
+        "automatic": 130,
+        "human_review": 8,
         "fraud_review": 0
       },
       "human_review": {
@@ -189,46 +189,46 @@
       },
       "fraud_review": {
         "automatic": 2,
-        "human_review": 7,
-        "fraud_review": 37
+        "human_review": 3,
+        "fraud_review": 41
       }
     },
     "route_precision_recall": {
       "automatic": {
-        "precision": 0.9748,
-        "recall": 0.8406
+        "precision": 0.9774,
+        "recall": 0.942
       },
       "human_review": {
-        "precision": 0.7986,
+        "precision": 0.9127,
         "recall": 0.9914
       },
       "fraud_review": {
         "precision": 1.0,
-        "recall": 0.8043
+        "recall": 0.8913
       }
     },
-    "automatic_decisions": 119,
-    "automatic_precision": 0.9748,
+    "automatic_decisions": 133,
+    "automatic_precision": 0.9774,
     "wrong_automatic_decisions": [
       "CLM-GEN-TEST-0158",
       "CLM-GEN-TEST-0178",
       "CLM-GEN-TEST-0261"
     ],
-    "human_review_rate": 0.6033,
-    "required_citation_recall": 0.9077,
+    "human_review_rate": 0.5567,
+    "required_citation_recall": 0.9615,
     "invalid_citation_rate": 0.0,
     "decisions_without_valid_citation": 0,
     "eligible_amount_accuracy": 1.0,
     "fraud_review_detection": {
-      "tp": 37,
+      "tp": 41,
       "fp": 0,
-      "fn": 9,
+      "fn": 5,
       "tn": 254,
       "precision": 1.0,
-      "recall": 0.8043,
-      "f1": 0.8915
+      "recall": 0.8913,
+      "f1": 0.9425
     },
-    "fraud_score_auc": 0.864,
+    "fraud_score_auc": 0.9425,
     "fraud_false_positives": [],
     "fraud_false_negatives": [
       {
@@ -241,26 +241,7 @@
         "fraud_signals": [],
         "stage_problems": {
           "document_agent": [
-            "estimate_amount: got None, expected 5604.0",
-            "estimate_date: got None, expected '2026-10-07'"
-          ],
-          "fraud_consistency": [
-            "material signals: got [], expected ['amount_mismatch']"
-          ]
-        }
-      },
-      {
-        "claim_id": "CLM-GEN-TEST-0086",
-        "scenario": "fraud_amount_inflated",
-        "perturbation": "estimate_layout_variant",
-        "expected_route": "fraud_review",
-        "route": "human_review",
-        "fraud_score": 0.0,
-        "fraud_signals": [],
-        "stage_problems": {
-          "document_agent": [
-            "estimate_amount: got None, expected 429.0",
-            "estimate_date: got None, expected '2026-08-02'"
+            "estimate_amount: got None, expected 5604.0"
           ],
           "fraud_consistency": [
             "material signals: got [], expected ['amount_mismatch']"
@@ -273,33 +254,13 @@
         "perturbation": "estimate_english",
         "expected_route": "fraud_review",
         "route": "human_review",
-        "fraud_score": 0.0,
-        "fraud_signals": [],
+        "fraud_score": 0.35,
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
         "stage_problems": {
           "document_agent": [
-            "estimate_amount: got None, expected 5234.0",
-            "estimate_date: got None, expected '2026-07-26'"
-          ],
-          "fraud_consistency": [
-            "material signals: got [], expected ['estimate_before_incident']"
-          ]
-        }
-      },
-      {
-        "claim_id": "CLM-GEN-TEST-0148",
-        "scenario": "fraud_amount_inflated",
-        "perturbation": "estimate_layout_variant",
-        "expected_route": "fraud_review",
-        "route": "human_review",
-        "fraud_score": 0.0,
-        "fraud_signals": [],
-        "stage_problems": {
-          "document_agent": [
-            "estimate_amount: got None, expected 252.0",
-            "estimate_date: got None, expected '2026-05-28'"
-          ],
-          "fraud_consistency": [
-            "material signals: got [], expected ['amount_mismatch']"
+            "estimate_amount: got None, expected 5234.0"
           ]
         }
       },
@@ -316,13 +277,43 @@
             "material signals: got [], expected ['amount_mismatch']"
           ]
         }
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0178",
+        "scenario": "fraud_amount_inflated",
+        "perturbation": null,
+        "expected_route": "fraud_review",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "stage_problems": {
+          "fraud_consistency": [
+            "material signals: got [], expected ['amount_mismatch']"
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0179",
+        "scenario": "fraud_estimate_before_incident",
+        "perturbation": "estimate_english",
+        "expected_route": "fraud_review",
+        "route": "human_review",
+        "fraud_score": 0.35,
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 5739.0"
+          ]
+        }
       }
     ],
     "fraud_patterns_hidden_by_missing_evidence": 5,
     "errors_by_stage": {
       "intake": 0,
       "form_agent": 0,
-      "document_agent": 29,
+      "document_agent": 11,
       "image_agent": 1,
       "fraud_consistency": 2,
       "contract_reasoner": 0,
@@ -331,13 +322,13 @@
     "stage_problem_rate": {
       "intake": 0.0,
       "form_agent": 0.0,
-      "document_agent": 0.1133,
+      "document_agent": 0.0467,
       "image_agent": 0.0567,
-      "fraud_consistency": 0.0367,
+      "fraud_consistency": 0.0167,
       "contract_reasoner": 0.0
     },
     "agent_failure_rate": {
-      "document_agent": 0.1567,
+      "document_agent": 0.09,
       "image_agent": 0.05,
       "intake": 0.08
     },
@@ -352,19 +343,19 @@
       },
       "covered_clean": {
         "n": 96,
-        "outcome_accuracy": 0.875
+        "outcome_accuracy": 0.9583
       },
       "covered_weak_signals": {
         "n": 22,
-        "outcome_accuracy": 0.8636
+        "outcome_accuracy": 0.9545
       },
       "excluded_mechanical": {
         "n": 21,
-        "outcome_accuracy": 0.7619
+        "outcome_accuracy": 0.8571
       },
       "fraud_amount_inflated": {
         "n": 20,
-        "outcome_accuracy": 0.65
+        "outcome_accuracy": 0.85
       },
       "fraud_combined": {
         "n": 12,
@@ -388,7 +379,7 @@
       },
       "uncovered_peril": {
         "n": 22,
-        "outcome_accuracy": 0.9091
+        "outcome_accuracy": 1.0
       }
     },
     "by_perturbation": {
@@ -406,7 +397,7 @@
       },
       "estimate_layout_variant": {
         "n": 20,
-        "outcome_accuracy": 0.1
+        "outcome_accuracy": 1.0
       },
       "malformed_date": {
         "n": 11,
@@ -429,9 +420,9 @@
         "outcome_accuracy": 0.9444
       }
     },
-    "held_out_outcome_accuracy": 0.5522,
-    "latency_ms_mean": 83.82,
-    "latency_ms_p95": 165.42,
+    "held_out_outcome_accuracy": 0.8209,
+    "latency_ms_mean": 70.93,
+    "latency_ms_p95": 204.85,
     "estimated_cost_eur_per_claim": 0.0
   },
   "protocol": {
