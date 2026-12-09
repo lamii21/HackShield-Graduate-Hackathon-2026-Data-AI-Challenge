@@ -169,3 +169,76 @@ def test_fraud_review_sentence_states_cited_evidence_values(results):
     decision, rejected, _ = arbiter.arbitrate(store, contract.retrieve(store, retriever), retriever.ids())
     assert decision.rule == "R5-fraud-review" and not rejected
     assert "ev-pdf-test-estimate-zone : hayon" in decision.statements[-1].text
+
+
+PRECISE_STORE = EvidenceStore(
+    claim_id="CLM-T",
+    evidences=[
+        Evidence(
+            evidence_id="ev-pdf-amount",
+            source_type="pdf",
+            claim="Total 1850 EUR, devis DEV-001",
+            confidence=0.9,
+            attributes={"field": "estimate_amount", "amount_eur": 1850.0, "reference": "DEV-001"},
+        ),
+        Evidence(
+            evidence_id="ev-form-incident-type",
+            source_type="form",
+            claim="collision",
+            confidence=1.0,
+            attributes={"field": "incident_type", "incident_type": "collision"},
+        ),
+        Evidence(
+            evidence_id="ev-policy-coverage",
+            source_type="form",
+            claim="POL-1 covers collision_damage",
+            confidence=1.0,
+            attributes={"field": "policy_coverage", "policy_id": "POL-1", "coverage": ["collision_damage"]},
+        ),
+    ],
+)
+
+
+@pytest.mark.parametrize(
+    ("text", "cite", "ok"),
+    [
+        ("Devis de 1850 EUR.", "ev-pdf-amount", True),
+        ("Devis DEV-001 recu.", "ev-pdf-amount", False),  # reference is metadata, not the amount
+        ("Devis de 18500 EUR.", "ev-pdf-amount", False),  # 1850 inside a longer number
+        ("Devis de 1850,50 EUR.", "ev-pdf-amount", False),  # 1850 followed by decimals
+        ("Garantie collision_damage.", "ev-form-incident-type", False),  # collision inside a word
+        ("Sinistre collision.", "ev-form-incident-type", True),
+        ("Police POL-1 active.", "ev-policy-coverage", False),  # policy id is not the coverage
+        ("Police couvrant collision_damage.", "ev-policy-coverage", True),
+    ],
+)
+def test_level_3_requires_the_precise_value_as_a_whole_token(text, cite, ok):
+    checks = citations.check_citations(
+        _decision([Statement(text=text, citations=[cite])]), PRECISE_STORE, set()
+    )
+    assert (checks[0].level_failed is None) is ok, checks[0].message
+
+
+def test_level_2_rejects_a_contract_clause_that_was_not_retrieved():
+    d = _decision([Statement(text="Franchise.", citations=["C-05"])])
+    assert citations.check_citations(d, STORE, {"C-01", "C-05"})[0].level_failed is None
+    check = citations.check_citations(d, STORE, {"C-01", "C-05"}, retrieved={"C-01"})[0]
+    assert check.level_failed == 2 and "not retrieved" in check.message
+    check = citations.check_citations(d, STORE, {"C-01"}, retrieved={"C-01"})[0]
+    assert check.level_failed == 2 and "not in contract" in check.message
+
+
+def test_arbiter_rejects_a_clause_it_was_not_given(results):
+    """The arbiter only sees the retrieved clauses: citing another contract clause is rejected."""
+    store = results["CLM-SYN-001"]["evidence_store"]
+    retriever = default_retriever()
+    given = [c for c in contract.retrieve(store, retriever) if c.clause.clause_id != "C-02"]
+
+    def cites_unseen(s, clauses):
+        d = arbiter.decide(s, clauses)
+        d.statements[0].citations.append("C-02")
+        return d
+
+    decision, rejected, _ = arbiter.arbitrate(store, given, retriever.ids(), generator=cites_unseen)
+    assert any("C-02" in e.message and "not retrieved" in e.message for e in rejected)
+    assert decision.rule == "R0-citation-fallback"

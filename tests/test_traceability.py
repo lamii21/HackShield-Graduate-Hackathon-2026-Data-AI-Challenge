@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 import jsonschema
+import pytest
 
 from vericlaim import arbiter, config, contract
 from vericlaim.contract import default_retriever
@@ -26,21 +27,43 @@ def test_every_cited_id_exists(results):
 
 
 def test_blind_arbiter_decides_without_raw_files(results, monkeypatch):
-    """Retrieve clauses, make every file under data/ unreadable, then run the arbiter."""
+    """Retrieve clauses, make every file under data/ unreadable by every route the agents use
+    (open, Path.open/read_text/read_bytes, pymupdf.open, PIL.Image.open), then run the arbiter."""
+    import pymupdf
+    from PIL import Image
+
     retriever = default_retriever()
     clauses = {cid: contract.retrieve(r["evidence_store"], retriever) for cid, r in results.items()}
     data_dir = str(config.DATA_DIR.resolve())
-    real_open = builtins.open
 
-    def guarded_open(file, *args, **kwargs):
-        if str(Path(str(file)).resolve()).startswith(data_dir):
-            raise PermissionError(f"raw file access forbidden: {file}")
-        return real_open(file, *args, **kwargs)
+    def forbid(real):
+        def guarded(file=None, *args, **kwargs):
+            target = file if file is not None else kwargs.get("filename", "")
+            if isinstance(target, (str, Path)) and str(Path(str(target)).resolve()).startswith(data_dir):
+                raise PermissionError(f"raw file access forbidden: {target}")
+            return real(file, *args, **kwargs)
 
-    monkeypatch.setattr(builtins, "open", guarded_open)
-    monkeypatch.setattr(
-        Path, "read_text", lambda *a, **k: (_ for _ in ()).throw(PermissionError("raw file access forbidden"))
-    )
+        return guarded
+
+    def forbid_path(real):
+        def guarded(self, *args, **kwargs):
+            if str(self.resolve()).startswith(data_dir):
+                raise PermissionError(f"raw file access forbidden: {self}")
+            return real(self, *args, **kwargs)
+
+        return guarded
+
+    monkeypatch.setattr(builtins, "open", forbid(builtins.open))
+    monkeypatch.setattr(pymupdf, "open", forbid(pymupdf.open))
+    monkeypatch.setattr(Image, "open", forbid(Image.open))
+    for name in ("open", "read_text", "read_bytes"):
+        monkeypatch.setattr(Path, name, forbid_path(getattr(Path, name)))
+
+    sample = config.SYNTHETIC_DIR / "claims.json"  # the guard itself must bite
+    for read in (lambda: open(sample), sample.read_text, sample.read_bytes, lambda: pymupdf.open(sample)):
+        with pytest.raises(PermissionError):
+            read()
+
     for cid, r in results.items():
         decision, _, _ = arbiter.arbitrate(r["evidence_store"], clauses[cid], retriever.ids())
         assert decision.route == r["decision"].route or r["decision"].errors, cid

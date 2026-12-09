@@ -263,6 +263,14 @@ def arbitrate(
     malformed citation) or when any citation fails the 3-level check. Every rejection
     is kept and returned, so it stays observable in the decision and the trace.
 
+    Level 2 is checked against the clauses given to the arbiter (``clauses``), not the whole
+    contract: citing a clause the arbiter never saw is an error.
+
+    The retry only helps a generator that is not deterministic or can fail transiently (an LLM,
+    a replacement generator). The default ``decide`` returns the same output for the same
+    inputs, so for it a rejected output would be rejected again: the R0 fallback is what
+    protects the claim.
+
     Returns:
         (decision, rejected errors, attempts). The decision carries its CitationReport.
     """
@@ -280,7 +288,7 @@ def arbitrate(
                 )
             )
             continue
-        checks = check_citations(d, store, clause_ids)
+        checks = check_citations(d, store, clause_ids, {c.clause.clause_id for c in clauses})
         failed = [c for c in checks if c.level_failed is not None]
         if not failed:
             d.citation_report = CitationReport(checks=checks, attempts=attempt, rejected_attempts=attempt - 1)

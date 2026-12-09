@@ -21,6 +21,7 @@ Ordre de priorité : police absente → exclusion / garantie absente (C-02) → 
 ## D-03 · Validateur de citations à 3 niveaux
 - N1 : l'`evidence_id` existe dans l'EvidenceStore. N2 : la clause existe dans le contrat. N3 : la preuve soutient la phrase (une de ses valeurs apparaît dans le texte).
 - Sortie invalide → rejet journalisé → nouvelle tentative → repli en revue humaine (`citation_invalid`).
+- **Révision (Saadblkk, 9 déc.)** : N2 exige aussi que la clause fasse partie des clauses retrouvées pour le dossier (l'arbitre ne voit qu'elles) ; N3 exige la valeur précise de la preuve (`PRECISE_KEYS` : montant, dates, garanties..., pas les métadonnées) comme mot entier (« 1850 » ne valide plus « 18500 »). Sur les 200 dossiers dev, aucune décision ni aucun routage ne change. La nouvelle tentative ne sert qu'aux générateurs non déterministes (LLM, D-18) : `decide` relancé sur les mêmes entrées redonne la même sortie, le repli R0 est son filet. **Preuve** : `test_level_3_requires_the_precise_value_as_a_whole_token`, `test_level_2_rejects_a_contract_clause_that_was_not_retrieved`, `test_arbiter_rejects_a_clause_it_was_not_given`.
 - **Preuve** : `test_invented_citation_is_rejected`, `test_unsupported_citation_is_rejected`.
 
 ## D-04 · Recherche de clauses par section + BM25

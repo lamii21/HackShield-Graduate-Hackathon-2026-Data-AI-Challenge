@@ -34,7 +34,7 @@ from typing import Protocol
 from pydantic import ValidationError
 
 from . import config
-from .citations import check_citations, support_values
+from .citations import check_citations, precise_values
 from .schemas import Decision, EvidenceStore, Statement
 
 log = logging.getLogger(__name__)
@@ -147,7 +147,13 @@ def _parse(raw: str) -> str:
     return " ".join(text.split())
 
 
-def check_rewrite(original: Statement, text: str, store: EvidenceStore, clause_ids: set[str]) -> str | None:
+def check_rewrite(
+    original: Statement,
+    text: str,
+    store: EvidenceStore,
+    clause_ids: set[str],
+    retrieved: set[str] | None = None,
+) -> str | None:
     """Why a rewritten sentence is rejected, or None if it is acceptable.
 
     Args:
@@ -155,6 +161,7 @@ def check_rewrite(original: Statement, text: str, store: EvidenceStore, clause_i
         text: Candidate sentence from the LLM.
         store: EvidenceStore the arbiter used.
         clause_ids: Clause ids of the contract.
+        retrieved: Clause ids retrieved for this claim (None: contract only).
     """
     before, after = _numbers(original.text), _numbers(text)
     if before - after:
@@ -172,13 +179,13 @@ def check_rewrite(original: Statement, text: str, store: EvidenceStore, clause_i
         explanation=text,
         statements=[Statement(text=text, citations=original.citations)],
     )
-    failed = [c for c in check_citations(probe, store, clause_ids) if c.level_failed is not None]
+    failed = [c for c in check_citations(probe, store, clause_ids, retrieved) if c.level_failed is not None]
     return failed[0].message if failed else None
 
 
 def _prompt(statement: Statement, store: EvidenceStore) -> str:
     values = {
-        c: support_values(store.get(c))[:6]
+        c: precise_values(store.get(c))[:6]
         for c in statement.citations
         if c.startswith("ev-") and store.get(c)
     }
@@ -191,6 +198,7 @@ def rewrite(
     clause_ids: set[str],
     client: LLMClient,
     max_attempts: int = config.EXPLAIN_MAX_ATTEMPTS,
+    retrieved: set[str] | None = None,
 ) -> tuple[Decision, ExplainStats]:
     """Rephrase every statement with the LLM, keeping only sentences that pass the checks.
 
@@ -200,6 +208,7 @@ def rewrite(
         clause_ids: Clause ids of the contract.
         client: LLM client.
         max_attempts: Generations per statement before falling back to the template.
+        retrieved: Clause ids retrieved for this claim, as for the arbiter's own check.
 
     Returns:
         A copy of the decision with rewritten statements and explanation (same decision,
@@ -227,7 +236,7 @@ def rewrite(
                 stats.rejections.append(f"schema: {exc}")
                 continue
             try:
-                reason = check_rewrite(st, text, store, clause_ids)
+                reason = check_rewrite(st, text, store, clause_ids, retrieved)
             except ValidationError as exc:
                 reason = f"schema: {exc.errors()[0]['msg']}"
             if reason is None:
