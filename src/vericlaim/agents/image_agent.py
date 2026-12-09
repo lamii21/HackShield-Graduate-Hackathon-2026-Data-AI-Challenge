@@ -66,7 +66,9 @@ def strip_svg_text(data: bytes) -> bytes:
 def load_rgb(path: Path) -> np.ndarray:
     """Load any supported image as an HxWx3 uint8 array.
 
-    SVG files are stripped of their text elements, then rasterised with PyMuPDF.
+    SVG files are stripped of their text elements, then rasterised with PyMuPDF. Raster files are
+    turned upright with their EXIF orientation tag first, the frame the VehiDE model was trained in
+    (a phone photo stored sideways would otherwise reach the detector lying on its side).
     """
     if path.suffix.lower() == ".svg":
         import pymupdf
@@ -75,9 +77,10 @@ def load_rgb(path: Path) -> np.ndarray:
         pix = pymupdf.open(stream=svg, filetype="svg")[0].get_pixmap()
         arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
         return arr[:, :, :3].copy()
-    from PIL import Image
+    from PIL import Image, ImageOps
 
-    return np.asarray(Image.open(path).convert("RGB"))
+    with Image.open(path) as img:
+        return np.asarray(ImageOps.exif_transpose(img).convert("RGB"))
 
 
 class HeuristicDetector:
