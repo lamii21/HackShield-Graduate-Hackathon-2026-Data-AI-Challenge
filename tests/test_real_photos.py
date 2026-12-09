@@ -56,3 +56,12 @@ def test_real_samples_run_with_the_onnx_model(tmp_path):
     assert report["backend_used"] == "yolo-vehide-onnx"
     assert report["n"] == len(real_photos.list_samples())
     assert all(c["decision"] in {"covered", "not_covered", "undetermined"} for c in report["cases"])
+
+
+def test_class_names_read_from_the_onnx_block(tmp_path):
+    f = tmp_path / "m.json"
+    f.write_text(json.dumps({"onnx": {"classes": ["a", "b"]}}), encoding="utf-8")
+    assert real_photos.class_names(f) == ["a", "b"]
+    f.write_text(json.dumps({"classes": ["c"]}), encoding="utf-8")
+    assert real_photos.class_names(f) == ["c"]
+    assert real_photos.class_names(tmp_path / "missing.json") is None
