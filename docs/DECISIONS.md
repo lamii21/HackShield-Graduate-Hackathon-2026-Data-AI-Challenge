@@ -118,3 +118,12 @@ Ordre de priorité : police absente → exclusion / garantie absente (C-02) → 
 - **Limite** : ces chiffres de test restent optimistes, puisque le banc a été construit en connaissant les gabarits du test. La mesure finale se fera au gel du code sur un nouveau split test (nouvelle graine) avec au moins deux nouveaux types de perturbations de devis, écrits de préférence par Saadblkk, qui n'a pas travaillé sur cet agent.
 - **Auteur** : lamii21.
 
+
+## D-15 · Recherche de clauses hybride (BM25 + dense), BM25 par défaut
+- **Contexte** : le raisonneur de contrat n'utilisait que BM25. Les requêtes par thème (`QUERIES`) reprennent le vocabulaire du contrat et trouvent toujours la bonne clause, mais une formulation libre (« la boîte de vitesses a lâché sans choc ») ne partage presque aucun mot avec la clause C-02.
+- **Options** : (a) BM25 seul ; (b) dense seul (bge-small via fastembed, ONNX, sans torch) ; (c) fusion `alpha * dense + (1 - alpha) * BM25`, chaque score normalisé par son maximum sur les clauses ; reclasseur cross-encoder écarté (5 clauses : coût sans gain mesurable).
+- **Décision** : (c) disponible via `VERICLAIM_RETRIEVAL=hybrid` (ou `auto`), `alpha = 0,5` fixé a priori ; **BM25 reste le mode par défaut**, car il est hors ligne, déterministe et sans téléchargement (tests et démo). Si fastembed manque ou si le modèle ne se charge pas, retour à BM25 avec un avertissement. Le mode utilisé est écrit dans chaque trace (`config.retrieval`) et chaque clause retrouvée garde ses deux scores (`score_bm25`, `score_dense`).
+- **Preuve** : `python -m vericlaim.contract` → `results/retrieval.json`, 15 requêtes paraphrasées écrites à la main (3 par clause, sans reprendre les mots de `QUERIES`) : BM25 hit@1 = 0,267 (MRR 0,478) ; dense seul 0,600 (0,756) ; hybride 0,400 (0,627). Sur les 4 cas officiels, BM25 et hybride donnent les mêmes clauses et les mêmes décisions.
+- **Pourquoi ne pas choisir le dense seul ou régler `alpha`** : 15 requêtes écrites par la même personne sont trop peu pour régler un paramètre sans surapprendre ; les décisions n'utilisent que les requêtes par thème, sur lesquelles les trois modes sont d'accord. Le gain du dense sert surtout la requête libre (description du sinistre), affichée dans la trace mais non citée par l'arbitre.
+- **Limite** : contrat anglais de 5 clauses ; un modèle multilingue serait nécessaire pour des descriptions en français.
+- **Auteur** : Saadblkk.

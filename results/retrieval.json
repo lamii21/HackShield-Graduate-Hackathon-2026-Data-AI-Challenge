@@ -1,0 +1,159 @@
+{
+  "probes": 15,
+  "runs": [
+    {
+      "mode": "bm25",
+      "n": 15,
+      "hit_at_1": 0.267,
+      "mrr": 0.478,
+      "misses": [
+        {
+          "query": "my car hit another vehicle in a parking lot",
+          "expected": "C-01",
+          "got": "C-05"
+        },
+        {
+          "query": "is a crash covered if it happened before the policy started",
+          "expected": "C-01",
+          "got": "C-05"
+        },
+        {
+          "query": "gearbox breakdown, no impact with anything",
+          "expected": "C-02",
+          "got": "C-01"
+        },
+        {
+          "query": "battery died and the car would not start",
+          "expected": "C-02",
+          "got": "C-03"
+        },
+        {
+          "query": "the customer did not send any photo or repair quote",
+          "expected": "C-03",
+          "got": "C-04"
+        },
+        {
+          "query": "claim filed with no description of what happened",
+          "expected": "C-03",
+          "got": "C-05"
+        },
+        {
+          "query": "the repair quote is dated before the accident",
+          "expected": "C-04",
+          "got": "C-05"
+        },
+        {
+          "query": "the declared amount is five times the garage invoice",
+          "expected": "C-04",
+          "got": "C-05"
+        },
+        {
+          "query": "same photo was already used in a previous claim",
+          "expected": "C-04",
+          "got": "C-05"
+        },
+        {
+          "query": "how much will the insurer actually pay after excess",
+          "expected": "C-05",
+          "got": "C-01"
+        },
+        {
+          "query": "customer pays the first 300 euros of the repair",
+          "expected": "C-05",
+          "got": "C-04"
+        }
+      ]
+    },
+    {
+      "mode": "dense:fastembed:BAAI/bge-small-en-v1.5",
+      "n": 15,
+      "hit_at_1": 0.6,
+      "mrr": 0.756,
+      "misses": [
+        {
+          "query": "my car hit another vehicle in a parking lot",
+          "expected": "C-01",
+          "got": "C-02"
+        },
+        {
+          "query": "accident between two cars during the contract period",
+          "expected": "C-01",
+          "got": "C-02"
+        },
+        {
+          "query": "the customer did not send any photo or repair quote",
+          "expected": "C-03",
+          "got": "C-02"
+        },
+        {
+          "query": "the repair quote is dated before the accident",
+          "expected": "C-04",
+          "got": "C-02"
+        },
+        {
+          "query": "the declared amount is five times the garage invoice",
+          "expected": "C-04",
+          "got": "C-05"
+        },
+        {
+          "query": "same photo was already used in a previous claim",
+          "expected": "C-04",
+          "got": "C-03"
+        }
+      ]
+    },
+    {
+      "mode": "hybrid:fastembed:BAAI/bge-small-en-v1.5",
+      "n": 15,
+      "hit_at_1": 0.4,
+      "mrr": 0.627,
+      "misses": [
+        {
+          "query": "my car hit another vehicle in a parking lot",
+          "expected": "C-01",
+          "got": "C-05"
+        },
+        {
+          "query": "is a crash covered if it happened before the policy started",
+          "expected": "C-01",
+          "got": "C-05"
+        },
+        {
+          "query": "gearbox breakdown, no impact with anything",
+          "expected": "C-02",
+          "got": "C-01"
+        },
+        {
+          "query": "battery died and the car would not start",
+          "expected": "C-02",
+          "got": "C-03"
+        },
+        {
+          "query": "the customer did not send any photo or repair quote",
+          "expected": "C-03",
+          "got": "C-04"
+        },
+        {
+          "query": "claim filed with no description of what happened",
+          "expected": "C-03",
+          "got": "C-05"
+        },
+        {
+          "query": "the repair quote is dated before the accident",
+          "expected": "C-04",
+          "got": "C-05"
+        },
+        {
+          "query": "the declared amount is five times the garage invoice",
+          "expected": "C-04",
+          "got": "C-05"
+        },
+        {
+          "query": "same photo was already used in a previous claim",
+          "expected": "C-04",
+          "got": "C-05"
+        }
+      ]
+    }
+  ]
+}

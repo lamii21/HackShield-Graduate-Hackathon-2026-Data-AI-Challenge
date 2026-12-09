@@ -44,12 +44,16 @@ def _ms(t0: float) -> float:
     return round((time.perf_counter() - t0) * 1000, 2)
 
 
-def run_config() -> dict[str, Any]:
-    """Settings that influence a decision, stored in every trace for replay."""
+def run_config(retrieval: str = "bm25") -> dict[str, Any]:
+    """Settings that influence a decision, stored in every trace for replay.
+
+    Args:
+        retrieval: Mode of the clause retriever used for this run (``ClauseRetriever.mode``).
+    """
     return {
         "version": __version__,
         "image_backend": config.IMAGE_BACKEND,
-        "retrieval": "bm25",
+        "retrieval": retrieval,
         "fraud_method": fraud.METHOD,
         "fraud_thresholds": {"low_max": config.FRAUD_LOW_MAX, "high_min": config.FRAUD_HIGH_MIN},
         "amount_mismatch_ratio": config.AMOUNT_MISMATCH_RATIO,
@@ -150,7 +154,7 @@ def process(raw: dict[str, Any], retriever: ClauseRetriever | None = None) -> di
         claim_id=str(raw.get("claim_id") or "unknown"),
         run_id=uuid.uuid4().hex[:12],
         started_at=datetime.now(timezone.utc),
-        config=run_config(),
+        config=run_config(retriever.mode),
     )
 
     # 1. Intake + validation.

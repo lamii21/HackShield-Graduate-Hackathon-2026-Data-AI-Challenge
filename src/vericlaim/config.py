@@ -86,6 +86,14 @@ LATE_REPORT_DAYS = 30
 HISTORY_SOURCES = [SYNTHETIC_DIR / "claims.json"]
 HISTORY_EXCLUDE = {"CLM-DEMO-001"}
 
+# Contract retrieval. "bm25" (default: offline, no download), "hybrid" (BM25 + dense embeddings,
+# needs `pip install fastembed` and a one-time model download) or "auto" (hybrid when fastembed is
+# installed, else bm25). Any failure to load the dense model falls back to BM25, with a warning.
+RETRIEVAL_MODE = os.getenv("VERICLAIM_RETRIEVAL") or "bm25"
+DENSE_MODEL = os.getenv("VERICLAIM_DENSE_MODEL") or "BAAI/bge-small-en-v1.5"
+# Weight of the dense score in the fusion (each score is max-normalised over the clauses first).
+HYBRID_ALPHA = 0.5
+
 # Arbiter: below this confidence on a key evidence, route to a human.
 MIN_KEY_EVIDENCE_CONFIDENCE = 0.6
 
