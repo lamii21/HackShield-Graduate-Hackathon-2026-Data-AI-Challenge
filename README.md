@@ -79,11 +79,15 @@ Dossier ─► Intake + validation (Pydantic) ─► Orchestrateur déterministe
                          Agrégateur fraude          Auditeur de cohérence
                                    └───────────┬───────────┘
                      Arbitre aveugle (EvidenceStore + clauses uniquement)
-                                   │  ◄── Recherche de clauses (BM25, par section)
+                                   │  ◄── Recherche de clauses (BM25 ; hybride BM25 + dense en option)
                         Validateur de citations (3 niveaux) ─► rejet + nouvelle tentative + repli
                                    │
-                     Décision / routage ─► Projet de lettre ─► Trace JSON
+                     Router (table de routage + règle de sécurité) ─► Projet de lettre ─► Trace JSON
+                                   │
+                     Portail de revue : décision du gestionnaire ajoutée à la trace
 ```
+
+Diagramme détaillé, états d'erreur et parties déterministes / probabilistes : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 | Module | Rôle |
 |---|---|
@@ -92,14 +96,18 @@ Dossier ─► Intake + validation (Pydantic) ─► Orchestrateur déterministe
 | `src/vericlaim/agents/` | Agents formulaire, document (.txt/.pdf), image (base colorimétrique ou modèle VehiDE en ONNX) |
 | `src/vericlaim/vision/` | VehiDE : conversion VIA → YOLO (`vehide.py`), entraînement local optionnel (`train_yolo.py`), inférence ONNX en numpy, letterbox et NMS comme ultralytics (`onnx_yolo.py`) |
 | `notebooks/vehide_train_kaggle.ipynb` | Entraînement et évaluation du détecteur VehiDE sur GPU Kaggle, export ONNX |
-| `src/vericlaim/contract.py` | Découpage du contrat par clause, requêtes par thème de décision (BM25) exécutées avant l'arbitre |
+| `src/vericlaim/contract.py` | Découpage du contrat par clause, requêtes par thème de décision exécutées avant l'arbitre ; BM25 par défaut, hybride BM25 + dense en option, mesure hit@1 / MRR (`results/retrieval.json`, [D-15](docs/DECISIONS.md)) |
 | `src/vericlaim/fraud.py` | Signaux de fraude explicables, score noisy-OR borné dans [0, 1] |
 | `src/vericlaim/history.py` | Historique des dossiers : empreintes des photos des dossiers antérieurs (signal « photo déjà fournie ») |
 | `src/vericlaim/consistency.py` | Contradictions entre modalités : consistent / ambiguous / inconsistent |
-| `src/vericlaim/arbiter.py` | Arbitre aveugle `decide(store, clauses)`, règles de priorité R1 à R7, validateur de citations à 3 niveaux |
+| `src/vericlaim/arbiter.py` | Arbitre aveugle `decide(store, clauses)`, règles de priorité R1 à R7, rejet puis nouvelle tentative puis repli |
+| `src/vericlaim/citations.py` | Validateur de citations à 3 niveaux (existence, clause, support), indicateurs agrégés |
+| `src/vericlaim/router.py` | Table de routage (règle → décision, routage), règle de sécurité, état nommé |
+| `src/vericlaim/review.py` | Humain dans la boucle : file de revue, décision du gestionnaire enregistrée dans la trace |
 | `src/vericlaim/pipeline.py` | Orchestrateur, parallélisme des agents, état nommé de chaque décision, trace typée par dossier |
 | `src/vericlaim/eval/` | Générateur de dossiers avec graine (`generator.py`), banc dev / test et erreurs par étape (`bench.py`), réglage sur dev (`tune.py`), figures (`plots.py`) |
-| `app/streamlit_app.py` | Démonstration |
+| `app/` | Démonstration Streamlit : vue dossier (avec cas dégradés), portail de revue, tableau de bord d'évaluation |
+| `tasks.py` | Lanceur de tâches multiplateforme (`python tasks.py help`) ; le `Makefile` lui transmet ses cibles |
 
 États d'erreur gérés : `invalid_input`, `low_quality`, `extraction_failed`, `citation_invalid`, `needs_human_review`. Le pipeline va toujours jusqu'au bout et produit une trace (`results/traces/`).
 
