@@ -23,7 +23,7 @@ import tempfile
 from pathlib import Path
 
 from .. import config, intake, pipeline
-from . import bench, data_quality, generator, handlabel, plots, zone_check
+from . import bench, data_quality, generator, handlabel, plots, render, zone_check
 from .perturbations import PERTURBATIONS
 
 RESULTS = config.RESULTS_DIR
@@ -237,6 +237,7 @@ def main(argv: list[str] | None = None) -> None:
     _write_example_decision()
     figures = plots.make_all()
     data_quality.main()
+    render.render_all()
     _print_summary(official, perturbed, splits)
     if figures:
         print()
