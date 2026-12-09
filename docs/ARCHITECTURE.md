@@ -89,12 +89,14 @@ Chaque citation de chaque phrase est contrôlée (`citations.py`) :
 | Niveau | Contrôle | Exemple de rejet |
 |---|---|---|
 | 1. Existence | l'`evidence_id` cité existe dans l'EvidenceStore | `ev-invented-id` |
-| 2. Contrat | la clause citée existe dans le contrat | `C-99` |
-| 3. Support | une valeur de la preuve (montant, date, zone, garantie...) apparaît dans la phrase ; une preuve sans valeur ne peut rien appuyer | « Le montant est de 99999 EUR » citant le devis de 1850 EUR |
+| 2. Contrat | la clause citée existe dans le contrat **et** fait partie des clauses retrouvées pour ce dossier, les seules que l'arbitre a reçues | `C-99` ; `C-02` alors que seules C-01 et C-05 ont été retrouvées |
+| 3. Support | la **valeur précise** de la preuve apparaît dans la phrase comme un mot entier : le montant d'un montant, les dates d'une période, la liste des garanties d'une police (`PRECISE_KEYS`), jamais une métadonnée (numéro de police, référence du devis, moteur d'image) ; une preuve sans telle valeur ne peut rien appuyer | « 18500 EUR » ou « devis DEV-001 » citant le devis de 1850 EUR |
 
 Une sortie dont une citation échoue est **rejetée**. L'arbitre est relancé une fois, puis, en cas de second rejet, on bascule sur la règle `R0-citation-fallback` (revue humaine, état `citation_invalid`). Chaque rejet reste dans `Decision.errors`, dans `Decision.citation_report` et dans la trace. Sur les cas officiels et les splits dev et test, le taux de citations invalides des décisions acceptées est de **0 %** (`results/metrics.json`).
 
 Quand une phrase cite une preuve dont la valeur brute n'apparaît pas dans la description d'un conflit (par exemple la zone lue sur le devis), la phrase énonce cette valeur (« Pièces citées : ... ») au lieu d'affaiblir le contrôle.
+
+**Note sur la nouvelle tentative.** L'arbitre par défaut (`decide`) est déterministe : relancé sur les mêmes entrées, il produit la même sortie, donc une sortie rejetée le serait de nouveau. Pour lui, la nouvelle tentative ne corrige rien ; elle ne change que le compteur, et le repli R0 en revue humaine est le vrai filet de sécurité. La nouvelle tentative sert aux générateurs qui ne sont pas déterministes ou qui peuvent échouer ponctuellement : la reformulation par LLM local (D-18), qui régénère chaque phrase rejetée, ou un générateur de remplacement (`arbitrate(..., generator=...)`, testé par `test_arbiter_recovers_after_one_rejected_attempt`). Sur les cas officiels et les 200 dossiers dev, aucune sortie de `decide` n'est rejetée.
 
 Le niveau 3 est lexical, choisi pour être déterministe et explicable. Il garantit qu'une phrase est ancrée dans la preuve qu'elle cite, pas qu'elle soit vraie au sens logique.
 
