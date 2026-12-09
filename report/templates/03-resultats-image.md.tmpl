@@ -4,7 +4,7 @@ L'agent image est mesuré sur deux domaines distincts, qui ne se remplacent pas 
 
 ### 3.1 Détecteur VehiDE (photos réelles)
 
-Configuration d'entraînement (carnet `notebooks/vehide_train_kaggle.ipynb`, exécuté sur Kaggle) :
+Configuration d'entraînement (carnet `notebooks/vehide_train_kaggle.ipynb`, exécuté sur Google Colab) :
 
 | Paramètre | Valeur |
 |---|---|
@@ -13,7 +13,9 @@ Configuration d'entraînement (carnet `notebooks/vehide_train_kaggle.ipynb`, ex�
 | Budget d'entraînement | {{vision:settings.time_hours|dec1}} h au plus (le temps l'emporte sur le nombre d'époques) |
 | Époques effectuées | {{vision:epochs_completed|int}} |
 | Durée réelle | {{vision:train_time_s|int}} s |
-| Matériel | {{vision:hardware.gpu|raw}} |
+| Matériel | GPU {{vision:hardware.gpu|raw}} (Google Colab) |
+| Versions | Python {{vision:hardware.python|raw}}, torch {{vision:hardware.torch|raw}}, ultralytics {{vision:hardware.ultralytics|raw}}, onnxruntime {{vision:hardware.onnxruntime|raw}} |
+| Modèle exporté | `models/vehide-yolo.onnx`, {{vision:onnx.size_mb|dec1}} Mo, SHA-256 `{{vision:onnx.sha256|raw}}` |
 
 Résultats sur le split de test réservé (fichier `val` officiel de VehiDE, jamais utilisé pour l'entraînement, l'arrêt anticipé ni le choix du modèle) :
 
@@ -28,9 +30,13 @@ Résultats par classe sur le test réservé :
 
 {{table:vehide_per_class}}
 
+Les vitres brisées et les pièces manquantes sont les mieux détectées ; les bosses (`mop_lom`), les déchirures (`rach`) et les rayures de peinture (`tray_son`) restent faibles (rappels {{vision:test.per_class.mop_lom.recall|pct0}}, {{vision:test.per_class.rach.recall|pct0}} et {{vision:test.per_class.tray_son.recall|pct0}}) : ce sont des dommages petits, peu contrastés et souvent confondus entre eux.
+
 Les figures (matrice de confusion, courbes) sont dans `results/vision/`. Tous ces chiffres sont produits par le carnet et importés tels quels par `scripts/import_kaggle_outputs.py` (empreinte SHA-256 du modèle vérifiée).
 
-Fidélité de l'inférence locale : `src/vericlaim/vision/onnx_yolo.py` réimplémente en numpy le letterbox et la NMS d'ultralytics. Le carnet enregistre les prédictions d'ultralytics sur des images de test de référence ; un test compare l'implémentation numpy à ces références une fois les sorties importées.
+Fidélité de l'inférence locale : `src/vericlaim/vision/onnx_yolo.py` réimplémente en numpy le letterbox et la NMS d'ultralytics. Le carnet enregistre les prédictions d'ultralytics sur des images de test de référence ; le test de parité compare l'implémentation numpy à ces références : il passe avec le modèle versionné.
+
+Latence sur CPU : {{vision:onnx.cpu_latency.mean_ms|dec1}} ms par passe avant sur le CPU de Colab ({{vision:onnx.cpu_latency.threads|int}} fils) ; sur notre machine locale, {{onnx_backend:latency_local.forward_ms.mean_ms|dec1}} ms (p95 {{onnx_backend:latency_local.forward_ms.p95_ms|dec1}} ms), et {{onnx_backend:latency_local.predict_ms.mean_ms|dec1}} ms avec le pré- et le post-traitement.
 
 ### 3.2 Agent image dans le pipeline (banc synthétique)
 
@@ -63,4 +69,20 @@ Les deux mesures ne disent pas la même chose :
 - **Conversion boîtes → gravité** : la gravité est déduite de la part de l'image couverte par les détections, avec des seuils conçus sur nos illustrations. Sur une photo réelle, cette part dépend du cadrage et de la distance autant que du dommage : la gravité produite par le modèle VehiDE n'est pas calibrée, et le signal `severity_mismatch` qui en dépend doit être lu avec prudence.
 - **Pas de zone** : le modèle VehiDE détecte des types de dommages, pas des pièces du véhicule ; il ne peut pas renseigner la cohérence de zone (D-15).
 
-Mesure manquante à ce stade : le banc synthétique exécuté avec le backend ONNX, pour vérifier que le modèle VehiDE ne dégrade pas les décisions sur nos dossiers (illustrations SVG très éloignées des photos d'entraînement).
+Mesure de l'écart dans les deux sens (`results/vision/onnx-backend.json`, produit par `python -m vericlaim.eval.onnx_backend`) :
+
+| Mesure | Détecteur de base | Modèle VehiDE |
+|---|---|---|
+| Photos réelles VehiDE endommagées où un dommage est vu | {{onnx_backend:real_photos.heuristic.damage_found_on_damaged|int}} sur {{onnx_backend:real_photos.heuristic.damaged_in_truth|int}} | {{onnx_backend:real_photos.onnx.damage_found_on_damaged|int}} sur {{onnx_backend:real_photos.onnx.damaged_in_truth|int}} |
+| Dev synthétique (dessins SVG) : dossiers correctement décidés | {{onnx_backend:dev.heuristic.outcome_accuracy|pct}} | {{onnx_backend:dev.onnx.outcome_accuracy|pct}} |
+| Dev synthétique : revue humaine ou fraude | {{onnx_backend:dev.heuristic.human_review_rate|pct}} | {{onnx_backend:dev.onnx.human_review_rate|pct}} |
+| Dev synthétique : précision des décisions automatiques | {{onnx_backend:dev.heuristic.automatic_precision|pct}} | {{onnx_backend:dev.onnx.automatic_precision|pct}} |
+| Cas officiels dont la décision, le routage ou les citations changent | référence | {{onnx_backend:official_cases.cases_changed|int}} sur 4 |
+
+Chaque détecteur ne fonctionne que sur son domaine. Le modèle VehiDE ne reconnaît pas les marqueurs rouges des dessins : le cas officiel 001 n'a plus de dommage visible et part en revue humaine. Les erreurs ajoutées restent du côté sûr (pas de décision automatique fausse supplémentaire, davantage de revues). Le détecteur de base reste donc celui du banc, des tests et de la démo en ligne ; le modèle VehiDE sert aux photos réelles (D-20). Aucune règle n'a été modifiée après ces mesures.
+
+### 3.4 Démonstration sur photos réelles
+
+`python -m vericlaim.eval.real_photos` fait passer {{real_photos:n|int}} photos du test VehiDE dans tout le pipeline, chacune à la place de la photo du cas officiel 001 (même formulaire, police et devis), avec le modèle VehiDE. Un dommage est vu sur {{real_photos:damage_found_on_damaged|int}} des {{real_photos:damaged_in_truth|int}} photos endommagées ; routage : {{real_photos:routes.automatic|int}} décisions automatiques, {{real_photos:routes.human_review|int}} revues humaines, {{real_photos:routes.fraud_review|int}} revue fraude. C'est une démonstration, pas une mesure : le devis du cas 001 n'a pas été écrit pour ces véhicules, et les photos (locales, jamais versionnées) viennent du test VehiDE. Les mêmes dossiers sont proposés dans la démo locale.
+
+Limite : le détecteur a été entraîné et testé sur VehiDE seulement. Ses scores sur d'autres parcs automobiles ou d'autres conditions de prise de vue ne sont pas mesurés.

@@ -13,7 +13,7 @@ Le système reçoit un dossier, analyse trois modalités (formulaire, devis, pho
 > - **Test de développement**, examiné pendant la construction, donc optimiste : 300 dossiers, 95,3 % correctement décidés (IC 95 % : 93,0 % à 97,7 %), dont 82,1 % sur les perturbations réservées.
 > - **Citations invalides** : 0,0 % des décisions ; une citation inexistante fait rejeter la sortie de l'arbitre.
 > - **Fraude** (test de développement) : revue fraude, précision 100,0 % et rappel 89,1 % ; AUC du score 0,95. Le score sert à trier les dossiers, il ne prouve pas une fraude : un humain décide.
-> - **Image** : détecteur entraîné sur VehiDE, mAP50-95 _(à compléter après l'import Kaggle)_ sur le test réservé de VehiDE.
+> - **Image** : détecteur YOLO11n entraîné sur VehiDE (Google Colab, GPU Tesla T4), mAP50 0,438 et mAP50-95 0,274 sur le test réservé de VehiDE ; bosses, rayures et déchirures restent les classes faibles. Sur 20 photos réelles endommagées, il voit le dommage 18 fois, contre 6 pour le détecteur de base. Il n'est pas activé par défaut : sur les dessins SVG du défi, il fait baisser le dev de 100,0 % à 67,0 % de dossiers correctement décidés ([D-20](docs/DECISIONS.md)).
 > - **Cas étiquetés à la main** : accord faible entre nos deux annotations (κ décision -0,12, 8 dossiers), rapporté tel quel ([D-11](docs/DECISIONS.md)).
 <!-- results:end -->
 
@@ -37,9 +37,13 @@ Aucun téléchargement n'est nécessaire pour la démo : l'agent image utilise u
 
 ## Modèle image VehiDE (optionnel)
 
-Les tests et la démo n'en ont pas besoin. Le détecteur de dommages est entraîné sur [VehiDE](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection) (13 945 photos, licence Apache 2.0). Les images, le jeton Kaggle et les poids `.pt` restent hors du dépôt.
+Les tests et la démo n'en ont pas besoin. Le modèle exporté est versionné une seule fois : `models/vehide-yolo.onnx`, empreinte SHA-256 et résultats dans la [fiche modèle](docs/MODEL_CARD.md).
 
-**Entraînement sur Kaggle** (GPU gratuit, jeu déjà monté, rien à télécharger en local) :
+**Licences** : le fichier `models/vehide-yolo.onnx` est une œuvre dérivée des poids YOLO11 d'Ultralytics et est distribué sous **AGPL-3.0** ; les données d'entraînement VehiDE sont sous Apache-2.0 (attribution dans la fiche modèle). Le reste du dépôt garde sa propre licence.
+
+Le détecteur de dommages est entraîné sur [VehiDE](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection) (13 945 photos, licence Apache 2.0). Les images, le jeton Kaggle et les poids `.pt` restent hors du dépôt.
+
+**Entraînement sur Kaggle** (GPU gratuit, jeu déjà monté, rien à télécharger en local ; le modèle versionné a été entraîné avec le même carnet sur Google Colab, voir plus bas) :
 
 1. Importer `notebooks/vehide_train_kaggle.ipynb` dans Kaggle (*File → Import notebook*).
 2. Réglages : *Add Input* → le jeu VehiDE ; *Accelerator* → **GPU T4 x2** (le P100 n'est plus pris en charge par les versions récentes de PyTorch) ; *Internet* → **On**.
@@ -110,7 +114,11 @@ Script de démonstration en 7 minutes, avec les questions probables : [docs/DEMO
 
 **Photos réelles** : une fois le modèle VehiDE importé, `python -m vericlaim.eval.real_photos` fait passer les 20 images de test de référence (locales, jamais versionnées) dans tout le pipeline, chacune à la place de la photo du cas officiel 001, et écrit `results/vision/real-photo-demo.json` (noms de fichiers et chiffres seulement). C'est une démonstration, pas une mesure : les scores du détecteur sont dans `results/vision/vehide_metrics.json`.
 
-**Démo en ligne (Streamlit Community Cloud)** : l'application se déploie depuis ce dépôt sans configuration supplémentaire. Elle ajoute `src/` à son chemin, les dépendances viennent de `requirements.txt` et les réglages par défaut conviennent : détecteur de base, recherche BM25, explications par LLM désactivées, aucun secret nécessaire. Réglages : dépôt `lamii21/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge`, branche `BRANCH_TwinNeurons`, fichier principal `app/streamlit_app.py`, Python 3.12. Pour le modèle VehiDE, ajouter `VERICLAIM_IMAGE_BACKEND = "onnx"` dans les secrets de l'application. Les décisions saisies dans le portail de revue ne sont pas conservées entre deux redémarrages : le disque du service est temporaire.
+<!-- deployment:start -->
+**Démo en ligne (Streamlit Community Cloud)** : l'application se déploie depuis ce dépôt sans configuration supplémentaire. Elle ajoute `src/` à son chemin, les dépendances viennent de `requirements.txt` et les réglages par défaut conviennent : détecteur de base, recherche BM25, explications par LLM désactivées, **aucun secret à définir**. Réglages : dépôt `lamii21/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge`, branche `BRANCH_TwinNeurons`, fichier principal `app/streamlit_app.py`, Python 3.12. Les décisions saisies dans le portail de revue ne sont pas conservées entre deux redémarrages : le disque du service est temporaire.
+
+**Détecteur d'images en ligne : celui par défaut** ([D-20](docs/DECISIONS.md)). Le choix du détecteur vaut pour toute l'application (`VERICLAIM_IMAGE_BACKEND`). Avec le modèle VehiDE, entraîné sur des photos réelles, 1 des 4 cas officiels (dessins SVG) change de décision, de routage et de citations : le cas 001 ne montre plus de dommage visible et part en revue humaine au lieu d'une décision automatique. Sur le split dev, les dossiers correctement décidés passent de 100,0 % à 67,0 % (`results/vision/onnx-backend.json`, `python -m vericlaim.eval.onnx_backend`). Ne pas définir `VERICLAIM_IMAGE_BACKEND` dans les secrets de Streamlit Cloud. En local, les cas « photo réelle VehiDE » de la démo passent seuls par le modèle VehiDE ; ils n'apparaissent pas en ligne, car les images VehiDE ne sont pas versionnées.
+<!-- deployment:end -->
 
 ## Architecture
 
@@ -139,7 +147,7 @@ Diagramme détaillé, états d'erreur et parties déterministes / probabilistes 
 | `src/vericlaim/intake.py` | Chargement des deux formats de dossier, normalisation, validation |
 | `src/vericlaim/agents/` | Agents formulaire, document (.txt/.pdf), image (base colorimétrique ou modèle VehiDE en ONNX) |
 | `src/vericlaim/vision/` | VehiDE : conversion VIA → YOLO (`vehide.py`), entraînement local optionnel (`train_yolo.py`), inférence ONNX en numpy, letterbox et NMS comme ultralytics (`onnx_yolo.py`) |
-| `notebooks/vehide_train_kaggle.ipynb` | Entraînement et évaluation du détecteur VehiDE sur GPU Kaggle, export ONNX |
+| `notebooks/vehide_train_kaggle.ipynb` | Entraînement et évaluation du détecteur VehiDE sur GPU (Kaggle ou Google Colab), export ONNX |
 | `src/vericlaim/contract.py` | Découpage du contrat par clause, requêtes par thème de décision exécutées avant l'arbitre ; BM25 par défaut, hybride BM25 + dense en option, mesure hit@1 / MRR (`results/retrieval.json`, [D-17](docs/DECISIONS.md)) |
 | `src/vericlaim/fraud.py` | Signaux de fraude explicables, score noisy-OR borné dans [0, 1] |
 | `src/vericlaim/history.py` | Historique des dossiers : empreintes des photos des dossiers antérieurs (signal « photo déjà fournie ») |
@@ -160,6 +168,7 @@ Choix techniques : [docs/DECISIONS.md](docs/DECISIONS.md) · Journal : [docs/JOU
 ## Limites connues (à ce stade)
 
 - Agent image : par défaut, un détecteur de base par couleur, conçu pour les illustrations synthétiques du défi ; sa confiance est une valeur fixe (0,75), pas une probabilité mesurée. Le modèle VehiDE (YOLO11n exporté en ONNX) s'active avec `VERICLAIM_IMAGE_BACKEND=onnx` ; ses résultats sur photos réelles et ses limites sont dans [docs/MODEL_CARD.md](docs/MODEL_CARD.md). Les chiffres du banc synthétique sont obtenus avec le détecteur de base.
+- Modèle VehiDE entraîné et testé sur VehiDE seulement : ses scores ne sont pas mesurés sur d'autres parcs automobiles, d'autres conditions de prise de vue ni sur nos dessins SVG, où il dégrade les décisions ([D-20](docs/DECISIONS.md)). Il détecte des types de dommages, pas des pièces ni des montants.
 - Labels des cas générés dérivés des règles du contrat et splits rendus avec nos propres gabarits : le banc mesure la logique de décision et la robustesse, pas la perception réelle. Le contrôle par des cas étiquetés à la main n'a été mené que sur 8 dossiers, avec un accord très faible entre nous (D-11).
 - Cohérence de zone ([D-15](docs/DECISIONS.md)) : la vue d'une photo (avant, arrière, côté) n'est connue que si le dossier la déclare, dans le champ optionnel `view` d'une pièce jointe image (`{"type": "image", "path": ..., "view": "rear"}`), comme le ferait une application de déclaration qui guide la prise de vue. Elle n'est jamais déduite des pixels ni du nom du fichier. Sans vue déclarée, seule la zone du devis est comparée à la déclaration. Sur de vraies photos sans vue déclarée, il faudrait un modèle de segmentation des pièces du véhicule (le modèle VehiDE détecte des types de dommages, pas des pièces).
 - Agent document : règles guidées par les libellés (français et anglais, montants européens et anglo-saxons, dates numériques et en toutes lettres) ; un libellé inconnu fait échouer l'extraction, et le dossier part en revue humaine.

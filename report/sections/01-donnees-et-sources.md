@@ -39,13 +39,21 @@ VehiDE est le jeu recommandé par le sujet : photos de véhicules endommagés an
 
 | Split | Origine | Images | Boîtes |
 |---|---|---|---|
-| train | `train` officiel, moins la part de validation et les doublons du test | _(à compléter après l'import Kaggle)_ | _(à compléter après l'import Kaggle)_ |
-| val | 10 % du `train` officiel, graine 42 | _(à compléter après l'import Kaggle)_ | — |
-| test (réservé) | fichier d'annotations `val` officiel | _(à compléter après l'import Kaggle)_ | _(à compléter après l'import Kaggle)_ |
+| train | `train` officiel, moins la part de validation et les doublons du test | 10 442 | 27 083 |
+| val | 10 % du `train` officiel, graine 42 | 1 160 | — |
+| test (réservé) | fichier d'annotations `val` officiel | 2 322 | 6 030 |
 
-_(à compléter après l'import Kaggle)_
+| Classe | Boîtes train | Boîtes val | Boîtes test |
+|---|---|---|---|
+| `be_den` (feu cassé) | 2086 | 236 | 458 |
+| `mat_bo_phan` (pièce manquante) | 2134 | 236 | 448 |
+| `mop_lom` (bosse) | 4232 | 476 | 971 |
+| `rach` (déchirure) | 4128 | 412 | 963 |
+| `thung` (perforation) | 1799 | 202 | 416 |
+| `tray_son` (rayure de peinture) | 11057 | 1197 | 2378 |
+| `vo_kinh` (vitre brisée) | 1647 | 166 | 396 |
 
-Le split de test réservé n'est utilisé ni pour l'entraînement, ni pour l'arrêt anticipé, ni pour le choix du modèle. L'orientation EXIF des photos tournées est tranchée à partir des annotations elles-mêmes (repère retenu : `_(à compléter après l'import Kaggle)_`), puis les images sont réécrites sans balise d'orientation, afin que pixels et boîtes concordent quel que soit l'outil de lecture.
+Le split de test réservé n'est utilisé ni pour l'entraînement, ni pour l'arrêt anticipé, ni pour le choix du modèle. L'orientation EXIF des photos tournées est tranchée à partir des annotations elles-mêmes (repère retenu : `stored`), puis les images sont réécrites sans balise d'orientation, afin que pixels et boîtes concordent quel que soit l'outil de lecture.
 
 ### 1.6 Licences des composants de modèle
 
@@ -57,7 +65,7 @@ Le split de test réservé n'est utilisé ni pour l'entraînement, ni pour l'arr
 
 | Risque | Contrôle |
 |---|---|
-| Image VehiDE présente à la fois en train et en test | Les images du `train` identiques octet pour octet à une image de test sont retirées du train et de la validation : _(à compléter après l'import Kaggle)_ images retirées |
+| Image VehiDE présente à la fois en train et en test | Les images du `train` identiques octet pour octet à une image de test sont retirées du train et de la validation : 5 images retirées |
 | Recouvrement dev / test | Graines distinctes (décalages 0 et 1 000), types de perturbations réservés au test |
 | Labels dérivés du pipeline | Le générateur n'importe ni le pipeline, ni l'arbitre, ni le module de fraude (`test_generator_does_not_import_the_pipeline`) ; les règles du contrat y sont recopiées indépendamment de `config.py` |
 | Pipeline qui lirait la vérité terrain | Le pipeline ne lit jamais `labels.json` (`test_pipeline_runs_without_labels`) |

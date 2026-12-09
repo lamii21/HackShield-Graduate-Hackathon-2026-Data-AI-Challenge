@@ -44,6 +44,7 @@ SOURCES: dict[str, Path] = {
     "bootstrap_test": config.RESULTS_DIR / "bootstrap-test.json",
     "bootstrap_final": config.RESULTS_DIR / "bootstrap-final.json",
     "real_photos": config.VISION_RESULTS_DIR / "real-photo-demo.json",
+    "onnx_backend": config.VISION_RESULTS_DIR / "onnx-backend.json",
 }
 PENDING = "_(à compléter après l'import Kaggle)_"
 PENDING_SOURCES = {
@@ -52,11 +53,25 @@ PENDING_SOURCES = {
     "final": "_(à compléter après le gel du code)_",
     "bootstrap_final": "_(à compléter après le gel du code)_",
     "real_photos": PENDING,
+    "onnx_backend": PENDING,
 }
 PLACEHOLDER = re.compile(r"\{\{\s*([a-z_]+):([A-Za-z0-9_.\-]+)(?:\|([a-z0-9]+))?\s*\}\}")
 # README blocks rendered in place, between <!-- results:start --> and <!-- results:end -->.
 README = config.ROOT / "README.md"
-README_BLOCKS = {"results": config.ROOT / "docs" / "templates" / "readme" / "results.md.tmpl"}
+README_BLOCKS = {
+    "results": config.ROOT / "docs" / "templates" / "readme" / "results.md.tmpl",
+    "deployment": config.ROOT / "docs" / "templates" / "readme" / "deployment.md.tmpl",
+}
+# VehiDE class names (Vietnamese) with their meaning, for the tables.
+VEHIDE_CLASS_FR = {
+    "be_den": "feu cassé",
+    "mat_bo_phan": "pièce manquante",
+    "mop_lom": "bosse",
+    "rach": "déchirure",
+    "thung": "perforation",
+    "tray_son": "rayure de peinture",
+    "vo_kinh": "vitre brisée",
+}
 TEMPLATE_DIRS = {
     config.ROOT / "docs" / "templates": config.ROOT / "docs",
     config.ROOT / "report" / "templates": config.ROOT / "report" / "sections",
@@ -238,14 +253,17 @@ def table(data: dict[str, Any], name: str) -> str:
         if name == "vehide_per_class":
             per = data["vision"]["test"]["per_class"]
             rows = [
-                [c, fmt(m["precision"], "dec3"), fmt(m["recall"], "dec3"), fmt(m["map50"], "dec3"),
-                 fmt(m["map50_95"], "dec3")]
-                for c, m in sorted(per.items())
+                [f"`{c}` ({VEHIDE_CLASS_FR.get(c, c)})", fmt(m["precision"], "dec3"),
+                 fmt(m["recall"], "dec3"), fmt(m["map50"], "dec3"), fmt(m["map50_95"], "dec3")]
+                for c, m in sorted(per.items(), key=lambda kv: -kv[1]["map50"])
             ]  # fmt: skip
             return _md(["Classe", "Précision", "Rappel", "mAP50", "mAP50-95"], rows)
         splits = data["vehide_dataset"]["splits"]
         classes = data["vehide_dataset"]["classes"]
-        rows = [[c, *(s["per_class"].get(c, 0) for s in splits.values())] for c in classes]
+        rows = [
+            [f"`{c}` ({VEHIDE_CLASS_FR.get(c, c)})", *(s["per_class"].get(c, 0) for s in splits.values())]
+            for c in classes
+        ]
         return _md(["Classe", *(f"Boîtes {s}" for s in splits)], rows)
     if name == "bootstrap_ci":
         return _bootstrap_table(data)

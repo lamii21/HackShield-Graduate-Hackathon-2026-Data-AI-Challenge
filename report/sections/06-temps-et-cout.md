@@ -20,12 +20,14 @@ Les trois agents de perception s'exécutent en parallèle (threads) ; l'arbitre 
 
 | Mesure | Valeur |
 |---|---|
-| Taille du fichier ONNX | _(à compléter après l'import Kaggle)_ Mo |
-| Latence d'inférence CPU, onnxruntime, par image | _(à compléter après l'import Kaggle)_ ms |
-| Inférence GPU (ultralytics, split de test), par image | _(à compléter après l'import Kaggle)_ ms (_(à compléter après l'import Kaggle)_) |
-| Durée d'entraînement | _(à compléter après l'import Kaggle)_ s pour un budget de _(à compléter après l'import Kaggle)_ h |
+| Taille du fichier ONNX | 10,7 Mo |
+| Passe avant CPU, onnxruntime, CPU de Colab (2 fils) | 101,6 ms (p95 136,5 ms) |
+| Passe avant CPU, onnxruntime, machine locale | 22,8 ms (p95 32,0 ms) |
+| Détection complète sur photo réelle (letterbox, passe avant, NMS), machine locale | 52,1 ms (p95 102,9 ms) |
+| Inférence GPU (ultralytics, split de test), par image | 3,0 ms (Tesla T4) |
+| Durée d'entraînement | 7 246 s pour un budget de 2,0 h |
 
-La latence CPU est mesurée dans le carnet Kaggle ; elle reste à confirmer sur la machine de démonstration, en relançant le banc avec `VERICLAIM_IMAGE_BACKEND=onnx`.
+La latence CPU sur Colab est mesurée dans le carnet ; la latence locale par `python -m vericlaim.eval.onnx_backend` (machine : Intel64 Family 6 Model 154 Stepping 3, GenuineIntel, Windows 11). Le modèle reste désactivé par défaut (D-20), il ne pèse donc pas sur les latences du banc.
 
 ### 6.3 Coût
 
@@ -33,7 +35,7 @@ La latence CPU est mesurée dans le carnet Kaggle ; elle reste à confirmer sur 
 |---|---|
 | Coût estimé par dossier (pipeline) | 0,00 EUR |
 | Appels à une API payante | aucun |
-| Entraînement du détecteur | GPU gratuit de Kaggle, dans la limite de son quota |
+| Entraînement du détecteur | GPU T4 gratuit de Google Colab (le carnet fonctionne aussi sur Kaggle), dans la limite du quota |
 
 Le coût par dossier est nul parce que tout s'exécute localement, hors ligne : règles pour le formulaire, le devis et la décision, BM25 pour la recherche de clauses, détecteur colorimétrique ou ONNX sur CPU pour les images. Ni torch, ni GPU, ni modèle de langage ne sont nécessaires à l'exécution. Ce chiffre n'inclut pas l'infrastructure (machine, stockage), ni le temps de la revue humaine, qui est le vrai coût d'exploitation : le taux de dossiers non automatiques est de 55,7 % sur test.
 
