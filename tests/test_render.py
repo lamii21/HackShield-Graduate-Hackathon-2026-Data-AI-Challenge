@@ -95,3 +95,16 @@ def test_readme_block_is_rendered_between_markers(tmp_path):
 def test_readme_has_the_results_block():
     text = render.README.read_text(encoding="utf-8")
     assert "<!-- results:start -->" in text and "<!-- results:end -->" in text
+
+
+def test_text_formats_for_the_freeze_commit():
+    assert render.fmt("7e84fc75ce1a45b4bbefb8463ea269081d5b4db6", "sha7") == "7e84fc7"
+    assert (
+        render.fmt("2026-12-09T21:46:02+00:00", "heure_ma")
+        == "9 décembre 2026 à 22:46, heure marocaine (UTC+1)"
+    )
+    assert render.fmt(None, "heure_ma") == "inconnu"
+
+
+def test_commit_time_of_an_unknown_commit_is_none():
+    assert render.commit_time("0" * 40) is None

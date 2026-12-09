@@ -21,9 +21,11 @@ Usage:
 from __future__ import annotations
 
 import ast
+import datetime as dt
 import json
 import logging
 import re
+import subprocess
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -55,7 +57,7 @@ PENDING_SOURCES = {
     "real_photos": PENDING,
     "onnx_backend": PENDING,
 }
-PLACEHOLDER = re.compile(r"\{\{\s*([a-z_]+):([A-Za-z0-9_.\-]+)(?:\|([a-z0-9]+))?\s*\}\}")
+PLACEHOLDER = re.compile(r"\{\{\s*([a-z_]+):([A-Za-z0-9_.\-]+)(?:\|([a-z0-9_]+))?\s*\}\}")
 # README blocks rendered in place, between <!-- results:start --> and <!-- results:end -->.
 README = config.ROOT / "README.md"
 README_BLOCKS = {
@@ -99,6 +101,23 @@ FORMATS: dict[str, Callable[[Any], str]] = {
     "int": lambda v: _fr(v, 0),
     "raw": lambda v: (", ".join(f"`{x}`" for x in v) or "aucun") if isinstance(v, list) else str(v),
 }
+MOROCCO_UTC_OFFSET = dt.timedelta(hours=1)
+FRENCH_MONTHS = (
+    "janvier février mars avril mai juin juillet août septembre octobre novembre décembre"
+).split()
+
+
+def _heure_ma(value: str) -> str:
+    """ISO-8601 timestamp -> '9 décembre 2026 à 22:46, heure marocaine (UTC+1)'."""
+    t = dt.datetime.fromisoformat(value).astimezone(dt.timezone(MOROCCO_UTC_OFFSET))
+    return f"{t.day} {FRENCH_MONTHS[t.month - 1]} {t.year} à {t:%H:%M}, heure marocaine (UTC+1)"
+
+
+# Formats that take a string.
+TEXT_FORMATS: dict[str, Callable[[Any], str]] = {
+    "sha7": lambda v: str(v)[:7],
+    "heure_ma": _heure_ma,
+}
 
 
 def load_sources() -> dict[str, Any]:
@@ -107,7 +126,25 @@ def load_sources() -> dict[str, Any]:
         name: json.loads(path.read_text(encoding="utf-8")) for name, path in SOURCES.items() if path.is_file()
     }
     data["config"] = config
+    protocol = data.get("final", {}).get("protocol", {})
+    if protocol.get("frozen_commit"):
+        protocol["frozen_commit_time"] = commit_time(protocol["frozen_commit"])
     return data
+
+
+def commit_time(sha: str) -> str | None:
+    """Committer time of ``sha`` (ISO-8601, from ``git show``), or None outside a git checkout."""
+    try:
+        out = subprocess.run(
+            ["git", "show", "-s", "--format=%cI", sha],
+            cwd=config.ROOT,
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return out.stdout.strip() or None
 
 
 def lookup(data: dict[str, Any], source: str, path: str) -> Any:
@@ -134,6 +171,8 @@ def fmt(value: Any, style: str | None) -> str:
     """Format one value in French."""
     if isinstance(value, Pending):
         return str(value)
+    if style in TEXT_FORMATS:
+        return "inconnu" if value is None else TEXT_FORMATS[style](value)
     if value is None:
         return PENDING
     style = style or "raw"
