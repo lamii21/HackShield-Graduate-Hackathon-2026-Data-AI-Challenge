@@ -68,6 +68,16 @@ Prudence sur ces chiffres : le split test a été examiné pendant la constructi
 
 Des dossiers écrits à la main par l'équipe et étiquetés à l'aveugle complètent le banc (`data/hand-labelled/`, protocole avec pré-enregistrement des labels : [D-11](docs/DECISIONS.md)).
 
+## Démonstration
+
+`python tasks.py demo`, puis http://localhost:8501. Trois pages :
+
+- **Dossier** : choix d'un des 4 cas officiels ou du dossier exemple, et d'un **cas dégradé** (devis retiré ou corrompu, pièce absente, dossier mal formé...). Affiche la décision, le routage, le score de risque, le montant éligible, chaque phrase de l'arbitre avec ses citations dépliables, les étapes du pipeline, l'EvidenceStore, les clauses retrouvées, les signaux de fraude, le projet de lettre et la trace JSON à télécharger. Avertissement visible si la confiance est faible.
+- **Portail de revue** : file des dossiers en revue humaine ou fraude ; la décision du gestionnaire (confirmer, modifier avec commentaire obligatoire, demander des pièces) est ajoutée à la trace.
+- **Évaluation** : métriques dev / test, fraude (faux positifs et négatifs), routage, erreurs par étape, recherche de clauses, figures. Lues dans `results/`, rien n'est recalculé.
+
+Script de démonstration en 7 minutes, avec les questions probables : [docs/DEMO.md](docs/DEMO.md).
+
 ## Architecture
 
 ```text
@@ -119,11 +129,11 @@ Choix techniques : [docs/DECISIONS.md](docs/DECISIONS.md) · Journal : [docs/JOU
 - Labels des cas générés dérivés des règles du contrat et splits rendus avec nos propres gabarits : le banc mesure la logique de décision et la robustesse, pas la perception réelle. À compléter par des cas étiquetés à la main.
 - Cohérence de zone ([D-15](docs/DECISIONS.md)) : la vue d'une photo (avant, arrière, côté) n'est connue que si le dossier la déclare, dans le champ optionnel `view` d'une pièce jointe image (`{"type": "image", "path": ..., "view": "rear"}`), comme le ferait une application de déclaration qui guide la prise de vue. Elle n'est jamais déduite des pixels ni du nom du fichier. Sans vue déclarée, seule la zone du devis est comparée à la déclaration. Sur de vraies photos sans vue déclarée, il faudrait un modèle de segmentation des pièces du véhicule (le modèle VehiDE détecte des types de dommages, pas des pièces).
 - Agent document : règles guidées par les libellés (français et anglais, montants européens et anglo-saxons, dates numériques et en toutes lettres) ; un libellé inconnu fait échouer l'extraction, et le dossier part en revue humaine.
-- Pas de LLM dans la boucle de décision (choix délibéré de traçabilité) ; extraction LLM locale optionnelle prévue avec validation de schéma.
+- Pas de LLM dans la boucle de décision (choix délibéré de traçabilité). Un LLM local peut, en option, reformuler les phrases de la décision : chaque reformulation repasse le validateur de citations, sinon la phrase du gabarit est conservée ([D-17](docs/DECISIONS.md)). Pas encore mesuré avec un vrai modèle.
 
 ## Équipe
 
-**TwinNeurons** — voir le rapport PDF pour la composition de l'équipe.
+**TwinNeurons** : **lamii21** (perception et risque : intake, agents formulaire, document et image, modèle VehiDE, signaux de fraude, banc d'évaluation) et **Saadblkk** (raisonnement et produit : recherche de clauses, cohérence, arbitre aveugle, validateur de citations, routage, lettres, démonstration, portail de revue, rapport). Répartition détaillée et façon de travailler : [docs/TEAM.md](docs/TEAM.md).
 
 ---
 

@@ -42,14 +42,14 @@ flowchart TD
 
 | Étape | Module | Lit | Écrit | Nature |
 |---|---|---|---|---|
-| Intake | `intake.py` | dossier JSON, police | `ClaimFile` normalisé, erreurs `invalid_input` | déterministe |
+| Intake | `intake.py` | dossier JSON, police | `ClaimFile` normalisé (dont la vue déclarée, optionnelle, de chaque photo), erreurs `invalid_input` | déterministe |
 | FormAgent | `agents/form_agent.py` | `ClaimFile` | preuves `ev-form-*`, `ev-policy-*` | déterministe |
 | DocumentAgent | `agents/document_agent.py` | devis `.txt` / `.pdf` (pypdf) | montant, date, zone, référence ; `extraction_failed` | déterministe (règles guidées par les libellés, D-14) |
-| ImageAgent | `agents/image_agent.py`, `vision/` | photos (SVG rastérisées sans leur texte) | zone, gravité, confiance ; `low_quality` | **probabiliste** avec le backend `onnx` (YOLO entraîné sur VehiDE) ; heuristique par défaut |
+| ImageAgent | `agents/image_agent.py`, `vision/` | photos (SVG rastérisées sans leur texte) | dommage détecté, gravité, confiance, vue déclarée recopiée telle quelle (jamais déduite) ; `low_quality` | **probabiliste** avec le backend `onnx` (YOLO entraîné sur VehiDE) ; heuristique par défaut |
 | Historique | `history.py` | empreintes des photos des dossiers antérieurs | preuve `ev-image-*-history` | déterministe |
 | EvidenceStore | `schemas.py` | sorties des agents | magasin validé (ids uniques, motif `^ev-[a-z0-9-]+$`) | frontière de schéma |
-| FraudAggregator | `fraud.py` | EvidenceStore seul | signaux (poids, raison, preuves, contribution), score noisy-OR | déterministe, seuils réglés sur dev |
-| ConsistencyAuditor | `consistency.py` | EvidenceStore seul | `consistent` / `ambiguous` / `inconsistent` + conflits | déterministe |
+| FraudAggregator | `fraud.py` | EvidenceStore seul | signaux (poids, raison, preuves, contribution) : devis antidaté, écart de montant, gravité, dommage non visible, hors période, police récente, déclaration tardive, photo déjà fournie, zone hors de la zone déclarée (D-15) ; score noisy-OR | déterministe, seuils réglés sur dev |
+| ConsistencyAuditor | `consistency.py` | EvidenceStore seul | `consistent` / `ambiguous` / `inconsistent` + conflits (signal matériel → incohérent ; gravité, dommage non visible, zone → ambigu ; panne mécanique avec devis de carrosserie) | déterministe |
 | ContractReasoner | `contract.py` | contrat Markdown, découpé par clause | clauses retrouvées par thème, avec scores BM25 et dense | BM25 déterministe ; dense **probabiliste** (option, D-16) |
 | Arbitre aveugle | `arbiter.py` | EvidenceStore + clauses retrouvées **uniquement** | décision, phrases citées, règle appliquée | déterministe |
 | Validateur de citations | `citations.py` | décision, EvidenceStore, ids des clauses | contrôles par citation ; rejets `citation_invalid` | déterministe |
@@ -93,6 +93,8 @@ Chaque citation de chaque phrase est contrôlée (`citations.py`) :
 | 3. Support | une valeur de la preuve (montant, date, zone, garantie...) apparaît dans la phrase ; une preuve sans valeur ne peut rien appuyer | « Le montant est de 99999 EUR » citant le devis de 1850 EUR |
 
 Une sortie dont une citation échoue est **rejetée**. L'arbitre est relancé une fois, puis, en cas de second rejet, on bascule sur la règle `R0-citation-fallback` (revue humaine, état `citation_invalid`). Chaque rejet reste dans `Decision.errors`, dans `Decision.citation_report` et dans la trace. Sur les cas officiels et les splits dev et test, le taux de citations invalides des décisions acceptées est de **0 %** (`results/metrics.json`).
+
+Quand une phrase cite une preuve dont la valeur brute n'apparaît pas dans la description d'un conflit (par exemple la zone lue sur le devis), la phrase énonce cette valeur (« Pièces citées : ... ») au lieu d'affaiblir le contrôle.
 
 Le niveau 3 est lexical, choisi pour être déterministe et explicable. Il garantit qu'une phrase est ancrée dans la preuve qu'elle cite, pas qu'elle soit vraie au sens logique.
 

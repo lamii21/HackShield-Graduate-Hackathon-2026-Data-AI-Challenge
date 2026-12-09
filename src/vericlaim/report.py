@@ -594,8 +594,9 @@ def s_limits() -> str:
         "aux perturbations, pas la perception sur de vraies photos.</li>"
         "<li>Le split test a été examiné pendant la construction du banc ; un nouveau split est tiré au gel "
         "du code.</li>"
-        "<li>Pas de contrôle de cohérence de zone entre la photo et la déclaration ; un retard de déclaration "
-        "combiné à un écart de montant modéré peut encore passer en automatique.</li>"
+        "<li>Cohérence de zone (D-15) : la vue d'une photo n'est connue que si le dossier la déclare ; sur de "
+        "vraies photos sans vue déclarée, seule la zone du devis est comparée à la déclaration.</li>"
+        "<li>Un retard de déclaration combiné à un écart de montant modéré peut encore passer en automatique.</li>"
         "<li>Validateur de citations lexical : il vérifie l'ancrage d'une phrase dans sa preuve, pas sa "
         "vérité logique.</li>"
         "<li>Écart de domaine entre les photos VehiDE et les illustrations SVG de démonstration.</li></ul>"
@@ -617,7 +618,7 @@ def s_challenges() -> str:
 def s_future() -> str:
     return (
         "<h2>16. Améliorations possibles</h2><ul>"
-        "<li>Sortie « zone » de l'agent image et règle de cohérence de zone dans l'auditeur.</li>"
+        "<li>Modèle de segmentation des pièces du véhicule, pour connaître la zone d'une photo sans vue déclarée.</li>"
         "<li>Mesurer la reformulation par LLM local sur l'ensemble du banc (taux de rejet par modèle).</li>"
         "<li>Modèle de recherche multilingue pour les descriptions en français ; vérification de support "
         "par un modèle NLI en complément du contrôle lexical.</li>"

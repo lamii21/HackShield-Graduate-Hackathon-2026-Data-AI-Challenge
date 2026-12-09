@@ -122,3 +122,17 @@
 **Prochaine étape** : étiquetage à l'aveugle des cas L01 à L08, puis mes propres cas S01 et suivants ; règle de cohérence de zone une fois l'interface de l'agent image convenue.
 
 **Bloquants** : aucun.
+
+## Mer. 9 déc., 13:45 — intégration avec la cohérence de zone, documents de démo (Saadblkk)
+
+**Fait** :
+- Fusion de la branche d'équipe (cohérence de zone de lamii21) ; nos deux décisions portaient le numéro D-15 : la sienne le garde, les miennes deviennent D-16 (recherche de clauses) et D-17 (reformulation par LLM local).
+- `zone_mismatch` ajouté aux contradictions mineures de l'auditeur de cohérence, comme proposé dans D-15.
+- Option C : reformulation des phrases par un LLM local (Ollama), bornée par le validateur de citations, désactivée par défaut (D-17).
+- `docs/DEMO.md` (script en 7 minutes), `docs/TEAM.md`, sections Démonstration et Équipe du README ; architecture et limites du rapport mises à jour pour la cohérence de zone.
+
+**Ce qui a échoué et pourquoi** : ajouter `zone_mismatch` à l'auditeur a fait chuter les variantes « déclaration ailleurs » de lamii21 de 152 à 130 routages attendus. Cause : la phrase de revue fraude de l'arbitre citait la preuve « zone du devis » sans en énoncer la valeur, donc le validateur (niveau 3) la rejetait et le dossier tombait en repli de revue humaine. La phrase énonce maintenant la valeur de chaque preuve citée qu'elle ne mentionnait pas ; toutes les métriques dev / test et la mesure de zone sont revenues identiques. Un test de non-régression couvre ce cas.
+
+**Prochaine étape** : étiquetage à l'aveugle L01 à L08, mes cas S01 et suivants, captures d'écran de la démo, mesure de l'option C si Ollama est installé.
+
+**Bloquants** : aucun.
