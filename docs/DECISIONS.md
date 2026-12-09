@@ -92,3 +92,16 @@ Ordre de priorité : police absente → exclusion / garantie absente (C-02) → 
 - **Résultat** : seul CLM-SYN-003 est signalé (citation vers 001 validée, aucune tentative rejetée) ; son score passe de 0,65 à 0,77. Son étiquette « élevé » ne dépend plus du seul signal `severity_mismatch` (0,73 sans lui), ce qui lève la fragilité notée en D-09. Splits dev et test : aucune fausse alerte, métriques inchangées.
 - **Preuve** : `tests/test_history.py`.
 - **Auteur** : lamii21.
+
+## D-13 · VehiDE : entraînement sur Kaggle, inférence locale en ONNX sans torch
+- **Contexte** : connexion d'environ 190 ko/s. Le téléchargement de VehiDE (2,35 Go) a échoué à 55 % après 1 h 48, et torch avec CUDA représenterait encore environ 2,5 Go.
+- **Décision** :
+  - L'entraînement tourne dans un carnet Kaggle (`notebooks/vehide_train_kaggle.ipynb`) : GPU gratuit, jeu monté sur place, exécution « Save & Run All » qui continue ordinateur éteint. Le jeu converti reste dans `/tmp` ; seuls le modèle, les métriques, les figures et 20 échantillons (environ 20 Mo) sont gardés en sortie.
+  - Découpage identique à la conversion locale : `val` officiel = test réservé, 10 % du `train` officiel (graine 42) = validation. Les images du `train` identiques octet pour octet à une image de test sont retirées (contrôle de fuite).
+  - Orientation EXIF : pour les photos tournées de 90°, le carnet regarde dans quel repère les boîtes tiennent (pixels stockés ou image affichée) et applique ce choix à tout le jeu ; les images sont réécrites sans balise d'orientation, donc pixels et labels concordent quel que soit l'outil de lecture. Le vote est enregistré dans `vehide_dataset.json`.
+  - Modèle YOLO11n (environ 10 Mo en ONNX, rapide sur CPU), 640 px, 2 h au plus ; un essai d'une époque sur 5 % des données passe d'abord par l'entraînement, l'évaluation et l'export.
+  - Localement, `src/vericlaim/vision/onnx_yolo.py` exécute le modèle avec onnxruntime (déjà installé avec PyMuPDF) et numpy : letterbox avec le rééchantillonnage bilinéaire d'OpenCV, NMS par classe, mêmes seuils qu'ultralytics. Ni torch ni ultralytics ne sont nécessaires ; ultralytics reste optionnel (`requirements-vision.txt`, sans torch CUDA). Le détecteur de base reste la valeur par défaut, le repli si le modèle manque, et le backend des tests.
+  - Le carnet enregistre les prédictions d'ultralytics sur les 20 échantillons ; un test compare l'implémentation numpy à ces références dès que les sorties sont importées.
+- **Pourquoi** : aucun gros téléchargement local, entraînement reproductible (carnet versionné, graine, versions enregistrées dans `metrics.json`), et un backend réel exécutable par le jury sans GPU ni torch.
+- **Preuve** : `tests/test_onnx_yolo.py` (géométrie, NMS, décodage, session onnxruntime réelle sur un modèle ONNX minimal écrit dans le test), `tests/test_kaggle_notebook.py` (le convertisseur du carnet donne les mêmes boîtes que `vision/vehide.py`), `tests/test_import_kaggle.py`.
+- **Auteur** : lamii21.
