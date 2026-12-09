@@ -1,0 +1,30 @@
+## 7. Limites et améliorations
+
+Les limites ci-dessous viennent des mesures du banc et des décisions documentées (D-10 à D-15). Pour chacune : ce qui se passe, la conséquence, ce qu'il faudrait faire.
+
+### 7.1 Limites mesurées
+
+| Limite | Ce qui se passe | Conséquence | Amélioration concrète |
+|---|---|---|---|
+| Agent document et gabarit anglais réservé au test | Sur la perturbation `estimate_english`, seuls {{metrics:test.by_perturbation.estimate_english.outcome_accuracy|pct}} des {{metrics:test.by_perturbation.estimate_english.n|int}} dossiers sont correctement décidés : le montant ou la date n'est pas trouvé | Échec sûr : revue humaine, jamais de décision automatique ; mais une contradiction de montant devient invisible (faux négatif de revue fraude) | Extraction par modèle de langage local en second recours, derrière la même validation de schéma et de devise, avec repli sur les règles ; mesurée sur les nouveaux gabarits du test final, jamais sur ceux-ci |
+| Montants gonflés juste sous le seuil | Un ratio déclaré / devis inférieur à {{config:AMOUNT_MISMATCH_RATIO|dec1}} ne déclenche aucun signal | Décisions automatiques fausses (`test.wrong_automatic_decisions`) ; le dev ne contenait aucun cas dans cette zone | Signal mineur gradué sous le seuil matériel (risque moyen → revue humaine), réglé sur un dev qui couvre cette zone ; ou plafond absolu d'écart en euros |
+| Véhicule rouge et détecteur colorimétrique | La carrosserie rouge est prise pour un dommage grave (`red_vehicle` : {{metrics:test.by_perturbation.red_vehicle.outcome_accuracy|pct}} correctement décidés) | L'absence de dommage visible est masquée, ce qui peut mener à une décision automatique fausse (cas observé sur le split test actuel) | Backend VehiDE ONNX, à mesurer sur le banc ; à défaut, rejeter les détections couvrant une part anormale de l'image et les renvoyer en revue |
+| Vue de photo déclarée (D-15) | La zone d'une photo n'est connue que si le dossier déclare sa vue ; elle n'est jamais déduite | Sur de vraies photos sans vue déclarée, seule la comparaison devis / description fonctionne ; variantes dev : {{zone:variants.wrong_photo.fired|int}} déclenchements sur {{zone:variants.wrong_photo.n|int}} « mauvaises photos », mesure du mécanisme et non de la performance | Application de déclaration qui guide la prise de vue ; ou modèle de segmentation des pièces du véhicule (VehiDE détecte des types de dommages, pas des pièces) |
+| Écart synthétique / réel | Les splits partagent nos conventions de rendu (marqueurs rouges, gabarits de devis) | Le banc mesure la logique de décision et la robustesse, pas la perception réelle ; la gravité tirée des boîtes VehiDE n'est pas calibrée | Banc rejoué avec le backend ONNX ; petit lot de photos réelles libres de droits, étiquetées à la main avec le même protocole à l'aveugle ; calibration de la gravité sur des devis réels |
+| Test déjà vu | Le split test actuel a été examiné pendant la construction du banc | Chiffres de test optimistes | Nouveau split test au gel du code (`make freeze`, D-16) : nouvelle graine, deux nouvelles perturbations de devis écrites par Saadblkk, aucune modification après le tirage |
+
+### 7.2 Autres limites connues
+
+- **Signal de zone hors auditeur de cohérence** : `zone_mismatch` passe par le score de fraude, mais pas par l'auditeur de cohérence tant qu'il n'est pas ajouté à la liste des signaux mineurs de ce module (une ligne, proposée à Saadblkk). Le statut de cohérence reste alors « consistent ».
+- **Photo déjà fournie** : correspondance exacte des pixels seulement. Une photo recadrée ou réencodée échappe au signal ; une correspondance approximative produirait des dizaines de fausses alertes sur nos images issues de gabarits communs (D-12). Sur de vraies photos, elle reste pertinente et serait à mesurer sur VehiDE.
+- **Poids des signaux** : a priori justifiés et vérifiés sur dev, pas appris. Sur dev, le balayage des seuils de risque ne change le coût d'aucun réglage (`results/tuning.json`) : sur ce banc, le routage vient surtout des contradictions matérielles et le score départage peu de dossiers. Une calibration (régression logistique sur des labels réels de revue) serait nécessaire avant tout usage du score comme seuil.
+- **Faux positifs peu exercés** : faux positifs de revue fraude sur test : {{metrics:test.fraud_review_detection.fp|int}}. Ce nombre tient surtout au générateur, dont les dossiers honnêtes ont des écarts bornés. Des écarts honnêtes plus variés (devis complémentaires, erreurs de saisie) sont à ajouter au générateur.
+- **Cas étiquetés à la main** : peu nombreux, et l'accord inter-annotateurs (kappa de Cohen) n'est significatif qu'à partir d'un volume plus grand. Ils servent d'abord à trouver des manques, comme `CLM-HL-L06` pour la zone.
+
+### 7.3 Priorités si le projet continuait
+
+1. Mesure finale sur le nouveau split test, publiée telle quelle.
+2. Banc complet avec le backend VehiDE ONNX, comparé au détecteur colorimétrique sur les mêmes dossiers.
+3. Extraction de devis de second recours par modèle de langage local, sous validation de schéma.
+4. Signal d'écart de montant gradué, réglé sur un dev enrichi dans la zone frontière.
+5. Calibration du score de fraude et de la gravité sur des données réelles, avec un suivi des faux positifs en revue humaine.

@@ -1,0 +1,58 @@
+## 4. Performance de la détection de fraude
+
+### 4.1 Ce qui est mesuré
+
+Une « fraude » dans le banc est une contradiction injectée par le générateur (devis daté avant l'incident, montant déclaré gonflé, ou les deux). C'est un label pour le détecteur, pas une preuve de fraude, et il ne dit rien de l'intention de l'assuré. Le détecteur est évalué comme un classifieur binaire « le dossier doit-il partir en revue fraude ? » sur les contradictions **observables** (label de routage `fraud_review`). Une contradiction masquée par une pièce manquante ou illisible ne peut pas être vue : ces dossiers sont comptés à part ({{metrics:dev.fraud_patterns_hidden_by_missing_evidence|int}} en dev, {{metrics:test.fraud_patterns_hidden_by_missing_evidence|int}} en test) et doivent, eux, partir en revue humaine.
+
+### 4.2 Résultats
+
+| Métrique | dev ({{metrics:dev.n|int}}) | test ({{metrics:test.n|int}}) |
+|---|---|---|
+| Vrais positifs | {{metrics:dev.fraud_review_detection.tp|int}} | {{metrics:test.fraud_review_detection.tp|int}} |
+| Faux positifs | {{metrics:dev.fraud_review_detection.fp|int}} | {{metrics:test.fraud_review_detection.fp|int}} |
+| Faux négatifs | {{metrics:dev.fraud_review_detection.fn|int}} | {{metrics:test.fraud_review_detection.fn|int}} |
+| Vrais négatifs | {{metrics:dev.fraud_review_detection.tn|int}} | {{metrics:test.fraud_review_detection.tn|int}} |
+| Précision revue fraude | {{metrics:dev.fraud_review_detection.precision|dec2}} | {{metrics:test.fraud_review_detection.precision|dec2}} |
+| Rappel revue fraude | {{metrics:dev.fraud_review_detection.recall|dec2}} | {{metrics:test.fraud_review_detection.recall|dec2}} |
+| F1 | {{metrics:dev.fraud_review_detection.f1|dec2}} | {{metrics:test.fraud_review_detection.f1|dec2}} |
+| AUC du score de fraude | {{metrics:dev.fraud_score_auc|dec2}} | {{metrics:test.fraud_score_auc|dec2}} |
+| Décisions automatiques | {{metrics:dev.automatic_decisions|int}} | {{metrics:test.automatic_decisions|int}} |
+| Précision des décisions automatiques | {{metrics:dev.automatic_precision|pct}} | {{metrics:test.automatic_precision|pct}} |
+
+Matrice de confusion du routage sur test (lignes : routage attendu ; colonnes : routage produit) :
+
+{{table:route_confusion_test}}
+
+Lecture : la précision et le rappel portent sur la décision d'envoyer en revue fraude (contradiction matérielle ou risque élevé, règle R5) ; l'AUC porte sur le score continu et mesure sa capacité à classer les dossiers. Distribution des scores : `results/plots/fraud_scores_test.png`.
+
+### 4.3 Faux positifs
+
+Faux positifs de revue fraude : {{metrics:dev.fraud_review_detection.fp|int}} en dev, {{metrics:test.fraud_review_detection.fp|int}} en test. Un nombre aussi faible tient à la construction du banc plus qu'à une qualité intrinsèque : les dossiers honnêtes du générateur ont un ratio montant déclaré / devis borné et des devis datés après l'incident. Le réglage sur dev montre où les faux positifs apparaissent : abaisser le ratio `AMOUNT_MISMATCH_RATIO` sous la valeur retenue fait partir en revue fraude des dossiers honnêtes (`results/tuning.json`, figure `results/plots/tuning_amount_ratio_dev.png`). En production, des écarts honnêtes plus larges (devis complémentaire, erreur de saisie) produiraient des faux positifs ; c'est la raison pour laquelle une revue fraude est une revue par une personne, jamais un refus.
+
+### 4.4 Faux négatifs
+
+Les faux négatifs du split test actuel ({{metrics:test.fraud_review_detection.fn|int}}, liste dans `metrics.json`, clé `test.fraud_false_negatives`, exemples et traces dans `results/error_examples.md`) se répartissent en deux familles :
+
+- **Devis non lu** (perturbation réservée `estimate_english`) : l'agent document n'extrait pas le montant, la contradiction n'est pas observable, le dossier part en **revue humaine**. L'erreur est sûre : un humain voit le dossier.
+- **Montant gonflé juste sous le seuil** : le ratio déclaré / devis est inférieur à {{config:AMOUNT_MISMATCH_RATIO|dec1}}, aucun signal ne se déclenche et le dossier passe en **décision automatique**. C'est l'erreur la plus coûteuse : le dev ne contenait aucun cas dans cette zone, et le générateur fait volontairement se chevaucher les plages de ratios honnêtes et gonflés.
+
+Les décisions automatiques fausses du test ({{metrics:test.wrong_automatic_decisions|raw}}) sont les montants gonflés juste sous le seuil et le véhicule rouge (chapitre 3). Dans la matrice de routage, elles correspondent aux cellules « fraud_review → automatic » ({{metrics:test.route_confusion.fraud_review.automatic|int}}) et « human_review → automatic » ({{metrics:test.route_confusion.human_review.automatic|int}}).
+
+### 4.5 Réglage sur dev uniquement
+
+`make tune` (`results/tuning.json`) explore le ratio de montant et les seuils de risque sur le split dev ({{tuning:n|int}} dossiers), sans lire le test. La fonction de coût est fixée avant tout résultat :
+
+| Erreur | Coût |
+|---|---|
+| Décision automatique fausse | {{tuning:costs.wrong_automatic|int}} |
+| Revue fraude manquée | {{tuning:costs.missed_fraud_review|int}} |
+| Autre erreur de routage | {{tuning:costs.other_route_error|int}} |
+
+Une égalité est départagée en faveur de la valeur documentée a priori. Résultat : ratio recommandé {{tuning:recommended.AMOUNT_MISMATCH_RATIO|dec1}}, seuils recommandés {{tuning:recommended.FRAUD_LOW_MAX|dec2}} et {{tuning:recommended.FRAUD_HIGH_MIN|dec2}} ; valeurs en service : {{tuning:current.AMOUNT_MISMATCH_RATIO|dec1}}, {{tuning:current.FRAUD_LOW_MAX|dec2}} et {{tuning:current.FRAUD_HIGH_MIN|dec2}}. Les seuils de risque ne modifient aucun routage dev (le routage vient du statut de cohérence) ; un seuil « élevé » relevé casserait en revanche le cas officiel `CLM-SYN-003`, ce que le balayage enregistre (`official_cases_pass`).
+
+### 4.6 Garde-fous : le score n'est jamais une preuve
+
+- Un score élevé est une raison de revue, jamais une preuve de fraude (clause C-04). La décision reste `undetermined` avec un routage `fraud_review` ; le système n'écrit jamais « fraude ».
+- Chaque signal est lisible : poids, raison en clair, preuves citées, contribution au score. Un relecteur peut vérifier chaque élément dans les pièces.
+- La lettre au client ne mentionne pas la fraude.
+- Humain dans la boucle : toute contradiction matérielle, tout risque moyen, toute pièce manquante ou illisible et toute confiance faible sur une preuve clé (sous {{config:MIN_KEY_EVIDENCE_CONFIDENCE|dec1}}) envoient le dossier à une personne. Taux de dossiers non automatiques : {{metrics:dev.human_review_rate|pct}} en dev, {{metrics:test.human_review_rate|pct}} en test.
