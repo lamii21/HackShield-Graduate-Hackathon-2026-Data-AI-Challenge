@@ -78,3 +78,20 @@ def test_bootstrap_table_marks_the_final_split_pending():
     data = {"bootstrap_test": {"metrics": {"outcome_accuracy": m}}}
     out = render.table(data, "bootstrap_ci")
     assert "| Correctement décidés | 95,0 % [93,0 % ; 97,0 %] | _(à compléter après le gel du code)_ |" in out
+
+
+def test_readme_block_is_rendered_between_markers(tmp_path):
+    tmpl = tmp_path / "b.md.tmpl"
+    tmpl.write_text("> {{metrics:test.n|int}} dossiers\n", encoding="utf-8")
+    data = {"metrics": {"test": {"n": 300}}}
+    text = "intro\n<!-- b:start -->\nold\n<!-- b:end -->\nrest\n"
+    out = render.render_blocks(text, data, {"b": tmpl})
+    assert out == "intro\n<!-- b:start -->\n> 300 dossiers\n<!-- b:end -->\nrest\n"
+    assert render.render_blocks(out, data, {"b": tmpl}) == out  # idempotent
+    with pytest.raises(render.RenderError):
+        render.render_blocks("no markers", data, {"b": tmpl})
+
+
+def test_readme_has_the_results_block():
+    text = render.README.read_text(encoding="utf-8")
+    assert "<!-- results:start -->" in text and "<!-- results:end -->" in text

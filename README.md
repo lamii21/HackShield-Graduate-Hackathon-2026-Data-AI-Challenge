@@ -1,7 +1,21 @@
 # VeriClaim — équipe TwinNeurons
 
+[![Intégration continue](https://github.com/lamii21/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/workflows/ci.yml/badge.svg?branch=BRANCH_TwinNeurons)](https://github.com/lamii21/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/workflows/ci.yml?query=branch%3ABRANCH_TwinNeurons)
+
 Prototype d'arbitrage de sinistres automobiles **explicable et traçable** (HackShield Graduate Hackathon 2026, défi Data & AI).
 Le système reçoit un dossier, analyse trois modalités (formulaire, devis, photos), écrit des preuves structurées dans un **EvidenceStore**, recherche les clauses du contrat, calcule un **score de risque de fraude explicable** et décide : **couvert**, **non couvert** ou **revue humaine / revue fraude**. Chaque affirmation de la décision cite un `evidence_id` ou une clause existante, vérifiée automatiquement.
+
+<!-- results:start -->
+> **Résultats en 30 secondes** (regénéré depuis `results/` par `make docs`)
+>
+> - **Cas officiels** : 4 dossiers, décision 100 %, routage 100 %, niveau de risque 100 %, citations requises 100 %.
+> - **Test final**, tiré au gel du code avec une graine jamais utilisée (chiffres de référence) : _(à compléter après le gel du code)_ dossiers, _(à compléter après le gel du code)_ correctement décidés (IC 95 % : _(à compléter après le gel du code)_ à _(à compléter après le gel du code)_), dont _(à compléter après le gel du code)_ sur les perturbations réservées.
+> - **Test de développement**, examiné pendant la construction, donc optimiste : 300 dossiers, 95,3 % correctement décidés (IC 95 % : 93,0 % à 97,7 %), dont 82,1 % sur les perturbations réservées.
+> - **Citations invalides** : 0,0 % des décisions ; une citation inexistante fait rejeter la sortie de l'arbitre.
+> - **Fraude** (test de développement) : revue fraude, précision 100,0 % et rappel 89,1 % ; AUC du score 0,95. Le score sert à trier les dossiers, il ne prouve pas une fraude : un humain décide.
+> - **Image** : détecteur entraîné sur VehiDE, mAP50-95 _(à compléter après l'import Kaggle)_ sur le test réservé de VehiDE.
+> - **Cas étiquetés à la main** : accord faible entre nos deux annotations (κ décision -0,12, 8 dossiers), rapporté tel quel ([D-11](docs/DECISIONS.md)).
+<!-- results:end -->
 
 ## Démarrage rapide
 
@@ -89,6 +103,14 @@ Des dossiers écrits à la main et étiquetés à l'aveugle complètent le banc 
 - **Évaluation** : métriques dev / test, fraude (faux positifs et négatifs), routage, erreurs par étape, recherche de clauses, figures. Lues dans `results/`, rien n'est recalculé.
 
 Script de démonstration en 7 minutes, avec les questions probables : [docs/DEMO.md](docs/DEMO.md).
+
+| Décision expliquée | Portail de revue | Évaluation |
+|---|---|---|
+| ![Décision d'un dossier avec ses citations](docs/img/demo-decision.png) | ![File de revue humaine](docs/img/demo-review.png) | ![Page d'évaluation](docs/img/demo-eval.png) |
+
+**Photos réelles** : une fois le modèle VehiDE importé, `python -m vericlaim.eval.real_photos` fait passer les 20 images de test de référence (locales, jamais versionnées) dans tout le pipeline, chacune à la place de la photo du cas officiel 001, et écrit `results/vision/real-photo-demo.json` (noms de fichiers et chiffres seulement). C'est une démonstration, pas une mesure : les scores du détecteur sont dans `results/vision/vehide_metrics.json`.
+
+**Démo en ligne (Streamlit Community Cloud)** : l'application se déploie depuis ce dépôt sans configuration supplémentaire. Elle ajoute `src/` à son chemin, les dépendances viennent de `requirements.txt` et les réglages par défaut conviennent : détecteur de base, recherche BM25, explications par LLM désactivées, aucun secret nécessaire. Réglages : dépôt `lamii21/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge`, branche `BRANCH_TwinNeurons`, fichier principal `app/streamlit_app.py`, Python 3.12. Pour le modèle VehiDE, ajouter `VERICLAIM_IMAGE_BACKEND = "onnx"` dans les secrets de l'application. Les décisions saisies dans le portail de revue ne sont pas conservées entre deux redémarrages : le disque du service est temporaire.
 
 ## Architecture
 

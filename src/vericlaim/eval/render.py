@@ -54,6 +54,9 @@ PENDING_SOURCES = {
     "real_photos": PENDING,
 }
 PLACEHOLDER = re.compile(r"\{\{\s*([a-z_]+):([A-Za-z0-9_.\-]+)(?:\|([a-z0-9]+))?\s*\}\}")
+# README blocks rendered in place, between <!-- results:start --> and <!-- results:end -->.
+README = config.ROOT / "README.md"
+README_BLOCKS = {"results": config.ROOT / "docs" / "templates" / "readme" / "results.md.tmpl"}
 TEMPLATE_DIRS = {
     config.ROOT / "docs" / "templates": config.ROOT / "docs",
     config.ROOT / "report" / "templates": config.ROOT / "report" / "sections",
@@ -299,6 +302,22 @@ def render(text: str, data: dict[str, Any]) -> str:
     return out
 
 
+def render_blocks(text: str, data: dict[str, Any], blocks: dict[str, Path] = README_BLOCKS) -> str:
+    """Replace the content between ``<!-- name:start -->`` and ``<!-- name:end -->`` markers.
+
+    Raises:
+        RenderError: If a block's markers are missing or out of order.
+    """
+    for name, tmpl in blocks.items():
+        start, end = f"<!-- {name}:start -->", f"<!-- {name}:end -->"
+        i, j = text.find(start), text.find(end)
+        if i < 0 or j < i:
+            raise RenderError(f"markers {start} ... {end} not found")
+        body = render(tmpl.read_text(encoding="utf-8"), data).strip()
+        text = f"{text[: i + len(start)]}\n{body}\n{text[j:]}"
+    return text
+
+
 def render_all() -> list[Path]:
     """Render every template; return the files written."""
     data = load_sources()
@@ -310,6 +329,9 @@ def render_all() -> list[Path]:
             header = f"<!-- Généré depuis {tmpl.relative_to(config.ROOT).as_posix()} : ne pas éditer. -->\n\n"
             out.write_text(header + render(tmpl.read_text(encoding="utf-8"), data), encoding="utf-8")
             written.append(out)
+    if README.is_file():
+        README.write_text(render_blocks(README.read_text(encoding="utf-8"), data), encoding="utf-8")
+        written.append(README)
     return written
 
 
