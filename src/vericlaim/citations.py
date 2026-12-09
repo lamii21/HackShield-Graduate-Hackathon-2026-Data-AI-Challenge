@@ -38,7 +38,10 @@ def _scalars(value: Any) -> list[str]:
         return []
     if isinstance(value, float):
         return [f"{value:g}"]
-    if isinstance(value, (int, str)):
+    if isinstance(value, str):
+        # An empty or blank value would match any sentence (see ``mentions``): it supports nothing.
+        return [value] if value.strip() else []
+    if isinstance(value, int):
         return [str(value)]
     if isinstance(value, list):
         return [s for v in value for s in _scalars(v)]
@@ -79,7 +82,12 @@ def precise_values(evidence: Evidence) -> list[str]:
 
 
 def mentions(text: str, value: str) -> bool:
-    """True when ``value`` appears in ``text`` as a whole token (not inside a longer word or number)."""
+    """True when ``value`` appears in ``text`` as a whole token (not inside a longer word or number).
+
+    An empty or whitespace-only ``value`` never matches.
+    """
+    if not value.strip():
+        return False
     return re.search(rf"(?<!\w){re.escape(value)}(?!\w|[.,]\d)", text) is not None
 
 
