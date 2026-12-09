@@ -65,6 +65,8 @@ Erreurs du split test par étape (première étape fautive) : agent document 11,
 
 Prudence sur ces chiffres : le split test a été examiné pendant la construction du banc. L'agent document a été amélioré à partir de conventions générales de devis, vérifié sur dev et sur des tests unitaires, sans ouvrir les dossiers test en échec ; les chiffres finaux viendront d'un nouveau split test tiré au gel du code, avec de nouveaux types de perturbations ([D-10](docs/DECISIONS.md), [D-14](docs/DECISIONS.md)).
 
+Qualité des données (champs manquants, doublons, équilibre des routages, fuites entre dev et test, VehiDE) : [results/data_quality.md](results/data_quality.md), regénéré par `make eval` ou `make quality`.
+
 Des dossiers écrits à la main par l'équipe et étiquetés à l'aveugle complètent le banc (`data/hand-labelled/`, protocole avec pré-enregistrement des labels : [D-11](docs/DECISIONS.md)).
 
 ## Architecture

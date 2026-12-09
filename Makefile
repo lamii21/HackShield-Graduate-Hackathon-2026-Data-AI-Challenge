@@ -1,7 +1,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: setup run sample generate eval tune plots test demo lint all
+.PHONY: setup run sample generate eval tune plots quality test demo lint all
 
 setup:            ## install dependencies
 	$(PY) -m pip install -r requirements.txt
@@ -23,6 +23,9 @@ tune:             ## threshold sweep on the dev split only -> results/tuning.jso
 
 plots:            ## redraw results/plots/ from the saved results
 	$(PY) -m vericlaim.eval.plots
+
+quality:          ## data-quality report -> results/data_quality.md (also run by make eval)
+	$(PY) -m vericlaim.eval.data_quality
 
 test:             ## automated tests
 	$(PY) -m pytest -q
