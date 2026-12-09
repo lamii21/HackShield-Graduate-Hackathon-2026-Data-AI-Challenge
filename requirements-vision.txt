@@ -1,13 +1,9 @@
-# Optional: VehiDE image model (dataset download, YOLO training and YOLO inference).
-# Not needed for the tests or the demo, which use the heuristic image backend.
+# Optional. Not needed for the tests, the demo (heuristic image backend) or the ONNX image backend,
+# whose runtime (onnxruntime) is already installed with PyMuPDF.
 #
-# NVIDIA GPU (CUDA 12.6 build, about 2.5 GB):
-#   pip install -r requirements-vision.txt
-# No NVIDIA GPU: install the CPU build first, then the other two packages:
-#   pip install torch==2.14.1 torchvision==0.29.1
-#   pip install ultralytics==8.4.231 kagglehub==1.0.3
---extra-index-url https://download.pytorch.org/whl/cu126
-torch==2.14.1+cu126
-torchvision==0.29.1+cu126
-ultralytics==8.4.231
+# The VehiDE model is trained on Kaggle, with nothing to download locally:
+#   notebooks/vehide_train_kaggle.ipynb
+# These packages are only for a local download, conversion and training (good bandwidth needed:
+# about 2.35 GB of images, plus the torch build that ultralytics pulls in).
 kagglehub==1.0.3
+ultralytics==8.4.231
