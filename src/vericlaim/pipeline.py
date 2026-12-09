@@ -287,7 +287,9 @@ def process(
 
     # 6b. Optional LLM rephrasing, bounded by the citation validator (never changes the decision).
     if explainer is not None and not fell_back:
-        decision, stats = explain.rewrite(decision, store, retriever.ids(), explainer)
+        decision, stats = explain.rewrite(
+            decision, store, retriever.ids(), explainer, retrieved={c.clause.clause_id for c in clauses}
+        )
         trace.stages.append(
             StageTrace(
                 stage="explainer",

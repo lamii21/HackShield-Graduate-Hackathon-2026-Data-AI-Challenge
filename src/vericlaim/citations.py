@@ -1,10 +1,15 @@
 """Citation validator: every citation of every arbiter statement is checked on three levels.
 
 - Level 1 (existence): a cited ``ev-...`` id exists in the EvidenceStore.
-- Level 2 (contract): a cited clause id exists in the contract.
-- Level 3 (support): the cited evidence supports the sentence, i.e. at least one of its
-  attribute values (amount, date, zone, coverage...) appears in the sentence text. An
-  evidence without any usable value cannot support anything and fails level 3.
+- Level 2 (contract): a cited clause id exists in the contract **and** was retrieved for this
+  claim; the arbiter only sees the retrieved clauses, so citing any other clause is an error.
+- Level 3 (support): the cited evidence supports the sentence, i.e. the **precise value** of
+  the evidence appears in the sentence as a whole token. The precise value is the attribute
+  that the evidence is about (``PRECISE_KEYS``: the amount of an amount, the dates of a
+  period, the coverage list of a policy...), not metadata such as a policy id, an estimate
+  reference or the image backend. "1850" does not match "18500", "collision" does not match
+  "collision_damage". An evidence without such a value cannot support anything and fails
+  level 3.
 
 The check is lexical on purpose: deterministic, explainable and fast. It does not prove
 that the sentence is true, only that it is anchored in the evidence it cites. A decision
@@ -14,6 +19,7 @@ fallback) and every rejection stays in the decision and the trace.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from .schemas import (
@@ -39,6 +45,44 @@ def _scalars(value: Any) -> list[str]:
     return []  # nested dicts (e.g. extraction metadata) never count as support
 
 
+# Attributes holding the value an evidence is about, per ``field``. Anything else (policy id,
+# estimate reference, extraction metadata, image backend, hashes used only for matching) is
+# context and cannot anchor a sentence on its own.
+PRECISE_KEYS: dict[str, tuple[str, ...]] = {
+    "incident_date": ("incident_date",),
+    "incident_type": ("incident_type",),
+    "incident_description": ("declared_severity", "declared_zone", "declared_zones", "description"),
+    "declared_amount": ("amount_eur",),
+    "declared_at": ("declared_at", "report_delay_days"),
+    "policy_coverage": ("coverage",),
+    "policy_deductible": ("deductible_eur",),
+    "policy_period": ("effective_from", "effective_to"),
+    "estimate_amount": ("amount_eur",),
+    "estimate_date": ("estimate_date",),
+    "estimate_zone": ("zone",),
+    "damage": ("severity", "declared_view"),
+    "image_duplicate": ("pixel_sha", "matched_claim_id", "matched_incident_date"),
+}
+
+
+def precise_values(evidence: Evidence) -> list[str]:
+    """Values that can anchor a sentence: the attributes listed in ``PRECISE_KEYS`` for the
+    evidence's ``field``; for a field not listed there, every scalar value (``support_values``).
+
+    Args:
+        evidence: One evidence of the store.
+    """
+    keys = PRECISE_KEYS.get(str(evidence.attributes.get("field")))
+    if keys is None:
+        return support_values(evidence)
+    return [v for k in keys for v in _scalars(evidence.attributes.get(k))]
+
+
+def mentions(text: str, value: str) -> bool:
+    """True when ``value`` appears in ``text`` as a whole token (not inside a longer word or number)."""
+    return re.search(rf"(?<!\w){re.escape(value)}(?!\w|[.,]\d)", text) is not None
+
+
 def support_values(evidence: Evidence) -> list[str]:
     """Attribute values that can support a statement (the ``field`` tag is not a value).
 
@@ -51,13 +95,17 @@ def support_values(evidence: Evidence) -> list[str]:
     return [v for key, attr in evidence.attributes.items() if key != "field" for v in _scalars(attr)]
 
 
-def check_citations(decision: Decision, store: EvidenceStore, clause_ids: set[str]) -> list[CitationCheck]:
+def check_citations(
+    decision: Decision, store: EvidenceStore, clause_ids: set[str], retrieved: set[str] | None = None
+) -> list[CitationCheck]:
     """Check every citation of every statement.
 
     Args:
         decision: Arbiter output to check.
         store: The EvidenceStore the arbiter received.
         clause_ids: Ids of every clause of the contract.
+        retrieved: Ids of the clauses retrieved for this claim (what the arbiter saw). None
+            only checks that the clause exists in the contract.
 
     Returns:
         One ``CitationCheck`` per (statement, citation); ``level_failed`` is None when it passes.
@@ -65,23 +113,32 @@ def check_citations(decision: Decision, store: EvidenceStore, clause_ids: set[st
     checks: list[CitationCheck] = []
     for i, s in enumerate(decision.statements):
         for c in s.citations:
-            checks.append(_check_one(i, s.text, c, store, clause_ids))
+            checks.append(_check_one(i, s.text, c, store, clause_ids, retrieved))
     return checks
 
 
-def _check_one(i: int, text: str, c: str, store: EvidenceStore, clause_ids: set[str]) -> CitationCheck:
+def _check_one(
+    i: int, text: str, c: str, store: EvidenceStore, clause_ids: set[str], retrieved: set[str] | None
+) -> CitationCheck:
     if not c.startswith("ev-"):
-        if c in clause_ids:
-            return CitationCheck(statement_index=i, citation=c)
-        return CitationCheck(
-            statement_index=i, citation=c, level_failed=2, message=f"L2: clause '{c}' not in contract."
-        )
+        if c not in clause_ids:
+            return CitationCheck(
+                statement_index=i, citation=c, level_failed=2, message=f"L2: clause '{c}' not in contract."
+            )
+        if retrieved is not None and c not in retrieved:
+            return CitationCheck(
+                statement_index=i,
+                citation=c,
+                level_failed=2,
+                message=f"L2: clause '{c}' was not retrieved for this claim.",
+            )
+        return CitationCheck(statement_index=i, citation=c)
     ev = store.get(c)
     if ev is None:
         return CitationCheck(
             statement_index=i, citation=c, level_failed=1, message=f"L1: evidence '{c}' not in EvidenceStore."
         )
-    values = support_values(ev)
+    values = precise_values(ev)
     if not values:
         return CitationCheck(
             statement_index=i,
@@ -89,7 +146,7 @@ def _check_one(i: int, text: str, c: str, store: EvidenceStore, clause_ids: set[
             level_failed=3,
             message=f"L3: '{c}' has no value that can support text.",
         )
-    if not any(v in text for v in values):
+    if not any(mentions(text, v) for v in values):
         return CitationCheck(
             statement_index=i, citation=c, level_failed=3, message=f"L3: '{c}' does not support: {text[:80]}"
         )
@@ -105,9 +162,11 @@ def to_errors(checks: list[CitationCheck]) -> list[PipelineError]:
     ]
 
 
-def validate_citations(decision: Decision, store: EvidenceStore, clause_ids: set[str]) -> list[PipelineError]:
+def validate_citations(
+    decision: Decision, store: EvidenceStore, clause_ids: set[str], retrieved: set[str] | None = None
+) -> list[PipelineError]:
     """Failed citation checks as ``citation_invalid`` pipeline errors (empty when all pass)."""
-    return to_errors(check_citations(decision, store, clause_ids))
+    return to_errors(check_citations(decision, store, clause_ids, retrieved))
 
 
 def summarize(reports: list[CitationReport]) -> dict[str, float | int]:
