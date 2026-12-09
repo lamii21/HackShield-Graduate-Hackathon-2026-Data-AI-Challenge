@@ -1,17 +1,45 @@
 {
   "claim_id": "CLM-SYN-002",
+  "run_id": "0710ebc522b4",
+  "started_at": "2026-12-09T07:37:46.508873Z",
+  "config": {
+    "version": "0.1.0",
+    "image_backend": "heuristic",
+    "retrieval": "bm25",
+    "fraud_method": "noisy-or-v1",
+    "fraud_thresholds": {
+      "low_max": 0.3,
+      "high_min": 0.6
+    },
+    "amount_mismatch_ratio": 1.5,
+    "new_policy_days": 180,
+    "late_report_days": 30,
+    "min_key_evidence_confidence": 0.6,
+    "seed": 42
+  },
   "stages": [
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.12,
-      "errors": []
+      "duration_ms": 0.39,
+      "input_refs": [
+        "claims.json",
+        "../sample-claim/damage-front-bumper.svg"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
     },
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.49,
-      "evidence_ids": [
+      "duration_ms": 0.12,
+      "input_refs": [
+        "claims.json",
+        "policy:POL-SYN-AUTO-002"
+      ],
+      "output_refs": [
         "ev-form-incident-date",
         "ev-form-incident-type",
         "ev-form-description",
@@ -20,56 +48,280 @@
         "ev-policy-deductible",
         "ev-policy-period"
       ],
-      "errors": []
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "rules-v1",
+        "counters": {}
+      }
     },
     {
       "stage": "document_agent",
       "status": "ok",
       "duration_ms": 0.01,
-      "evidence_ids": [],
-      "errors": []
+      "input_refs": [],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "regex-v1",
+        "counters": {}
+      }
     },
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 22.27,
-      "evidence_ids": [
-        "ev-img-damage-front-bumper"
+      "duration_ms": 29.5,
+      "input_refs": [
+        "../sample-claim/damage-front-bumper.svg"
       ],
-      "errors": []
+      "output_refs": [
+        "ev-image-damage-front-bumper"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "heuristic-colour-v1",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "evidence_store",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "input_refs": [],
+      "output_refs": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period",
+        "ev-image-damage-front-bumper"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {}
     },
     {
       "stage": "fraud_aggregator",
-      "duration_ms": 0.04,
-      "score": 0.15,
-      "signals": [
-        {
-          "code": "declared_damage_not_visible",
-          "weight": 0.15,
-          "reason": "Collision declaree mais aucun dommage visible sur les images fournies.",
-          "evidence_ids": [
-            "ev-form-incident-type",
-            "ev-img-damage-front-bumper"
-          ]
-        }
-      ]
+      "status": "ok",
+      "duration_ms": 0.07,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "score": 0.15,
+        "method": "noisy-or-v1",
+        "signals": [
+          {
+            "code": "declared_damage_not_visible",
+            "weight": 0.15,
+            "contribution": 0.15,
+            "material": false,
+            "reason": "Collision declaree mais aucun dommage visible sur les images fournies.",
+            "evidence_ids": [
+              "ev-form-incident-type",
+              "ev-image-damage-front-bumper"
+            ]
+          }
+        ]
+      }
     },
     {
       "stage": "consistency_auditor",
-      "duration_ms": 0.01,
-      "status": "ambiguous",
-      "issues": [
-        "declared_damage_not_visible: Collision declaree mais aucun dommage visible sur les images fournies. [ev-form-incident-type, ev-img-damage-front-bumper]"
-      ]
+      "status": "ok",
+      "duration_ms": 0.02,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "status": "ambiguous",
+        "issues": [
+          {
+            "code": "declared_damage_not_visible",
+            "severity": "minor",
+            "description": "Collision declaree mais aucun dommage visible sur les images fournies.",
+            "evidence_ids": [
+              "ev-form-incident-type",
+              "ev-image-damage-front-bumper"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "contract_reasoner",
+      "status": "ok",
+      "duration_ms": 0.38,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "hits": [
+          {
+            "tag": "collision",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 4.6311
+          },
+          {
+            "tag": "exclusion",
+            "clause_id": "C-02",
+            "rank": 1,
+            "score": 5.0251
+          },
+          {
+            "tag": "evidence",
+            "clause_id": "C-03",
+            "rank": 1,
+            "score": 4.6185
+          },
+          {
+            "tag": "fraud",
+            "clause_id": "C-04",
+            "rank": 1,
+            "score": 2.9147
+          },
+          {
+            "tag": "deductible",
+            "clause_id": "C-05",
+            "rank": 1,
+            "score": 5.5149
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 0.469
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-02",
+            "rank": 2,
+            "score": 0.4195
+          }
+        ]
+      }
     },
     {
       "stage": "arbiter",
-      "duration_ms": 0.17,
-      "attempts": 1,
-      "rejected_citations": [],
-      "route": "human_review",
-      "decision": "undetermined"
+      "status": "ok",
+      "duration_ms": 0.07,
+      "input_refs": [
+        "evidence_store",
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "output_refs": [
+        "C-03",
+        "ev-form-incident-type"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "rule": "R4-missing-evidence",
+        "decision": "undetermined",
+        "route": "human_review"
+      }
+    },
+    {
+      "stage": "routing",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "route_before": "human_review",
+        "route": "human_review",
+        "state": "needs_human_review"
+      }
+    },
+    {
+      "stage": "letter_writer",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
     }
   ],
-  "total_ms": 23.94
+  "decision": {
+    "claim_id": "CLM-SYN-002",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.15,
+    "fraud_risk": "unknown",
+    "fraud_signals": [
+      "declared_damage_not_visible: Collision declaree mais aucun dommage visible sur les images fournies."
+    ],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "confidence": 0.6,
+    "needs_human_review": true,
+    "explanation": "Pieces manquantes ou inexploitables : devis de reparation exploitable. Une piece manquante ne prouve pas une fraude ; le dossier (collision) va en revue humaine.",
+    "statements": [
+      {
+        "text": "Pieces manquantes ou inexploitables : devis de reparation exploitable. Une piece manquante ne prouve pas une fraude ; le dossier (collision) va en revue humaine.",
+        "citations": [
+          "ev-form-incident-type",
+          "C-03"
+        ]
+      }
+    ],
+    "errors": [],
+    "letter": "Objet : votre dossier CLM-SYN-002\n\nMadame, Monsieur,\n\nVotre dossier est en cours d'examen par un gestionnaire. Nous reviendrons vers vous rapidement ; merci de nous transmettre les pieces manquantes si besoin.\n\nCordialement,\nService sinistres (projet de lettre)",
+    "state": "needs_human_review",
+    "rule": "R4-missing-evidence",
+    "citation_report": {
+      "checks": [
+        {
+          "statement_index": 0,
+          "citation": "ev-form-incident-type",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "C-03",
+          "level_failed": null,
+          "message": ""
+        }
+      ],
+      "attempts": 1,
+      "rejected_attempts": 0
+    },
+    "review": null
+  },
+  "total_ms": 31.39
 }

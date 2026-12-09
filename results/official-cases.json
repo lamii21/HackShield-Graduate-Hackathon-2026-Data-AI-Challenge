@@ -18,7 +18,9 @@
     "fraud_risk_ok": true,
     "citations_ok": true,
     "eligible_amount_eur": 1550.0,
-    "latency_ms": 144.77,
+    "state": "ok",
+    "rule": "R7-covered",
+    "latency_ms": 111.2,
     "invalid_citations": 0
   },
   {
@@ -39,7 +41,9 @@
     "fraud_risk_ok": true,
     "citations_ok": true,
     "eligible_amount_eur": null,
-    "latency_ms": 23.94,
+    "state": "needs_human_review",
+    "rule": "R4-missing-evidence",
+    "latency_ms": 31.39,
     "invalid_citations": 0
   },
   {
@@ -61,7 +65,9 @@
     "fraud_risk_ok": true,
     "citations_ok": true,
     "eligible_amount_eur": null,
-    "latency_ms": 39.97,
+    "state": "needs_human_review",
+    "rule": "R5-fraud-review",
+    "latency_ms": 33.85,
     "invalid_citations": 0
   },
   {
@@ -82,7 +88,9 @@
     "fraud_risk_ok": true,
     "citations_ok": true,
     "eligible_amount_eur": null,
-    "latency_ms": 1.47,
+    "state": "ok",
+    "rule": "R2-exclusion",
+    "latency_ms": 2.21,
     "invalid_citations": 0
   }
 ]

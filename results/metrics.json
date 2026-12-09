@@ -7,8 +7,8 @@
     "required_citation_recall": 1.0,
     "human_review_rate": 0.5,
     "invalid_citation_rate": 0.0,
-    "latency_ms_mean": 52.54,
-    "latency_ms_p95": 144.77,
+    "latency_ms_mean": 44.66,
+    "latency_ms_p95": 111.2,
     "estimated_cost_eur_per_claim": 0.0
   },
   "perturbations": {

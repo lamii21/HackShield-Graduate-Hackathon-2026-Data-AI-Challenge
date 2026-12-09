@@ -25,5 +25,26 @@
     }
   ],
   "errors": [],
-  "letter": "Objet : votre dossier CLM-SYN-002\n\nMadame, Monsieur,\n\nVotre dossier est en cours d'examen par un gestionnaire. Nous reviendrons vers vous rapidement ; merci de nous transmettre les pieces manquantes si besoin.\n\nCordialement,\nService sinistres (projet de lettre)"
+  "letter": "Objet : votre dossier CLM-SYN-002\n\nMadame, Monsieur,\n\nVotre dossier est en cours d'examen par un gestionnaire. Nous reviendrons vers vous rapidement ; merci de nous transmettre les pieces manquantes si besoin.\n\nCordialement,\nService sinistres (projet de lettre)",
+  "state": "needs_human_review",
+  "rule": "R4-missing-evidence",
+  "citation_report": {
+    "checks": [
+      {
+        "statement_index": 0,
+        "citation": "ev-form-incident-type",
+        "level_failed": null,
+        "message": ""
+      },
+      {
+        "statement_index": 0,
+        "citation": "C-03",
+        "level_failed": null,
+        "message": ""
+      }
+    ],
+    "attempts": 1,
+    "rejected_attempts": 0
+  },
+  "review": null
 }

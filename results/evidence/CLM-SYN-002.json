@@ -9,6 +9,7 @@
       "claim": "La date du sinistre declaree est le 2026-11-20.",
       "confidence": 1.0,
       "attributes": {
+        "field": "incident_date",
         "incident_date": "2026-11-20"
       }
     },
@@ -19,6 +20,7 @@
       "claim": "Le type de sinistre declare est 'collision'.",
       "confidence": 1.0,
       "attributes": {
+        "field": "incident_type",
         "incident_type": "collision"
       }
     },
@@ -29,6 +31,7 @@
       "claim": "Description declaree : Front impact at low speed.",
       "confidence": 0.9,
       "attributes": {
+        "field": "incident_description",
         "description": "Front impact at low speed.",
         "declared_severity": "minor",
         "declared_zone": "front"
@@ -41,6 +44,7 @@
       "claim": "Le montant declare par l'assure est de 4200 EUR.",
       "confidence": 1.0,
       "attributes": {
+        "field": "declared_amount",
         "amount_eur": 4200.0
       }
     },
@@ -51,6 +55,7 @@
       "claim": "La police POL-SYN-AUTO-002 couvre : collision_damage, theft, glass.",
       "confidence": 1.0,
       "attributes": {
+        "field": "policy_coverage",
         "policy_id": "POL-SYN-AUTO-002",
         "coverage": [
           "collision_damage",
@@ -66,6 +71,7 @@
       "claim": "La franchise de la police est de 500 EUR.",
       "confidence": 1.0,
       "attributes": {
+        "field": "policy_deductible",
         "deductible_eur": 500.0
       }
     },
@@ -76,6 +82,7 @@
       "claim": "La police est active du 2026-01-01 au 2026-12-31 ; l'incident est dans cette periode.",
       "confidence": 1.0,
       "attributes": {
+        "field": "policy_period",
         "effective_from": "2026-01-01",
         "effective_to": "2026-12-31",
         "incident_in_period": true,
@@ -83,12 +90,13 @@
       }
     },
     {
-      "evidence_id": "ev-img-damage-front-bumper",
+      "evidence_id": "ev-image-damage-front-bumper",
       "source_type": "image",
       "source_ref": "../sample-claim/damage-front-bumper.svg",
       "claim": "L'image ne montre pas de dommage detectable.",
       "confidence": 0.8,
       "attributes": {
+        "field": "damage",
         "damage_detected": false,
         "severity": "none",
         "detections": [],
@@ -100,12 +108,37 @@
     "score": 0.15,
     "signals": [
       "declared_damage_not_visible: Collision declaree mais aucun dommage visible sur les images fournies."
-    ]
+    ],
+    "details": [
+      {
+        "code": "declared_damage_not_visible",
+        "weight": 0.15,
+        "contribution": 0.15,
+        "material": false,
+        "reason": "Collision declaree mais aucun dommage visible sur les images fournies.",
+        "evidence_ids": [
+          "ev-form-incident-type",
+          "ev-image-damage-front-bumper"
+        ]
+      }
+    ],
+    "method": "noisy-or-v1"
   },
   "consistency": {
     "status": "ambiguous",
     "issues": [
-      "declared_damage_not_visible: Collision declaree mais aucun dommage visible sur les images fournies. [ev-form-incident-type, ev-img-damage-front-bumper]"
+      "declared_damage_not_visible: Collision declaree mais aucun dommage visible sur les images fournies. [ev-form-incident-type, ev-image-damage-front-bumper]"
+    ],
+    "details": [
+      {
+        "code": "declared_damage_not_visible",
+        "severity": "minor",
+        "description": "Collision declaree mais aucun dommage visible sur les images fournies.",
+        "evidence_ids": [
+          "ev-form-incident-type",
+          "ev-image-damage-front-bumper"
+        ]
+      }
     ]
   }
 }
