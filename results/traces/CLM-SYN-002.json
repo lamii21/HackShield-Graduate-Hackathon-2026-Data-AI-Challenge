@@ -1,7 +1,7 @@
 {
   "claim_id": "CLM-SYN-002",
-  "run_id": "0710ebc522b4",
-  "started_at": "2026-12-09T07:37:46.508873Z",
+  "run_id": "7eb1687462fe",
+  "started_at": "2026-12-09T08:09:22.951705Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
@@ -21,7 +21,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.39,
+      "duration_ms": 0.33,
       "input_refs": [
         "claims.json",
         "../sample-claim/damage-front-bumper.svg"
@@ -34,7 +34,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.12,
+      "duration_ms": 0.13,
       "input_refs": [
         "claims.json",
         "policy:POL-SYN-AUTO-002"
@@ -58,7 +58,7 @@
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 0.01,
+      "duration_ms": 0.02,
       "input_refs": [],
       "output_refs": [],
       "retries": 0,
@@ -71,7 +71,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 29.5,
+      "duration_ms": 30.64,
       "input_refs": [
         "../sample-claim/damage-front-bumper.svg"
       ],
@@ -160,7 +160,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 0.38,
+      "duration_ms": 0.36,
       "input_refs": [
         "evidence_store"
       ],
@@ -323,5 +323,5 @@
     },
     "review": null
   },
-  "total_ms": 31.39
+  "total_ms": 32.65
 }

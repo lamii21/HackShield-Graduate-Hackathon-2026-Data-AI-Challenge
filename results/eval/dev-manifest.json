@@ -1,0 +1,38 @@
+{
+  "split": "dev",
+  "generator": "gen-v1",
+  "seed": 42,
+  "n": 200,
+  "scenarios": {
+    "ambiguous_no_visible_damage": 12,
+    "ambiguous_severity_mismatch": 12,
+    "covered_clean": 62,
+    "covered_weak_signals": 18,
+    "excluded_mechanical": 9,
+    "fraud_amount_inflated": 15,
+    "fraud_combined": 5,
+    "fraud_estimate_before_incident": 17,
+    "missing_estimate": 18,
+    "missing_photo": 9,
+    "outside_period": 13,
+    "uncovered_peril": 10
+  },
+  "perturbations": {
+    "blank_photos": 16,
+    "corrupt_estimate": 6,
+    "malformed_date": 9,
+    "missing_file_listed": 12,
+    "none": 157
+  },
+  "routes": {
+    "automatic": 90,
+    "fraud_review": 32,
+    "human_review": 78
+  },
+  "fraud_patterns": 37,
+  "sha256": {
+    "claims.json": "f5313603bd8c502c",
+    "labels.json": "25e800c96d35dffa",
+    "policies.json": "2a4d9523ed2c6c89"
+  }
+}
