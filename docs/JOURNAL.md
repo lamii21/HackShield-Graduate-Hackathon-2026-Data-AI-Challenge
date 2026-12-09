@@ -58,3 +58,19 @@
 **Prochaine étape** : entraînement VehiDE dès la fin du téléchargement, agent image YOLO (suppression du texte SVG avant rastérisation), cas étiquetés à la main.
 
 **Bloquants** : téléchargement VehiDE ralenti (environ 0,1 Mo/s vers 07:50).
+
+## Mer. 9 déc., 09:10 — image, figures, cas manuels, historique (lamii21)
+
+**Fait** :
+- Agent image : le texte SVG (`<title>`, `<desc>`, `<text>`) est supprimé avant rastérisation (D-08) ; métriques inchangées.
+- Figures du banc dans `results/plots/` (erreurs par étape, scores, confusion du routage, perturbations, réglage dev).
+- Kit d'étiquetage croisé à l'aveugle (D-11) et 8 premiers dossiers écrits à la main (`CLM-HL-L01` à `L08`).
+- Signal « photo déjà fournie » à partir de l'historique daté (D-12) : seul CLM-SYN-003 est signalé, score 0,77, aucune fausse alerte sur les 500 cas générés.
+
+**Ce qui a échoué et pourquoi** : la correspondance perceptuelle des photos (dHash) produisait des dizaines de fausses alertes, car nos images synthétiques partagent les mêmes gabarits ; remplacée par une correspondance exacte des pixels, mesures à l'appui (D-12).
+
+**Constats des dossiers manuels** : sans signal de cohérence de zone, une photo de l'avant pour un choc arrière (`L06`) passe en décision automatique ; une déclaration tardive avec un écart de montant de 35 % (`L04`) aussi.
+
+**Prochaine étape** : entraînement VehiDE dès que le téléchargement aboutit ; étiquetage à l'aveugle des dossiers `L01` à `L08` par Saadblkk.
+
+**Bloquants** : téléchargement VehiDE arrêté à 1,17 Gio depuis 08:14.
