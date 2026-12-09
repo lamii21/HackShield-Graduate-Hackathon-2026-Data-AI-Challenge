@@ -244,3 +244,13 @@ Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une
 - intégration continue GitHub Actions (`.github/workflows/ci.yml`) : lint, tests et cas officiels sous Linux et Windows, Python 3.12 et 3.13.
 
 **Bloquants** : aucun.
+
+## Mer. 9 déc., 19:15 — cas étiquetés à la main : accord mesuré (lamii21)
+
+**Fait** :
+- intégration continue : les 4 combinaisons (Linux et Windows, Python 3.12 et 3.13) passent ;
+- labels d'auteur L01 à L08 écrits par lamii21 : empreinte versionnée (9994419), puis fichier publié (3a8697d), conforme à l'empreinte ; la feuille à l'aveugle de Saadblkk était déjà versionnée (8146d6f) ;
+- `handlabel agree` ajoute le recouvrement des citations (Jaccard), la comparaison du pipeline à chaque annotateur et la liste des décisions automatiques rejetées par tous ; `--no-final-draft` ne crée pas de brouillon d'arbitrage ;
+- résultats rapportés tels quels (D-11, rapport 5.4, README) : accord entre nous très faible (décision 12,5 %, κ −0,12) ; pipeline d'accord avec Saadblkk sur 75 % des décisions ; `CLM-HL-L06` décidé automatiquement à tort selon nous deux. Aucune règle modifiée.
+
+**Bloquants** : aucun. En attente du zip Colab.
