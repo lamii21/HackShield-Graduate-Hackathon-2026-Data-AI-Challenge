@@ -142,3 +142,11 @@
 **Fait** : `make freeze SEED=<n>` (D-16) tire le split test final une seule fois, après jeudi 14:00, sur du code commité, avec deux emplacements pour les perturbations de devis réservées de Saadblkk (`freeze_slots.py`). Garde-fous testés sans jamais générer le split final. Splits dev et test inchangés (empreintes identiques).
 
 **Bloquants** : les deux perturbations de devis (Saadblkk), nécessaires avant le tirage.
+
+## Mer. 9 déc., 15:10 — sections du rapport (lamii21)
+
+**Fait** : sept sections en français dans `report/templates/`, rendues dans `report/sections/` par `make docs` (aussi lancé par `make eval`) : données et sources (licences), modèles et algorithmes, résultats image, performance fraude, protocole d'évaluation, temps et coût, limites et améliorations. Aucun chiffre saisi à la main : valeurs lues dans `results/` et `config.py` ; valeurs VehiDE et du split final marquées « à compléter » jusqu'à l'import Kaggle et au gel.
+
+**Ce qui a échoué et pourquoi** : la relecture a corrigé des affirmations inexactes du brouillon (le routage en revue fraude vient aussi d'un risque élevé, règle R5 ; la cause d'un `extraction_failed`) et retiré une phrase qui aurait affirmé « valeurs recommandées identiques aux valeurs actuelles » sans la calculer.
+
+**Bloquants** : intégration des sections dans `make report` (Saadblkk).
