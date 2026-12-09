@@ -17,11 +17,11 @@ Les limites ci-dessous viennent des mesures du banc et des décisions documenté
 
 ### 7.2 Autres limites connues
 
-- **Signal de zone hors auditeur de cohérence** : `zone_mismatch` passe par le score de fraude, mais pas par l'auditeur de cohérence tant qu'il n'est pas ajouté à la liste des signaux mineurs de ce module (une ligne, proposée à Saadblkk). Le statut de cohérence reste alors « consistent ».
+- **Signal de zone** : `zone_mismatch` est un signal mineur (score de fraude et auditeur de cohérence, D-15). Pour les photos, il exige le côté déclaré dans le dossier (champ optionnel `view`) ; le côté n'est jamais déduit du nom du fichier. Une photo du mauvais côté sans côté déclaré passe donc inaperçue (`CLM-HL-L06`, section 5.4).
 - **Photo déjà fournie** : correspondance exacte des pixels seulement. Une photo recadrée ou réencodée échappe au signal ; une correspondance approximative produirait des dizaines de fausses alertes sur nos images issues de gabarits communs (D-12). Sur de vraies photos, elle reste pertinente et serait à mesurer sur VehiDE.
 - **Poids des signaux** : a priori justifiés et vérifiés sur dev, pas appris. Sur dev, le balayage des seuils de risque ne change le coût d'aucun réglage (`results/tuning.json`) : sur ce banc, le routage vient surtout des contradictions matérielles et le score départage peu de dossiers. Une calibration (régression logistique sur des labels réels de revue) serait nécessaire avant tout usage du score comme seuil.
 - **Faux positifs peu exercés** : faux positifs de revue fraude sur test : 0. Ce nombre tient surtout au générateur, dont les dossiers honnêtes ont des écarts bornés. Des écarts honnêtes plus variés (devis complémentaires, erreurs de saisie) sont à ajouter au générateur.
-- **Cas étiquetés à la main** : peu nombreux, et l'accord inter-annotateurs (kappa de Cohen) n'est significatif qu'à partir d'un volume plus grand. Ils servent d'abord à trouver des manques, comme `CLM-HL-L06` pour la zone.
+- **Cas étiquetés à la main : croisement incomplet.** Seuls 8 dossiers (`CLM-HL-L01` à `L08`, écrits par lamii21) ont été étiquetés par les deux membres ; les dossiers de Saadblkk n'ont pas été écrits, faute de temps ; l'empreinte des labels d'auteur a été versionnée après la feuille à l'aveugle ; les désaccords n'ont pas été arbitrés. L'accord est très faible (κ décision -0,12) : il montre deux lectures du contrat face à un doute faible, et ces labels ne mesurent pas le pipeline. Ils ont tout de même trouvé un manque réel : `CLM-HL-L06`, décidé automatiquement alors que les deux annotateurs l'envoient en revue.
 
 ### 7.3 Priorités si le projet continuait
 

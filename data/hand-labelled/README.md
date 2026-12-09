@@ -34,3 +34,7 @@ Le pipeline ne lit jamais `labels/`.
 | `notes` | justification courte |
 
 Une revue fraude n'est jamais une accusation de fraude (clause C-04).
+
+## État au 9 décembre
+
+Seuls les dossiers `CLM-HL-L01` à `L08` (lamii21) ont été étiquetés par les deux membres ; les dossiers `CLM-HL-S..` n'ont pas été écrits. L'empreinte de `author-lamii21.csv` a été versionnée après `blind-Saadblkk.csv`. Les désaccords n'ont pas été arbitrés : pas de `final.csv`. Accord et comparaison au pipeline : `python -m vericlaim.eval.handlabel agree --no-final-draft` et [D-11](../../docs/DECISIONS.md).
