@@ -11,10 +11,11 @@ import streamlit as st
 
 from vericlaim import config, intake, pipeline
 from vericlaim.contract import parse_clauses
-from vericlaim.eval import perturbations
+from vericlaim.eval import perturbations, real_photos
 from vericlaim.schemas import ClaimTrace
 
 SAMPLE_LABEL = "CLM-DEMO-001 (dossier exemple)"
+REAL_PHOTO_SUFFIX = " (photo réelle VehiDE, modèle onnx)"
 NO_PERTURBATION = "aucune (dossier d'origine)"
 PERTURBATION_LABELS = {
     "remove_estimate": "devis retiré",
@@ -27,10 +28,31 @@ ROUTE_COLOR = {"automatic": "green", "human_review": "orange", "fraud_review": "
 ROUTE_LABEL = {"automatic": "automatique", "human_review": "revue humaine", "fraud_review": "revue fraude"}
 
 
+def real_photo_claims() -> dict[str, dict[str, Any]]:
+    """Copies of case 001 with a real VehiDE photo, by label (``real_photos.demo_claims``).
+
+    Only when the ONNX model and the local samples (``models/vehide-samples``, never committed)
+    are present: on a fresh clone or on Streamlit Cloud this list is empty.
+    """
+    samples = real_photos.list_samples()
+    if not samples or not config.YOLO_ONNX.is_file():
+        return {}
+    return {f"{cid}{REAL_PHOTO_SUFFIX}": raw for cid, raw in real_photos.demo_claims(samples).items()}
+
+
+def is_real_photo(label: str) -> bool:
+    """True for a real-photo demo case (run with the onnx image backend)."""
+    return label.endswith(REAL_PHOTO_SUFFIX)
+
+
 @st.cache_data
 def base_claims() -> dict[str, dict[str, Any]]:
-    """The 4 official synthetic claims and the sample claim, by label."""
-    return {**intake.load_synthetic_claims(), SAMPLE_LABEL: intake.load_sample_claim()}
+    """The 4 official synthetic claims, the sample claim, then the real-photo cases, by label."""
+    return {
+        **intake.load_synthetic_claims(),
+        SAMPLE_LABEL: intake.load_sample_claim(),
+        **real_photo_claims(),
+    }
 
 
 def degraded(raw: dict[str, Any], name: str) -> dict[str, Any]:
@@ -46,10 +68,17 @@ def degraded(raw: dict[str, Any], name: str) -> dict[str, Any]:
 
 @st.cache_resource(show_spinner="Traitement du dossier...")
 def run(label: str, perturbation: str) -> dict[str, Any]:
-    """Run the pipeline once per (claim, perturbation) and keep the result for the session."""
+    """Run the pipeline once per (claim, perturbation) and keep the result for the session.
+
+    Real-photo cases run with the onnx image backend (the switch of ``real_photos.run``); every
+    other case, the 4 official ones included, keeps the default backend.
+    """
     raw = base_claims()[label]
     if perturbation != NO_PERTURBATION:
         raw = degraded(raw, perturbation)
+    if is_real_photo(label):
+        with real_photos.image_backend("onnx"):
+            return pipeline.process(raw)
     return pipeline.process(raw)
 
 

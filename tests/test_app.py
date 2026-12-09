@@ -66,3 +66,23 @@ def test_eval_dashboard_reads_results():
     at = _render_view("eval_view")
     assert any("Évaluation" in m.value for m in at.markdown)
     assert at.dataframe  # headline table built from results/metrics.json
+
+
+@pytest.mark.skipif(
+    not (Path(__file__).resolve().parents[1] / "models" / "vehide-yolo.onnx").is_file()
+    or not (Path(__file__).resolve().parents[1] / "models" / "vehide-samples" / "images").is_dir(),
+    reason="real-photo cases need the ONNX model and the local VehiDE samples",
+)
+def test_real_photo_case_runs_with_onnx_and_official_cases_keep_the_default():
+    from vericlaim import config
+
+    before = config.IMAGE_BACKEND
+    at = _app()
+    real = [o for o in at.sidebar.selectbox[0].options if "photo réelle" in o]
+    assert real, "real-photo cases are listed"
+    at.sidebar.selectbox[0].select(real[0]).run()
+    assert not at.exception, at.exception
+    assert any("yolo-vehide-onnx" in str(getattr(e, "value", "")) for e in at.main), "onnx backend used"
+    at.sidebar.selectbox[0].select("CLM-SYN-001").run()
+    assert at.metric[0].value == "covered"
+    assert config.IMAGE_BACKEND == before
