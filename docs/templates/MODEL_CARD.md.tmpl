@@ -205,7 +205,8 @@ Paramètres des signaux (`config.py`) : écart de montant à partir d'un rapport
 ### B.4 Données
 
 - **Réglage** : split dev synthétique ({{metrics:dev.n|int}} dossiers, graine {{metrics:protocol.seed|int}}), produit par notre générateur avec graine. Les labels viennent du scénario latent et des règles du contrat, recopiées dans le générateur indépendamment de `config.py`, jamais du pipeline (D-10).
-- **Mesure finale** : split test synthétique ({{metrics:test.n|int}} dossiers, graine décalée de {{metrics:protocol.splits.test.seed_offset|int}}), jamais utilisé pour régler, avec des types de perturbations réservés au test (mise en page de devis différente, devis en anglais, photo JPEG bruitée, véhicule rouge).
+- **Mesure de référence** : split test final ({{final:final_test.n|int}} dossiers, graine {{final:protocol.seed|int}}), tiré une seule fois au gel du code sur le commit `{{final:protocol.frozen_commit|sha7}}` (D-16), avec deux perturbations de devis nouvelles.
+- **Test vu pendant le développement** : split test synthétique ({{metrics:test.n|int}} dossiers, graine décalée de {{metrics:protocol.splits.test.seed_offset|int}}), jamais utilisé pour régler, avec des types de perturbations réservés au test (mise en page de devis différente, devis en anglais, photo JPEG bruitée, véhicule rouge).
 - **Cas officiels** : {{metrics:official_cases.n|int}} dossiers fournis par les organisateurs, labels visibles, utilisés comme contrôle de non-régression et non comme mesure.
 - **Historique** : photos des dossiers connus antérieurs au dossier courant (`config.HISTORY_SOURCES`, sans la copie de démonstration `CLM-DEMO-001`), comparées par empreinte exacte des pixels (D-12).
 - **Jeu Kaggle de fraude** (CC0) : composant optionnel, non intégré dans cette version. S'il est ajouté, les colonnes `Sex`, `Age` et `MaritalStatus` seront retirées (voir B.7).
@@ -220,18 +221,18 @@ Paramètres des signaux (`config.py`) : écart de montant à partir d'un rapport
 
 Toutes les mesures portent sur les splits synthétiques (`results/metrics.json`).
 
-| Métrique | Dev | Test |
-|---|---|---|
-| Dossiers correctement décidés (décision + routage) | {{metrics:dev.outcome_accuracy|pct}} | {{metrics:test.outcome_accuracy|pct}} |
-| Revue fraude : précision | {{metrics:dev.fraud_review_detection.precision|dec2}} | {{metrics:test.fraud_review_detection.precision|dec2}} |
-| Revue fraude : rappel | {{metrics:dev.fraud_review_detection.recall|dec2}} | {{metrics:test.fraud_review_detection.recall|dec2}} |
-| Revue fraude : F1 | {{metrics:dev.fraud_review_detection.f1|dec2}} | {{metrics:test.fraud_review_detection.f1|dec2}} |
-| AUC du score (dossiers `fraud_review` contre les autres) | {{metrics:dev.fraud_score_auc|dec2}} | {{metrics:test.fraud_score_auc|dec2}} |
-| Décisions automatiques | {{metrics:dev.automatic_decisions|int}} | {{metrics:test.automatic_decisions|int}} |
-| Précision des décisions automatiques | {{metrics:dev.automatic_precision|pct}} | {{metrics:test.automatic_precision|pct}} |
-| Taux de revue humaine ou fraude | {{metrics:dev.human_review_rate|pct}} | {{metrics:test.human_review_rate|pct}} |
-| Dossiers des perturbations réservées correctement décidés | sans objet | {{metrics:test.held_out_outcome_accuracy|pct}} |
-| Citations invalides dans les décisions | {{metrics:dev.invalid_citation_rate|pct}} | {{metrics:test.invalid_citation_rate|pct}} |
+| Métrique | Dev | Test vu | Test final (gel) |
+|---|---|---|---|
+| Dossiers correctement décidés (décision + routage) | {{metrics:dev.outcome_accuracy|pct}} | {{metrics:test.outcome_accuracy|pct}} | {{final:final_test.outcome_accuracy|pct}} |
+| Revue fraude : précision | {{metrics:dev.fraud_review_detection.precision|dec2}} | {{metrics:test.fraud_review_detection.precision|dec2}} | {{final:final_test.fraud_review_detection.precision|dec2}} |
+| Revue fraude : rappel | {{metrics:dev.fraud_review_detection.recall|dec2}} | {{metrics:test.fraud_review_detection.recall|dec2}} | {{final:final_test.fraud_review_detection.recall|dec2}} |
+| Revue fraude : F1 | {{metrics:dev.fraud_review_detection.f1|dec2}} | {{metrics:test.fraud_review_detection.f1|dec2}} | {{final:final_test.fraud_review_detection.f1|dec2}} |
+| AUC du score (dossiers `fraud_review` contre les autres) | {{metrics:dev.fraud_score_auc|dec2}} | {{metrics:test.fraud_score_auc|dec2}} | {{final:final_test.fraud_score_auc|dec2}} |
+| Décisions automatiques | {{metrics:dev.automatic_decisions|int}} | {{metrics:test.automatic_decisions|int}} | {{final:final_test.automatic_decisions|int}} |
+| Précision des décisions automatiques | {{metrics:dev.automatic_precision|pct}} | {{metrics:test.automatic_precision|pct}} | {{final:final_test.automatic_precision|pct}} |
+| Taux de revue humaine ou fraude | {{metrics:dev.human_review_rate|pct}} | {{metrics:test.human_review_rate|pct}} | {{final:final_test.human_review_rate|pct}} |
+| Dossiers des perturbations réservées correctement décidés | sans objet | {{metrics:test.held_out_outcome_accuracy|pct}} | {{final:final_test.held_out_outcome_accuracy|pct}} |
+| Citations invalides dans les décisions | {{metrics:dev.invalid_citation_rate|pct}} | {{metrics:test.invalid_citation_rate|pct}} | {{final:final_test.invalid_citation_rate|pct}} |
 
 Revue fraude sur test : {{metrics:test.fraud_review_detection.tp|int}} vrais positifs, {{metrics:test.fraud_review_detection.fp|int}} faux positifs, {{metrics:test.fraud_review_detection.fn|int}} faux négatifs. Dossiers où un motif de fraude est masqué par une pièce manquante (route attendue `human_review`, comptés à part) : {{metrics:test.fraud_patterns_hidden_by_missing_evidence|int}}.
 
@@ -273,7 +274,7 @@ Erreurs par étape (première étape fautive d'un dossier mal décidé) :
 
 - Les poids sont des a priori ; avec des splits synthétiques, une calibration du score en probabilité n'aurait pas de sens.
 - Les splits synthétiques partagent nos conventions de rendu et nos gabarits : ils mesurent la logique de décision et la robustesse aux perturbations, pas la fraude réelle.
-- **Split test déjà vu** : le split test a été examiné pendant la construction du banc (D-10, D-14) ; ses chiffres sont donc optimistes. Un nouveau split test sera tiré avec une autre graine au gel du code, avec de nouveaux types de perturbations.
+- **Split test déjà vu** : le split test a été examiné pendant la construction du banc (D-10, D-14) ; ses chiffres sont donc optimistes. Un nouveau split test a été tiré une seule fois au gel du code (graine {{final:protocol.seed|int}}, commit `{{final:protocol.frozen_commit|sha7}}`) : ce sont les chiffres de référence de la colonne « Test final ». Ce tirage s'est fait avec de nouveaux types de perturbations.
 - Le signal `zone_mismatch` dépend de la vue déclarée des photos (D-15) ; sans vue déclarée, seule la zone du devis est comparée.
 - Le dossier étiqueté à la main CLM-HL-L06 a inspiré la règle de zone : il ne compte pas comme preuve indépendante de son efficacité.
 

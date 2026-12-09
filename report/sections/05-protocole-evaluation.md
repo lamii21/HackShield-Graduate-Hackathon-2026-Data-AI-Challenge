@@ -85,7 +85,7 @@ Chaque étape est comparée à sa vérité terrain, champ par champ : intake (é
 | contract_reasoner | 0 | 0 |
 | arbiter | 0 | 0 |
 
-Sur le split test actuel, les erreurs de l'agent document viennent toutes du gabarit de devis en anglais réservé au test : 14 dossiers, 21,4 % correctement décidés. Ces dossiers n'ont pas été examinés, pour ne pas régler l'agent sur le test.
+Sur le test vu pendant le développement, les erreurs de l'agent document viennent toutes du gabarit de devis en anglais réservé au test : 14 dossiers, 21,4 % correctement décidés. Ces dossiers n'ont pas été examinés, pour ne pas régler l'agent sur le test.
 
 ### 5.4 Cas étiquetés à la main : étiquetage croisé à l'aveugle (D-11)
 
@@ -134,7 +134,7 @@ Lecture :
 
 Le split test de développement a été examiné pendant la construction du banc, et l'agent document a été réécrit en connaissant l'existence de ses gabarits (sans ouvrir les dossiers en échec, D-14). Ses chiffres, ci-dessus, sont donc optimistes : ils sont présentés comme « vus pendant le développement ».
 
-Les chiffres de référence viennent d'un **nouveau split test**, tiré une seule fois au gel du code (mercredi 9 décembre, 21:00, heure marocaine) :
+Les chiffres de référence viennent d'un **nouveau split test**, tiré une seule fois au gel du code. Code évalué : commit `7e84fc7`, daté dans `git log` du 9 décembre 2026 à 22:46, heure marocaine (UTC+1) ; split tiré le 9 décembre 2026 à 22:48, heure marocaine (UTC+1). Règles du tirage :
 
 - nouvelle graine, jamais utilisée pendant le développement ;
 - au moins deux nouveaux types de perturbations de devis réservés, écrits par Saadblkk, qui n'a pas travaillé sur l'agent document ;
@@ -144,14 +144,16 @@ Commande : `make freeze SEED=<nouvelle graine>` (D-16). Elle refuse de s'exécut
 
 | Split test final | Valeur |
 |---|---|
-| Graine | _(à compléter après le gel du code)_ |
-| Commit évalué | `_(à compléter après le gel du code)_` |
-| Dossiers | _(à compléter après le gel du code)_ |
-| Correctement décidés | _(à compléter après le gel du code)_ |
-| Correctement décidés, perturbations réservées | _(à compléter après le gel du code)_ |
-| Précision des décisions automatiques | _(à compléter après le gel du code)_ |
-| Revue fraude : précision / rappel | _(à compléter après le gel du code)_ / _(à compléter après le gel du code)_ |
-| Citations invalides | _(à compléter après le gel du code)_ |
+| Graine | 20 261 209 |
+| Commit évalué | `7e84fc75ce1a45b4bbefb8463ea269081d5b4db6` |
+| Dossiers | 300 |
+| Correctement décidés | 93,3 % |
+| Correctement décidés, perturbations réservées | 72,2 % |
+| Précision des décisions automatiques | 99,2 % |
+| Revue fraude : précision / rappel | 1,00 / 0,90 |
+| Citations invalides | 0,0 % |
+
+Lecture du test final. Les 19 erreurs dont l'agent document est la première étape fautive viennent des devis qu'il ne sait pas lire : montant en toutes lettres (`estimate_letter_amount_in_words`, nouvelle au gel : 8,3 % de 12 dossiers correctement décidés) et devis en anglais (`estimate_english` : 11,1 % de 9). L'autre perturbation nouvelle, tableau HT avec date de signature (`estimate_ht_table_signed_date`), est lue : 100,0 % de 17. Ces échecs sont sûrs : le dossier part en revue humaine (`extraction_failed`), jamais en décision automatique. Les dossiers sans perturbation sont tous correctement décidés (100,0 % de 182). Une seule décision automatique est fausse (section 4.4).
 
 Exemples d'erreurs du split final, avec leurs traces : `results/error_examples-final.md`.
 
@@ -161,14 +163,14 @@ Un taux mesuré sur 300 dossiers bouge d'un tirage à l'autre. Pour chaque métr
 
 | Métrique | Test (vu pendant le développement) | Test final (gel) |
 |---|---|---|
-| Correctement décidés | 95,3 % [93,0 % ; 97,7 %] | _(à compléter après le gel du code)_ |
-| Routage correct | 95,3 % [93,0 % ; 97,7 %] | _(à compléter après le gel du code)_ |
-| Précision des décisions automatiques | 97,7 % [95,0 % ; 100,0 %] | _(à compléter après le gel du code)_ |
-| Taux de revue humaine | 55,7 % [50,0 % ; 61,0 %] | _(à compléter après le gel du code)_ |
-| Citations requises présentes | 96,2 % [93,7 % ; 98,4 %] | _(à compléter après le gel du code)_ |
-| Précision de la revue fraude | 100,0 % [100,0 % ; 100,0 %], au moins 92,7 % (règle de trois, n = 41) | _(à compléter après le gel du code)_ |
-| Rappel de la revue fraude | 89,1 % [79,3 % ; 97,7 %] | _(à compléter après le gel du code)_ |
-| AUC du score de fraude | 0,95 [0,90 ; 0,99] | _(à compléter après le gel du code)_ |
+| Correctement décidés | 95,3 % [93,0 % ; 97,7 %] | 93,3 % [90,3 % ; 96,0 %] |
+| Routage correct | 95,3 % [93,0 % ; 97,7 %] | 93,3 % [90,3 % ; 96,0 %] |
+| Précision des décisions automatiques | 97,7 % [95,0 % ; 100,0 %] | 99,2 % [97,5 % ; 100,0 %] |
+| Taux de revue humaine | 55,7 % [50,0 % ; 61,0 %] | 56,0 % [50,3 % ; 61,3 %] |
+| Citations requises présentes | 96,2 % [93,7 % ; 98,4 %] | 94,5 % [91,6 % ; 97,1 %] |
+| Précision de la revue fraude | 100,0 % [100,0 % ; 100,0 %], au moins 92,7 % (règle de trois, n = 41) | 100,0 % [100,0 % ; 100,0 %], au moins 93,5 % (règle de trois, n = 46) |
+| Rappel de la revue fraude | 89,1 % [79,3 % ; 97,7 %] | 90,2 % [81,4 % ; 97,8 %] |
+| AUC du score de fraude | 0,95 [0,90 ; 0,99] | 0,97 [0,93 ; 1,00] |
 
 Lecture :
 

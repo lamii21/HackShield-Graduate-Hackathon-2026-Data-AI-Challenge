@@ -9,7 +9,7 @@ Le système reçoit un dossier, analyse trois modalités (formulaire, devis, pho
 > **Résultats en 30 secondes** (regénéré depuis `results/` par `make docs`)
 >
 > - **Cas officiels** : 4 dossiers, décision 100 %, routage 100 %, niveau de risque 100 %, citations requises 100 %.
-> - **Test final**, tiré au gel du code avec une graine jamais utilisée (chiffres de référence) : _(à compléter après le gel du code)_ dossiers, _(à compléter après le gel du code)_ correctement décidés (IC 95 % : _(à compléter après le gel du code)_ à _(à compléter après le gel du code)_), dont _(à compléter après le gel du code)_ sur les perturbations réservées.
+> - **Test final**, tiré au gel du code avec une graine jamais utilisée (chiffres de référence) : 300 dossiers, 93,3 % correctement décidés (IC 95 % : 90,3 % à 96,0 %), dont 72,2 % sur les perturbations réservées.
 > - **Test de développement**, examiné pendant la construction, donc optimiste : 300 dossiers, 95,3 % correctement décidés (IC 95 % : 93,0 % à 97,7 %), dont 82,1 % sur les perturbations réservées.
 > - **Citations invalides** : 0,0 % des décisions ; une citation inexistante fait rejeter la sortie de l'arbitre.
 > - **Fraude** (test de développement) : revue fraude, précision 100,0 % et rappel 89,1 % ; AUC du score 0,95. Le score sert à trier les dossiers, il ne prouve pas une fraude : un humain décide.

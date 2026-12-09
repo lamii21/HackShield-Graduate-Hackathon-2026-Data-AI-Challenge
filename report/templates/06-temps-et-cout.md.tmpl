@@ -35,6 +35,6 @@ La latence CPU sur Colab est mesurée dans le carnet ; la latence locale par `py
 | Appels à une API payante | aucun |
 | Entraînement du détecteur | GPU T4 gratuit de Google Colab (le carnet fonctionne aussi sur Kaggle), dans la limite du quota |
 
-Le coût par dossier est nul parce que tout s'exécute localement, hors ligne : règles pour le formulaire, le devis et la décision, BM25 pour la recherche de clauses, détecteur colorimétrique ou ONNX sur CPU pour les images. Ni torch, ni GPU, ni modèle de langage ne sont nécessaires à l'exécution. Ce chiffre n'inclut pas l'infrastructure (machine, stockage), ni le temps de la revue humaine, qui est le vrai coût d'exploitation : le taux de dossiers non automatiques est de {{metrics:test.human_review_rate|pct}} sur test.
+Le coût par dossier est nul parce que tout s'exécute localement, hors ligne : règles pour le formulaire, le devis et la décision, BM25 pour la recherche de clauses, détecteur colorimétrique ou ONNX sur CPU pour les images. Ni torch, ni GPU, ni modèle de langage ne sont nécessaires à l'exécution. Ce chiffre n'inclut pas l'infrastructure (machine, stockage), ni le temps de la revue humaine, qui est le vrai coût d'exploitation : le taux de dossiers non automatiques est de {{final:final_test.human_review_rate|pct}} sur le test final (section 7.2).
 
 Une extraction de devis par modèle de langage local, envisagée pour les mises en page inconnues, ajouterait de la latence, à mesurer, mais pas de coût d'API ; elle n'est pas intégrée à ce stade.
