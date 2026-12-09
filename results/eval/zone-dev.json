@@ -1,0 +1,139 @@
+{
+  "split": "dev",
+  "note": "Variants are built knowing the rule: a check of the mechanism, not a performance estimate.",
+  "honest_cases": {
+    "n": 200,
+    "signal_fired": 0,
+    "claim_ids": []
+  },
+  "variants": {
+    "wrong_photo": {
+      "n": 152,
+      "fired": 118,
+      "route_as_expected": 144,
+      "fraud_review_on_this_signal_alone": 0,
+      "misses": [
+        {
+          "claim_id": "CLM-GEN-DEV-0010",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "automatic",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0033",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "human_review",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0036",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "human_review",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0037",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "automatic",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0041",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "automatic",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0045",
+          "fired": false,
+          "expected_route": "automatic",
+          "route": "automatic",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0048",
+          "fired": false,
+          "expected_route": "automatic",
+          "route": "automatic",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0052",
+          "fired": false,
+          "expected_route": "automatic",
+          "route": "automatic",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0071",
+          "fired": false,
+          "expected_route": "fraud_review",
+          "route": "fraud_review",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0072",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "human_review",
+          "reason": null
+        }
+      ]
+    },
+    "declared_elsewhere": {
+      "n": 152,
+      "fired": 146,
+      "route_as_expected": 152,
+      "fraud_review_on_this_signal_alone": 0,
+      "misses": [
+        {
+          "claim_id": "CLM-GEN-DEV-0072",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "human_review",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0075",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "human_review",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0150",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "human_review",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0151",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "human_review",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0160",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "human_review",
+          "reason": null
+        },
+        {
+          "claim_id": "CLM-GEN-DEV-0170",
+          "fired": false,
+          "expected_route": "human_review",
+          "route": "human_review",
+          "reason": null
+        }
+      ]
+    }
+  }
+}

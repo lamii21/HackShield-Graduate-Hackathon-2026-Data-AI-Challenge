@@ -96,7 +96,7 @@ Diagramme détaillé, états d'erreur et parties déterministes / probabilistes 
 | `src/vericlaim/agents/` | Agents formulaire, document (.txt/.pdf), image (base colorimétrique ou modèle VehiDE en ONNX) |
 | `src/vericlaim/vision/` | VehiDE : conversion VIA → YOLO (`vehide.py`), entraînement local optionnel (`train_yolo.py`), inférence ONNX en numpy, letterbox et NMS comme ultralytics (`onnx_yolo.py`) |
 | `notebooks/vehide_train_kaggle.ipynb` | Entraînement et évaluation du détecteur VehiDE sur GPU Kaggle, export ONNX |
-| `src/vericlaim/contract.py` | Découpage du contrat par clause, requêtes par thème de décision exécutées avant l'arbitre ; BM25 par défaut, hybride BM25 + dense en option, mesure hit@1 / MRR (`results/retrieval.json`, [D-15](docs/DECISIONS.md)) |
+| `src/vericlaim/contract.py` | Découpage du contrat par clause, requêtes par thème de décision exécutées avant l'arbitre ; BM25 par défaut, hybride BM25 + dense en option, mesure hit@1 / MRR (`results/retrieval.json`, [D-16](docs/DECISIONS.md)) |
 | `src/vericlaim/fraud.py` | Signaux de fraude explicables, score noisy-OR borné dans [0, 1] |
 | `src/vericlaim/history.py` | Historique des dossiers : empreintes des photos des dossiers antérieurs (signal « photo déjà fournie ») |
 | `src/vericlaim/consistency.py` | Contradictions entre modalités : consistent / ambiguous / inconsistent |
@@ -117,6 +117,7 @@ Choix techniques : [docs/DECISIONS.md](docs/DECISIONS.md) · Journal : [docs/JOU
 
 - Agent image : détecteur de base par couleur, adapté aux illustrations synthétiques ; le modèle VehiDE est en cours d'intégration.
 - Labels des cas générés dérivés des règles du contrat et splits rendus avec nos propres gabarits : le banc mesure la logique de décision et la robustesse, pas la perception réelle. À compléter par des cas étiquetés à la main.
+- Cohérence de zone ([D-15](docs/DECISIONS.md)) : la vue d'une photo (avant, arrière, côté) n'est connue que si le dossier la déclare, dans le champ optionnel `view` d'une pièce jointe image (`{"type": "image", "path": ..., "view": "rear"}`), comme le ferait une application de déclaration qui guide la prise de vue. Elle n'est jamais déduite des pixels ni du nom du fichier. Sans vue déclarée, seule la zone du devis est comparée à la déclaration. Sur de vraies photos sans vue déclarée, il faudrait un modèle de segmentation des pièces du véhicule (le modèle VehiDE détecte des types de dommages, pas des pièces).
 - Agent document : règles guidées par les libellés (français et anglais, montants européens et anglo-saxons, dates numériques et en toutes lettres) ; un libellé inconnu fait échouer l'extraction, et le dossier part en revue humaine.
 - Pas de LLM dans la boucle de décision (choix délibéré de traçabilité) ; extraction LLM locale optionnelle prévue avec validation de schéma.
 

@@ -98,12 +98,21 @@
 
 **Bloquants** : aucun.
 
+## Mer. 9 déc., 13:20 — cohérence de zone (lamii21)
+
+**Fait** : signal mineur `zone_mismatch` (D-15) à partir d'un champ optionnel `view` des photos et de la zone du devis ; aucun déclenchement sur les 500 dossiers générés honnêtes, revue humaine sur la plupart des variantes construites sur dev.
+
+**Ce qui a échoué et pourquoi** : aucune source fiable pour la zone d'une photo (ni l'agent image, ni le modèle VehiDE, et le nom de fichier est exclu) : la vue devient une donnée déclarée, documentée comme telle. L'agent formulaire lisait « pare-chocs arrière » comme « avant » ; corrigé.
+
+**Prochaine étape** : importer les sorties Kaggle (modèle ONNX, fiche du modèle).
+
+**Bloquants** : le signal ne passe par l'auditeur de cohérence qu'avec une ligne dans `consistency.py` (Saadblkk).
 
 ## Mer. 9 déc., 13:25 — raisonnement et produit (Saadblkk)
 
 **Fait** :
 - `tasks.py` : lanceur de tâches multiplateforme (`python tasks.py help`), utilisable sous Windows sans `make` ; le `Makefile` lui transmet ses cibles.
-- Recherche de clauses hybride BM25 + dense (fastembed bge-small) en option, BM25 par défaut, repli automatique (D-15). Sur 15 requêtes paraphrasées : hit@1 0,267 (BM25), 0,400 (hybride), 0,600 (dense seul).
+- Recherche de clauses hybride BM25 + dense (fastembed bge-small) en option, BM25 par défaut, repli automatique (D-16). Sur 15 requêtes paraphrasées : hit@1 0,267 (BM25), 0,400 (hybride), 0,600 (dense seul).
 - `citations.py` (validateur à 3 niveaux, extrait de l'arbitre ; le niveau 3 rejette désormais une preuve sans valeur) et `router.py` (table règle → décision et routage, règle de sécurité). Métriques dev / test inchangées.
 - Démonstration : cas dégradés, portail de revue (la décision du gestionnaire est ajoutée à la trace), tableau de bord d'évaluation ; tests de fumée Streamlit sur chaque page.
 - `docs/ARCHITECTURE.md` (architecture réellement implémentée) et `python tasks.py report` → `report/report.pdf`, généré depuis `results/`.

@@ -275,7 +275,7 @@ def s_models(ret: dict | None) -> str:
         )
         out += (
             '<p class="muted">BM25 reste le mode par défaut (hors ligne, déterministe) ; '
-            "les requêtes de décision par thème trouvent la bonne clause dans tous les modes (D-15).</p>"
+            "les requêtes de décision par thème trouvent la bonne clause dans tous les modes (D-16).</p>"
         )
     else:
         out += missing("mesure de la recherche de clauses", "python -m vericlaim.contract")

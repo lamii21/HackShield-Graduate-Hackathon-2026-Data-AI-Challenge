@@ -50,7 +50,7 @@ flowchart TD
 | EvidenceStore | `schemas.py` | sorties des agents | magasin validé (ids uniques, motif `^ev-[a-z0-9-]+$`) | frontière de schéma |
 | FraudAggregator | `fraud.py` | EvidenceStore seul | signaux (poids, raison, preuves, contribution), score noisy-OR | déterministe, seuils réglés sur dev |
 | ConsistencyAuditor | `consistency.py` | EvidenceStore seul | `consistent` / `ambiguous` / `inconsistent` + conflits | déterministe |
-| ContractReasoner | `contract.py` | contrat Markdown, découpé par clause | clauses retrouvées par thème, avec scores BM25 et dense | BM25 déterministe ; dense **probabiliste** (option, D-15) |
+| ContractReasoner | `contract.py` | contrat Markdown, découpé par clause | clauses retrouvées par thème, avec scores BM25 et dense | BM25 déterministe ; dense **probabiliste** (option, D-16) |
 | Arbitre aveugle | `arbiter.py` | EvidenceStore + clauses retrouvées **uniquement** | décision, phrases citées, règle appliquée | déterministe |
 | Validateur de citations | `citations.py` | décision, EvidenceStore, ids des clauses | contrôles par citation ; rejets `citation_invalid` | déterministe |
 | Router | `router.py` | décision, erreurs amont | routage final, état nommé | déterministe |
@@ -118,11 +118,11 @@ Chaque échec devient l'un de ces états. Le plus grave présent devient `Decisi
 | Extraction des devis, formulaire, historique | déterministe | champs bien définis ; erreurs mesurées par champ sur le banc |
 | Score de fraude | déterministe, paramètres réglés sur dev uniquement | interprétable signal par signal ; seuils documentés (`< 0,3` faible, `≥ 0,6` élevé) |
 | Détection des dommages (backend `onnx`) | probabiliste | modèle YOLO entraîné sur VehiDE, mAP mesurée sur un split réservé (D-13) |
-| Recherche dense de clauses (option) | probabiliste | utile pour les reformulations ; BM25 reste le mode par défaut (D-15) |
+| Recherche dense de clauses (option) | probabiliste | utile pour les reformulations ; BM25 reste le mode par défaut (D-16) |
 
 Aucun grand modèle de langage ne participe à la décision. L'approche « arbitre LLM » a été écartée : un arbitre à règles rend la décision reproductible et chaque phrase vérifiable.
 
-**Reformulation optionnelle par un LLM local** (`explain.py`, `VERICLAIM_EXPLAIN_LLM=ollama`, D-16). Après l'arbitre, un LLM local peut reformuler chaque phrase pour la lettre et le gestionnaire. Il ne reçoit que la phrase et les valeurs des preuves citées, jamais les fichiers. Sa réponse doit être un JSON `{"text": ...}`. La nouvelle phrase doit garder tous les nombres d'origine, sans en ajouter, et repasser le validateur de citations avec les mêmes citations ; sinon elle est rejetée puis régénérée, et la phrase du gabarit est conservée. La décision, le routage, le montant et les citations ne changent jamais. Les appels, erreurs de schéma, rejets, régénérations et replis sont comptés dans l'étape `explainer` de la trace. Désactivée par défaut : tests et démo n'en dépendent pas.
+**Reformulation optionnelle par un LLM local** (`explain.py`, `VERICLAIM_EXPLAIN_LLM=ollama`, D-17). Après l'arbitre, un LLM local peut reformuler chaque phrase pour la lettre et le gestionnaire. Il ne reçoit que la phrase et les valeurs des preuves citées, jamais les fichiers. Sa réponse doit être un JSON `{"text": ...}`. La nouvelle phrase doit garder tous les nombres d'origine, sans en ajouter, et repasser le validateur de citations avec les mêmes citations ; sinon elle est rejetée puis régénérée, et la phrase du gabarit est conservée. La décision, le routage, le montant et les citations ne changent jamais. Les appels, erreurs de schéma, rejets, régénérations et replis sont comptés dans l'étape `explainer` de la trace. Désactivée par défaut : tests et démo n'en dépendent pas.
 
 ## Traçabilité
 

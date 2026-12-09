@@ -9,13 +9,16 @@ Both are normalised into :class:`ClaimFile`.
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
 from typing import Any
 
 from pydantic import ValidationError
 
-from . import config
+from . import config, zones
 from .schemas import Attachment, ClaimFile, ErrorState, PipelineError, Policy
+
+logger = logging.getLogger(__name__)
 
 
 class IntakeError(Exception):
@@ -37,9 +40,13 @@ def _kind_for(path: Path) -> str:
     return "unknown"
 
 
-def _attachment(ref: str, base_dir: Path) -> Attachment:
+def _attachment(ref: str, base_dir: Path, view: object = None) -> Attachment:
     path = (base_dir / ref).resolve()
-    return Attachment(kind=_kind_for(path), path=path, ref=ref)
+    kind = _kind_for(path)
+    declared = zones.normalise_view(view) if kind == "image" else None
+    if view is not None and declared is None:
+        logger.warning("Ignoring unknown photo view %r for %s", view, ref)
+    return Attachment(kind=kind, path=path, ref=ref, view=declared)
 
 
 def _read_json(path: Path) -> Any:
@@ -103,11 +110,11 @@ def normalise(raw: dict[str, Any]) -> ClaimFile:
             "deductible_eur": p.get("deductible_eur", 0),
         }
 
-    # Attachments: list of strings or list of {"type", "path"}.
+    # Attachments: list of strings or list of {"type", "path"} with an optional declared "view".
     attachments = []
     for a in raw.get("attachments", []) or []:
         ref = a if isinstance(a, str) else a.get("path", "")
-        attachments.append(_attachment(ref, base_dir))
+        attachments.append(_attachment(ref, base_dir, None if isinstance(a, str) else a.get("view")))
 
     # The sample format has no incident type: a collision cover implies a collision claim.
     if "type" not in incident and policy_raw and "collision_damage" in policy_raw["coverage"]:
