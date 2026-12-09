@@ -361,6 +361,11 @@ def s_protocol(m: dict | None, tests: str) -> str:
         "sans accès aux fichiers, rejet des citations invalides, schémas, déterminisme, démonstration).</p>"
         f'<p class="muted">{esc(m.get("note", ""))}</p>'
     )
+    if (config.RESULTS_DIR / "data_quality.md").is_file():
+        out += (
+            "<p>Rapport de qualité des données (champs manquants, doublons, équilibre des routages, fuites "
+            "entre dev et test, VehiDE) : <code>results/data_quality.md</code>.</p>"
+        )
     return out
 
 

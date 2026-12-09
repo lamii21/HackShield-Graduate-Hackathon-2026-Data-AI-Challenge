@@ -108,7 +108,17 @@
 
 **Bloquants** : le signal ne passe par l'auditeur de cohérence qu'avec une ligne dans `consistency.py` (Saadblkk).
 
-## Mer. 9 déc., 13:25 — raisonnement et produit (Saadblkk)
+## Mer. 9 déc., 13:45 — qualité des données (lamii21)
+
+**Fait** : `results/data_quality.md` généré par `python -m vericlaim.eval.data_quality` (aussi lancé par `make eval`) : jeu officiel, splits dev et test, fuites entre dev et test, partie VehiDE lue dans `vehide_dataset.json` après l'import.
+
+**Constats** : aucun identifiant ni aucune police commune entre dev et test, aucun cas identique ; les fichiers identiques entre dossiers ou entre splits sont tous des pièces sans information propre au dossier (photo sans dommage ou inutilisable, devis illisible). Les descriptions viennent de gabarits communs : la plupart des descriptions du test existent mot pour mot en dev, une limite de réalisme et non une fuite de labels.
+
+**Ce qui a échoué et pourquoi** : deux explications écrites trop vite (fichiers identiques, dossiers sans pièce jointe) ne correspondaient pas aux données ; elles sont maintenant calculées par le script à partir des labels.
+
+**Bloquants** : aucun.
+
+## Mer. 9 déc., 14:25 — raisonnement et produit (Saadblkk)
 
 **Fait** :
 - `tasks.py` : lanceur de tâches multiplateforme (`python tasks.py help`), utilisable sous Windows sans `make` ; le `Makefile` lui transmet ses cibles.
@@ -123,7 +133,7 @@
 
 **Bloquants** : aucun.
 
-## Mer. 9 déc., 13:45 — intégration avec la cohérence de zone, documents de démo (Saadblkk)
+## Mer. 9 déc., 14:45 — intégration avec la cohérence de zone, documents de démo (Saadblkk)
 
 **Fait** :
 - Fusion de la branche d'équipe (cohérence de zone de lamii21) ; nos deux décisions portaient le numéro D-15 : la sienne le garde, les miennes deviennent D-16 (recherche de clauses) et D-17 (reformulation par LLM local).
