@@ -282,6 +282,43 @@ def s_models(ret: dict | None) -> str:
     return out
 
 
+def s_explainer(exp: dict | None) -> str:
+    """Approach C: LLM rephrasing bounded by the citation validator."""
+    out = (
+        "<h3>Reformulation des explications par un LLM local (option)</h3>"
+        "<p>La décision reste déterministe. Un LLM local (Ollama) peut reformuler chaque phrase ; une "
+        "reformulation qui perd ou ajoute un nombre, ou dont les citations ne passent plus le validateur, est "
+        "rejetée puis régénérée, et la phrase du gabarit est conservée en dernier recours.</p>"
+    )
+    if not exp:
+        return out + missing("mesure avec un LLM local", "python -m vericlaim.explain (Ollama lancé)")
+    t = exp["total"]
+    return out + table(
+        [
+            "Modèle",
+            "Phrases",
+            "Appels",
+            "Acceptées",
+            "Erreurs de schéma",
+            "Rejets",
+            "Régénérations",
+            "Replis",
+        ],
+        [
+            [
+                exp["backend"],
+                t["statements"],
+                t["llm_calls"],
+                t["accepted"],
+                t["schema_errors"],
+                t["rejected"],
+                t["regenerations"],
+                t["fallbacks"],
+            ]
+        ],
+    )
+
+
 def s_modifications() -> str:
     return (
         "<h2>6. Modifications apportées au projet de départ</h2><ul>"
@@ -581,8 +618,7 @@ def s_future() -> str:
     return (
         "<h2>16. Améliorations possibles</h2><ul>"
         "<li>Sortie « zone » de l'agent image et règle de cohérence de zone dans l'auditeur.</li>"
-        "<li>Reformulation des explications par un LLM local, bornée par le validateur de citations "
-        "(rejet, régénération, repli sur le gabarit).</li>"
+        "<li>Mesurer la reformulation par LLM local sur l'ensemble du banc (taux de rejet par modèle).</li>"
         "<li>Modèle de recherche multilingue pour les descriptions en français ; vérification de support "
         "par un modèle NLI en complément du contrôle lexical.</li>"
         "<li>Calibration du score de fraude sur des données réelles étiquetées.</li></ul>"
@@ -613,7 +649,7 @@ def build_html() -> str:
         s_description(),
         s_architecture(),
         s_datasets(vision),
-        s_models(ret),
+        s_models(ret) + s_explainer(load("explainer.json")),
         s_modifications(),
         s_protocol(m, _test_count()),
         s_results(m, off, pert),

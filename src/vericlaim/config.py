@@ -95,6 +95,15 @@ DENSE_MODEL = os.getenv("VERICLAIM_DENSE_MODEL") or "BAAI/bge-small-en-v1.5"
 # Weight of the dense score in the fusion (each score is max-normalised over the clauses first).
 HYBRID_ALPHA = 0.5
 
+# Optional rewriting of the arbiter's sentences by a local LLM (Ollama REST API). "off" (default:
+# template sentences only) or "ollama". The decision itself never depends on the LLM: every rewritten
+# sentence goes through the citation validator, and is replaced by the template sentence if rejected.
+EXPLAIN_LLM = os.getenv("VERICLAIM_EXPLAIN_LLM") or "off"
+OLLAMA_URL = os.getenv("OLLAMA_URL") or "http://localhost:11434"
+OLLAMA_MODEL = os.getenv("OLLAMA_MODEL") or "llama3.2:3b"
+OLLAMA_TIMEOUT_S = 60.0
+EXPLAIN_MAX_ATTEMPTS = 2
+
 # Arbiter: below this confidence on a key evidence, route to a human.
 MIN_KEY_EVIDENCE_CONFIDENCE = 0.6
 

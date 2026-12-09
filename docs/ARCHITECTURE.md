@@ -122,6 +122,8 @@ Chaque échec devient l'un de ces états. Le plus grave présent devient `Decisi
 
 Aucun grand modèle de langage ne participe à la décision. L'approche « arbitre LLM » a été écartée : un arbitre à règles rend la décision reproductible et chaque phrase vérifiable.
 
+**Reformulation optionnelle par un LLM local** (`explain.py`, `VERICLAIM_EXPLAIN_LLM=ollama`, D-16). Après l'arbitre, un LLM local peut reformuler chaque phrase pour la lettre et le gestionnaire. Il ne reçoit que la phrase et les valeurs des preuves citées, jamais les fichiers. Sa réponse doit être un JSON `{"text": ...}`. La nouvelle phrase doit garder tous les nombres d'origine, sans en ajouter, et repasser le validateur de citations avec les mêmes citations ; sinon elle est rejetée puis régénérée, et la phrase du gabarit est conservée. La décision, le routage, le montant et les citations ne changent jamais. Les appels, erreurs de schéma, rejets, régénérations et replis sont comptés dans l'étape `explainer` de la trace. Désactivée par défaut : tests et démo n'en dépendent pas.
+
 ## Traçabilité
 
 Chaque exécution produit une `ClaimTrace` (`results/traces/<claim_id>.json`) qui contient :

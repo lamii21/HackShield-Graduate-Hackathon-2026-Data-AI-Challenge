@@ -18,7 +18,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from . import __version__, arbiter, config, consistency, contract, fraud, letter, router
+from . import __version__, arbiter, config, consistency, contract, explain, fraud, letter, router
 from .agents import document_agent, form_agent, image_agent
 from .contract import ClauseRetriever, default_retriever
 from .intake import IntakeError, normalise, validate
@@ -43,16 +43,18 @@ def _ms(t0: float) -> float:
     return round((time.perf_counter() - t0) * 1000, 2)
 
 
-def run_config(retrieval: str = "bm25") -> dict[str, Any]:
+def run_config(retrieval: str = "bm25", explainer: str = "off") -> dict[str, Any]:
     """Settings that influence a decision, stored in every trace for replay.
 
     Args:
         retrieval: Mode of the clause retriever used for this run (``ClauseRetriever.mode``).
+        explainer: LLM that rephrases the decision sentences, or ``off``.
     """
     return {
         "version": __version__,
         "image_backend": config.IMAGE_BACKEND,
         "retrieval": retrieval,
+        "explainer": explainer,
         "fraud_method": fraud.METHOD,
         "fraud_thresholds": {"low_max": config.FRAUD_LOW_MAX, "high_min": config.FRAUD_HIGH_MIN},
         "amount_mismatch_ratio": config.AMOUNT_MISMATCH_RATIO,
@@ -111,23 +113,34 @@ def _finish(
     return {"decision": decision, "evidence_store": store, "trace": trace}
 
 
-def process(raw: dict[str, Any], retriever: ClauseRetriever | None = None) -> dict[str, Any]:
+_DEFAULT = object()
+
+
+def process(
+    raw: dict[str, Any],
+    retriever: ClauseRetriever | None = None,
+    explainer: explain.LLMClient | None | object = _DEFAULT,
+) -> dict[str, Any]:
     """Process one raw claim record.
 
     Args:
         raw: Claim record in either supported format (see ``intake``).
         retriever: Clause retriever; the default contract when None.
+        explainer: LLM client that rephrases the arbiter's sentences (``explain.py``); by
+            default the one set by ``VERICLAIM_EXPLAIN_LLM`` (off: template sentences only).
 
     Returns:
         ``{"decision": Decision, "evidence_store": EvidenceStore | None, "trace": ClaimTrace}``.
     """
     retriever = retriever or default_retriever()
+    if explainer is _DEFAULT:
+        explainer = explain.default_client()
     t_start = time.perf_counter()
     trace = ClaimTrace(
         claim_id=str(raw.get("claim_id") or "unknown"),
         run_id=uuid.uuid4().hex[:12],
         started_at=datetime.now(timezone.utc),
-        config=run_config(retriever.mode),
+        config=run_config(retriever.mode, explainer.name if explainer is not None else "off"),
     )
 
     # 1. Intake + validation.
@@ -271,6 +284,20 @@ def process(raw: dict[str, Any], retriever: ClauseRetriever | None = None) -> di
             details={"rule": decision.rule, "decision": decision.decision, "route": decision.route},
         )
     )
+
+    # 6b. Optional LLM rephrasing, bounded by the citation validator (never changes the decision).
+    if explainer is not None and not fell_back:
+        decision, stats = explain.rewrite(decision, store, retriever.ids(), explainer)
+        trace.stages.append(
+            StageTrace(
+                stage="explainer",
+                status="ok" if stats.fallbacks == 0 else "warning",
+                duration_ms=stats.duration_ms,
+                input_refs=["decision", "evidence_store"],
+                retries=stats.regenerations,
+                details=stats.as_dict(),
+            )
+        )
 
     # 7. Routing safety rule and named state.
     t0 = time.perf_counter()
