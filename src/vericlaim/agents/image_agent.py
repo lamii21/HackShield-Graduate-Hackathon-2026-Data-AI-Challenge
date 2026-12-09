@@ -1,0 +1,157 @@
+"""Image agent: detects vehicle damage on claim photos.
+
+Backends (selected by ``VERICLAIM_IMAGE_BACKEND``):
+- ``heuristic``: colour-anomaly baseline, works without any download (demo default);
+- ``yolo``: detector fine-tuned on VehiDE (weights in ``models/``, never committed).
+
+Important: SVG ``<title>``/``<desc>`` text is NEVER used as model input. It is only
+used as ground truth to evaluate this agent (see eval/).
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+from .. import config
+from ..schemas import AgentResult, Attachment, ClaimFile, ErrorState, Evidence, PipelineError
+
+
+@dataclass
+class Detection:
+    label: str
+    confidence: float
+    bbox: tuple[float, float, float, float]  # x0, y0, x1, y1 normalised to [0, 1]
+    area_ratio: float
+
+
+def load_rgb(path: Path) -> np.ndarray:
+    """Load any supported image (SVG rasterised with PyMuPDF) as an HxWx3 uint8 array."""
+    if path.suffix.lower() == ".svg":
+        import pymupdf
+
+        pix = pymupdf.open(str(path))[0].get_pixmap()
+        arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
+        return arr[:, :, :3].copy()
+    from PIL import Image
+
+    return np.asarray(Image.open(path).convert("RGB"))
+
+
+class HeuristicDetector:
+    """Baseline: flags saturated red regions (damage markers / exposed paint / rust).
+
+    Deliberately simple and transparent. It is the reference the VehiDE model must beat.
+    """
+
+    name = "heuristic-colour-v1"
+
+    def detect(self, img: np.ndarray) -> list[Detection]:
+        rgb = img.astype(int)
+        r, g, b = rgb[..., 0], rgb[..., 1], rgb[..., 2]
+        mask = (r > 150) & (r - g > 60) & (r - b > 60)
+        ratio = float(mask.mean())
+        if ratio < 0.002:
+            return []
+        ys, xs = np.where(mask)
+        h, w = mask.shape
+        bbox = (xs.min() / w, ys.min() / h, xs.max() / w, ys.max() / h)
+        return [Detection(label="damage", confidence=0.75, bbox=bbox, area_ratio=ratio)]
+
+
+class YoloDetector:
+    """VehiDE-trained detector. Requires `ultralytics` and the weights file."""
+
+    name = "yolo-vehide"
+
+    def __init__(self, weights: Path = config.YOLO_WEIGHTS):
+        from ultralytics import YOLO  # optional dependency
+
+        self.model = YOLO(str(weights))
+
+    def detect(self, img: np.ndarray) -> list[Detection]:
+        res = self.model.predict(img, verbose=False)[0]
+        h, w = img.shape[:2]
+        out = []
+        for box, conf, cls in zip(res.boxes.xyxy.tolist(), res.boxes.conf.tolist(),
+                                  res.boxes.cls.tolist(), strict=True):
+            x0, y0, x1, y1 = box
+            out.append(Detection(label=res.names[int(cls)], confidence=float(conf),
+                                 bbox=(x0 / w, y0 / h, x1 / w, y1 / h),
+                                 area_ratio=(x1 - x0) * (y1 - y0) / (w * h)))
+        return out
+
+
+def get_detector():
+    if config.IMAGE_BACKEND == "yolo" and config.YOLO_WEIGHTS.is_file():
+        return YoloDetector()
+    return HeuristicDetector()
+
+
+def severity_from(detections: list[Detection]) -> str:
+    total = sum(d.area_ratio for d in detections)
+    if total == 0:
+        return "none"
+    if total < 0.005:
+        return "minor"
+    if total < 0.06:
+        return "moderate"
+    return "severe"
+
+
+def _slug(path: Path) -> str:
+    return "".join(c if c.isalnum() else "-" for c in path.stem.lower()).strip("-")
+
+
+def _analyse(att: Attachment, detector) -> AgentResult:
+    res = AgentResult(agent="image_agent")
+    try:
+        img = load_rgb(att.path)
+    except Exception as exc:
+        res.errors.append(PipelineError(stage="image_agent", state=ErrorState.LOW_QUALITY,
+                                        message=f"Image unreadable: {type(exc).__name__}",
+                                        source_ref=att.ref))
+        return res
+    h, w = img.shape[:2]
+    if min(h, w) < config.MIN_IMAGE_SIDE_PX or float(img.std()) < 2.0:
+        res.errors.append(PipelineError(stage="image_agent", state=ErrorState.LOW_QUALITY,
+                                        message=f"Image too small or blank ({w}x{h}).",
+                                        source_ref=att.ref))
+        return res
+
+    dets = detector.detect(img)
+    sev = severity_from(dets)
+    damaged = bool(dets)
+    conf = max((d.confidence for d in dets), default=0.8)
+    claim = (f"L'image montre un dommage de gravite '{sev}' "
+             f"({len(dets)} zone(s) detectee(s))." if damaged
+             else "L'image ne montre pas de dommage detectable.")
+    res.evidences.append(Evidence(
+        evidence_id=f"ev-img-{_slug(att.path)}",
+        source_type="image",
+        source_ref=att.ref,
+        claim=claim,
+        confidence=round(conf, 2),
+        attributes={
+            "damage_detected": damaged,
+            "severity": sev,
+            "detections": [{"label": d.label, "confidence": round(d.confidence, 3),
+                            "bbox": [round(x, 3) for x in d.bbox],
+                            "area_ratio": round(d.area_ratio, 4)} for d in dets],
+            "backend": detector.name,
+        },
+    ))
+    return res
+
+
+def run(claim: ClaimFile) -> AgentResult:
+    """Analyse every image attachment of the claim."""
+    out = AgentResult(agent="image_agent")
+    detector = get_detector()
+    for att in (a for a in claim.attachments if a.kind == "image" and a.exists):
+        r = _analyse(att, detector)
+        out.evidences += r.evidences
+        out.errors += r.errors
+    return out
