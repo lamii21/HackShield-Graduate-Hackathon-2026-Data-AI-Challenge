@@ -1,0 +1,66 @@
+## 3. Résultats de l'agent image
+
+L'agent image est mesuré sur deux domaines distincts, qui ne se remplacent pas : des photos réelles (VehiDE, split de test réservé) pour le détecteur entraîné, et nos dossiers synthétiques (banc dev / test) pour le comportement de l'agent dans le pipeline complet.
+
+### 3.1 Détecteur VehiDE (photos réelles)
+
+Configuration d'entraînement (carnet `notebooks/vehide_train_kaggle.ipynb`, exécuté sur Kaggle) :
+
+| Paramètre | Valeur |
+|---|---|
+| Modèle de base | `{{vision:settings.base_model|raw}}` |
+| Taille d'entrée | {{vision:settings.imgsz|int}} px |
+| Budget d'entraînement | {{vision:settings.time_hours|dec1}} h au plus (le temps l'emporte sur le nombre d'époques) |
+| Époques effectuées | {{vision:epochs_completed|int}} |
+| Durée réelle | {{vision:train_time_s|int}} s |
+| Matériel | {{vision:hardware.gpu|raw}} |
+
+Résultats sur le split de test réservé (fichier `val` officiel de VehiDE, jamais utilisé pour l'entraînement, l'arrêt anticipé ni le choix du modèle) :
+
+| Métrique | Validation | Test réservé |
+|---|---|---|
+| mAP50 | {{vision:val.map50|dec3}} | {{vision:test.map50|dec3}} |
+| mAP50-95 | — | {{vision:test.map50_95|dec3}} |
+| Précision | — | {{vision:test.precision|dec3}} |
+| Rappel | — | {{vision:test.recall|dec3}} |
+
+Résultats par classe sur le test réservé :
+
+{{table:vehide_per_class}}
+
+Les figures (matrice de confusion, courbes) sont dans `results/vision/`. Tous ces chiffres sont produits par le carnet et importés tels quels par `scripts/import_kaggle_outputs.py` (empreinte SHA-256 du modèle vérifiée).
+
+Fidélité de l'inférence locale : `src/vericlaim/vision/onnx_yolo.py` réimplémente en numpy le letterbox et la NMS d'ultralytics. Le carnet enregistre les prédictions d'ultralytics sur des images de test de référence ; un test compare l'implémentation numpy à ces références une fois les sorties importées.
+
+### 3.2 Agent image dans le pipeline (banc synthétique)
+
+Les métriques du banc ont été obtenues avec le backend `heuristic-colour-v1`, qui reste le backend par défaut et celui des tests.
+
+| Indicateur (split test) | Valeur |
+|---|---|
+| Dossiers mal décidés dont la première étape fautive est l'agent image | {{metrics:test.errors_by_stage.image_agent|int}} sur {{metrics:test.n|int}} |
+| Dossiers où la sortie de l'agent image diffère de la vérité terrain (même sans effet sur la décision) | {{metrics:test.stage_problem_rate.image_agent|pct}} |
+| Dossiers où l'agent image signale un état d'erreur (photos vides, fichier absent...) | {{metrics:test.agent_failure_rate.image_agent|pct}} |
+
+Sur dev, les mêmes indicateurs valent respectivement {{metrics:dev.errors_by_stage.image_agent|int}}, {{metrics:dev.stage_problem_rate.image_agent|pct}} et {{metrics:dev.agent_failure_rate.image_agent|pct}}.
+
+Perturbations qui touchent les photos (exactitude décision + routage) :
+
+| Perturbation | Split | Dossiers | Dossiers correctement décidés |
+|---|---|---|---|
+| `blank_photos` (vue en dev) | test | {{metrics:test.by_perturbation.blank_photos.n|int}} | {{metrics:test.by_perturbation.blank_photos.outcome_accuracy|pct}} |
+| `photo_jpeg_noisy` (réservée au test) | test | {{metrics:test.by_perturbation.photo_jpeg_noisy.n|int}} | {{metrics:test.by_perturbation.photo_jpeg_noisy.outcome_accuracy|pct}} |
+| `red_vehicle` (réservée au test) | test | {{metrics:test.by_perturbation.red_vehicle.n|int}} | {{metrics:test.by_perturbation.red_vehicle.outcome_accuracy|pct}} |
+
+Sur le split test actuel, l'erreur attribuée à l'agent image est un véhicule rouge que le détecteur colorimétrique prend pour un dommage grave, ce qui masque l'absence de dommage visible et produit une décision automatique fausse (exemple et trace dans `results/error_examples.md`, chapitre 7).
+
+### 3.3 Écart de domaine
+
+Les deux mesures ne disent pas la même chose :
+
+- **Banc synthétique** : le dommage y est un marqueur rouge sur une illustration. Le détecteur colorimétrique est adapté à cette convention ; ses bons résultats mesurent la logique de décision et la robustesse aux perturbations, pas la perception réelle. Le cas `red_vehicle` montre ce qu'il advient dès que la convention est violée.
+- **VehiDE** : photos réelles et classes de dommages réelles. Le mAP mesure la localisation et la classification des dommages, pas la décision d'assurance.
+- **Conversion boîtes → gravité** : la gravité est déduite de la part de l'image couverte par les détections, avec des seuils conçus sur nos illustrations. Sur une photo réelle, cette part dépend du cadrage et de la distance autant que du dommage : la gravité produite par le modèle VehiDE n'est pas calibrée, et le signal `severity_mismatch` qui en dépend doit être lu avec prudence.
+- **Pas de zone** : le modèle VehiDE détecte des types de dommages, pas des pièces du véhicule ; il ne peut pas renseigner la cohérence de zone (D-15).
+
+Mesure manquante à ce stade : le banc synthétique exécuté avec le backend ONNX, pour vérifier que le modèle VehiDE ne dégrade pas les décisions sur nos dossiers (illustrations SVG très éloignées des photos d'entraînement).

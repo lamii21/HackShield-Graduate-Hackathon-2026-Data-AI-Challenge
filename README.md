@@ -71,6 +71,8 @@ Fiche modèle (détecteur de dommages et score de fraude) : [docs/MODEL_CARD.md]
 
 Exemples d'erreurs du split test, chacun avec sa trace : [results/error_examples.md](results/error_examples.md), regénéré par `make eval` ou `make errors` (description seulement : aucune règle n'est modifiée à partir de ce fichier).
 
+Sections du rapport (données, modèles, image, fraude, protocole, temps et coût, limites) : [report/sections/](report/sections/), rendues depuis `results/` par `make docs`.
+
 Des dossiers écrits à la main par l'équipe et étiquetés à l'aveugle complètent le banc (`data/hand-labelled/`, protocole avec pré-enregistrement des labels : [D-11](docs/DECISIONS.md)).
 
 ## Architecture

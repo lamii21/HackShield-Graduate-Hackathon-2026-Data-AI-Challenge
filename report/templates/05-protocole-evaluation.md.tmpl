@@ -1,0 +1,85 @@
+## 5. Protocole d'évaluation
+
+Les {{metrics:official_cases.n|int}} cas officiels ont des labels visibles : régler et mesurer sur eux seuls ne prouverait rien. Le banc (`make eval`, `src/vericlaim/eval/`) mesure le pipeline complet sur des dossiers générés avec une graine, puis sur des dossiers écrits et étiquetés à la main.
+
+### 5.1 Générateur et labels
+
+- Le générateur (`generator.py`, version `{{metrics:protocol.generator|raw}}`) tire d'abord un **scénario latent** (ce qui s'est réellement passé : sinistre couvert, exclusion mécanique, garantie absente, hors période, pièce manquante, devis antidaté, montant gonflé, combinaison, aucun dommage visible, gravité incohérente...).
+- Il rend ensuite les pièces qu'enverrait un assuré : formulaire, police, photos (SVG, ou JPEG pour une perturbation réservée), devis TXT ou PDF.
+- Le label (décision, routage, citations requises, montant éligible, états attendus, vérité terrain de chaque champ) est déduit **du scénario latent et des règles du contrat**, recopiées dans le générateur indépendamment de `config.py`. Il n'est jamais déduit de la sortie du pipeline.
+- Isolation vérifiée par des tests : le générateur n'importe ni le pipeline, ni l'arbitre, ni le module de fraude ; le pipeline s'exécute sans `labels.json`.
+- Certains cas sont difficiles par construction : les plages de ratio montant déclaré / devis des dossiers honnêtes et des dossiers gonflés se chevauchent.
+- Le texte SVG (`<title>`, `<desc>`, `<text>`) porte la vérité terrain d'une image ; il est supprimé avant toute analyse (D-08).
+
+### 5.2 Splits dev et test
+
+| | dev | test |
+|---|---|---|
+| Rôle | Réglage, analyse d'erreurs | Chiffres rapportés, jamais utilisé pour régler |
+| Dossiers | {{metrics:protocol.splits.dev.n|int}} | {{metrics:protocol.splits.test.n|int}} |
+| Décalage de graine (graine de base {{metrics:protocol.seed|int}}) | {{metrics:protocol.splits.dev.seed_offset|int}} | {{metrics:protocol.splits.test.seed_offset|int}} |
+| Part de perturbations vues en dev | {{metrics:protocol.splits.dev.seen_rate|pct0}} | {{metrics:protocol.splits.test.seen_rate|pct0}} |
+| Part de perturbations réservées au test | {{metrics:protocol.splits.dev.held_out_rate|pct0}} | {{metrics:protocol.splits.test.held_out_rate|pct0}} |
+
+Le mélange de scénarios est le même dans les deux splits. Perturbations :
+
+- **vues en dev** : devis illisible (`corrupt_estimate`), photos vides (`blank_photos`), fichier listé mais absent (`missing_file_listed`), date mal formée (`malformed_date`) ;
+- **réservées au test** : mise en page de devis différente (`estimate_layout_variant`), devis en anglais (`estimate_english`), photo JPEG bruitée (`photo_jpeg_noisy`), véhicule rouge (`red_vehicle`).
+
+Règle de label pour un dossier incomplet (pièce listée absente, illisible ou inutilisable) : jamais de décision automatique (D-07) ; la décision reste une proposition.
+
+{{table:dev_test_summary}}
+
+Exactitude par scénario et par perturbation sur test :
+
+{{table:test_by_scenario}}
+
+{{table:test_by_perturbation}}
+
+Sur les seules perturbations réservées, la part de dossiers correctement décidés est de {{metrics:test.held_out_outcome_accuracy|pct}}, contre {{metrics:test.outcome_accuracy|pct}} sur l'ensemble du test et {{metrics:dev.outcome_accuracy|pct}} sur dev. L'écart mesure la généralisation à des entrées non vues.
+
+### 5.3 Erreurs attribuées à la première étape fautive
+
+Chaque étape est comparée à sa vérité terrain, champ par champ : intake (état `invalid_input` attendu ou non), formulaire (date, type, montant déclaré, gravité), document (montant et date du devis), image (dommage détecté, gravité), fraude / cohérence (signaux matériels et mineurs attendus), recherche de clauses (clauses requises récupérées). Un dossier mal décidé est attribué à la **première étape fautive** dans l'ordre du pipeline ; à l'arbitre si toutes ses entrées étaient justes.
+
+{{table:errors_by_stage}}
+
+Sur le split test actuel, les erreurs de l'agent document viennent toutes du gabarit de devis en anglais réservé au test : {{metrics:test.by_perturbation.estimate_english.n|int}} dossiers, {{metrics:test.by_perturbation.estimate_english.outcome_accuracy|pct}} correctement décidés. Ces dossiers n'ont pas été examinés, pour ne pas régler l'agent sur le test.
+
+### 5.4 Cas étiquetés à la main : étiquetage croisé à l'aveugle (D-11)
+
+Objectif : des labels posés par des personnes, sur des situations que nos gabarits ne couvrent pas (bris de glace, franchise supérieure au devis, déclaration tardive, vol sans pièce, photo du mauvais côté, panne déclarée en collision...).
+
+1. Chaque membre écrit ses dossiers et ses labels.
+2. **Pré-enregistrement** : l'empreinte SHA-256 du fichier de labels d'auteur est versionnée avant le fichier lui-même.
+3. L'autre membre étiquette à l'aveugle, à partir des seules pièces, comme un gestionnaire ; sa feuille est versionnée.
+4. Les labels d'auteur sont publiés ; l'outil vérifie qu'ils correspondent toujours à l'empreinte pré-enregistrée.
+5. `python -m vericlaim.eval.handlabel agree` calcule le taux d'accord et le **kappa de Cohen** (décision, routage, citations requises) dans `results/hand-labelled-agreement.json`.
+6. Les désaccords sont arbitrés à deux, avec la raison notée ; `make eval` mesure le pipeline sur les labels arbitrés.
+
+Biais connu : le dossier `CLM-HL-L06` a inspiré la règle de cohérence de zone (D-15) ; il ne compte pas comme preuve indépendante de son efficacité.
+
+### 5.5 Limite assumée : le test actuel a été vu, nouveau test au gel du code
+
+Le split test actuel a été examiné pendant la construction du banc, et l'agent document a été réécrit en connaissant l'existence de ses gabarits (sans ouvrir les dossiers en échec, D-14). Les chiffres de test ci-dessus sont donc optimistes.
+
+La mesure finale se fera au gel du code sur un **nouveau split test** :
+
+- nouvelle graine, jamais utilisée pendant le développement ;
+- au moins deux nouveaux types de perturbations de devis réservés, écrits par Saadblkk, qui n'a pas travaillé sur l'agent document ;
+- aucune modification du code ni des seuils après ce tirage ; les chiffres obtenus sont rapportés tels quels, avec les chiffres actuels pour comparaison.
+
+Commande : `make freeze SEED=<nouvelle graine>` (D-16). Elle refuse de s'exécuter avant l'heure du gel, avec la graine de dev ou de test, tant que les deux perturbations ne sont pas écrites, ou si le code n'est pas commité ; le commit évalué est enregistré.
+
+| Split test final | Valeur |
+|---|---|
+| Graine | {{final:protocol.seed|int}} |
+| Commit évalué | `{{final:protocol.frozen_commit|raw}}` |
+| Dossiers | {{final:final_test.n|int}} |
+| Correctement décidés | {{final:final_test.outcome_accuracy|pct}} |
+| Correctement décidés, perturbations réservées | {{final:final_test.held_out_outcome_accuracy|pct}} |
+| Précision des décisions automatiques | {{final:final_test.automatic_precision|pct}} |
+| Revue fraude : précision / rappel | {{final:final_test.fraud_review_detection.precision|dec2}} / {{final:final_test.fraud_review_detection.recall|dec2}} |
+| Citations invalides | {{final:final_test.invalid_citation_rate|pct}} |
+
+Exemples d'erreurs du split final, avec leurs traces : `results/error_examples-final.md`.

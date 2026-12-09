@@ -1,0 +1,38 @@
+## 6. Temps de traitement et coût
+
+### 6.1 Latence par dossier
+
+Latence de bout en bout mesurée par le pipeline (durée totale `total_ms` enregistrée dans la trace de chaque dossier, de l'intake au routage), backend image `heuristic-colour-v1` :
+
+| Jeu | Dossiers | Moyenne (ms) | p95 (ms) |
+|---|---|---|---|
+| Cas officiels | {{metrics:official_cases.n|int}} | {{metrics:official_cases.latency_ms_mean|dec1}} | {{metrics:official_cases.latency_ms_p95|dec1}} |
+| dev | {{metrics:dev.n|int}} | {{metrics:dev.latency_ms_mean|dec1}} | {{metrics:dev.latency_ms_p95|dec1}} |
+| test | {{metrics:test.n|int}} | {{metrics:test.latency_ms_mean|dec1}} | {{metrics:test.latency_ms_p95|dec1}} |
+
+Ces mesures sont prises sur la machine de développement de l'équipe, sur CPU, pendant l'exécution du banc. L'écart entre dev et test n'a pas été analysé (composition des pièces, charge de la machine) ; il ne doit pas être lu comme une propriété du système. Les chiffres de latence donnent un ordre de grandeur, pas une mesure de performance sous charge.
+
+Les trois agents de perception s'exécutent en parallèle (threads) ; l'arbitre et le validateur de citations sont déterministes et ne font aucun appel réseau.
+
+### 6.2 Détecteur VehiDE (backend ONNX)
+
+| Mesure | Valeur |
+|---|---|
+| Taille du fichier ONNX | {{vision:onnx.size_mb|dec1}} Mo |
+| Latence d'inférence CPU, onnxruntime, par image | {{vision:onnx.cpu_latency.mean_ms|dec1}} ms |
+| Inférence GPU (ultralytics, split de test), par image | {{vision:test.speed_ms_per_image.inference|dec1}} ms ({{vision:hardware.gpu|raw}}) |
+| Durée d'entraînement | {{vision:train_time_s|int}} s pour un budget de {{vision:settings.time_hours|dec1}} h |
+
+La latence CPU est mesurée dans le carnet Kaggle ; elle reste à confirmer sur la machine de démonstration, en relançant le banc avec `VERICLAIM_IMAGE_BACKEND=onnx`.
+
+### 6.3 Coût
+
+| Poste | Coût |
+|---|---|
+| Coût estimé par dossier (pipeline) | {{metrics:test.estimated_cost_eur_per_claim|dec2}} EUR |
+| Appels à une API payante | aucun |
+| Entraînement du détecteur | GPU gratuit de Kaggle, dans la limite de son quota |
+
+Le coût par dossier est nul parce que tout s'exécute localement, hors ligne : règles pour le formulaire, le devis et la décision, BM25 pour la recherche de clauses, détecteur colorimétrique ou ONNX sur CPU pour les images. Ni torch, ni GPU, ni modèle de langage ne sont nécessaires à l'exécution. Ce chiffre n'inclut pas l'infrastructure (machine, stockage), ni le temps de la revue humaine, qui est le vrai coût d'exploitation : le taux de dossiers non automatiques est de {{metrics:test.human_review_rate|pct}} sur test.
+
+Une extraction de devis par modèle de langage local, envisagée pour les mises en page inconnues, ajouterait de la latence, à mesurer, mais pas de coût d'API ; elle n'est pas intégrée à ce stade.
