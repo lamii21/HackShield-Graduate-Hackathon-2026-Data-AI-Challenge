@@ -66,6 +66,37 @@ def test_agree_reports_disagreements_and_drafts_final(tmp_path):
     assert set(final) == {"A", "C"}  # B is left empty for adjudication
 
 
+def test_citation_jaccard():
+    assert h.citation_jaccard([], []) == 1.0
+    assert h.citation_jaccard(["C-01", "C-05"], ["C-01"]) == 0.5
+    assert h.citation_jaccard(["C-03"], ["C-04"]) == 0.0
+
+
+def test_agree_compares_the_pipeline_with_each_labeller_without_drafting_final(tmp_path):
+    hand = tmp_path / "hand"
+    (hand / "labels").mkdir(parents=True)
+    (hand / "authors.json").write_text(json.dumps({"A": "alice", "B": "alice"}), encoding="utf-8")
+    _write(
+        hand / "labels" / "author-alice.csv", [_row("A"), _row("B", "undetermined", "human_review", ["C-03"])]
+    )
+    _write(hand / "labels" / "blind-bob.csv", [_row("A"), _row("B", "covered", "automatic", ["C-01"])])
+    pipe = {
+        "A": {**_row("A"), "rule": "R7-covered"},
+        "B": {**_row("B", "undetermined", "human_review", ["C-03"]), "rule": "R4-missing-evidence"},
+    }
+
+    report = h.cmd_agree(hand, tmp_path, pipe=pipe, draft_final=False)
+    assert report["pipeline_vs"]["author-alice"]["fields"]["decision"]["agreement"] == 1.0
+    assert report["pipeline_vs"]["blind-bob"]["fields"]["route"]["agreement"] == 0.5
+    assert report["pipeline_vs"]["blind-bob"]["required_citations_included"] == 0.5
+    assert report["overall"]["fields"]["required_citations"]["jaccard_mean"] == 0.5
+    assert report["automatic_disputed_by_every_labeller"] == []
+    assert report["labels"]["blind-bob"]["B"]["route"] == "automatic"
+    assert report["final_labels_present"] is False
+    assert not (hand / "labels" / "final.csv").exists()
+    assert (tmp_path / "hand-labelled-agreement.json").is_file()
+
+
 def test_sheet_lists_only_the_other_authors_cases(tmp_path):
     hand = tmp_path / "hand"
     hand.mkdir()

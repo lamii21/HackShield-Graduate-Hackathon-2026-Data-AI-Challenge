@@ -46,3 +46,28 @@ def test_fraud_weights_are_read_from_the_code():
 def test_every_template_renders(tmpl):
     out = render.render(tmpl.read_text(encoding="utf-8"), render.load_sources())
     assert "{{" not in out
+
+
+def test_hand_labelled_tables():
+    row = {"decision": "covered", "route": "automatic", "required_citations": ["C-01", "C-05"]}
+    field = {"agreement": 0.5, "kappa": -0.1}
+    agree_block = {
+        "n": 2,
+        "fields": {
+            "decision": field,
+            "route": field,
+            "required_citations": {"agreement": 1.0, "jaccard_mean": 1.0},
+        },
+    }
+    data = {
+        "agreement": {
+            "overall": agree_block,
+            "pipeline_vs": {"blind-bob": agree_block},
+            "labels": {"blind-bob": {"X": row}},
+            "pipeline": {"X": {**row, "rule": "R7-covered"}},
+        }
+    }
+    summary = render.table(data, "hand_labelled_agreement")
+    assert "| pipeline / blind-bob | 2 | 50,0 % | -0,10 |" in summary
+    cases = render.table(data, "hand_labelled_cases")
+    assert "| `X` | covered / automatic / C-01 C-05 | covered / automatic / C-01 C-05 |" in cases

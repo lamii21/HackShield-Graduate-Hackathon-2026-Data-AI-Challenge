@@ -109,8 +109,14 @@ def cohen_kappa(a: list[str], b: list[str]) -> float | None:
     return round((observed - expected) / (1 - expected), 4)
 
 
+def citation_jaccard(a: list[str], b: list[str]) -> float:
+    """Overlap of two clause sets: |a & b| / |a | b|, 1.0 when both are empty."""
+    sa, sb = set(a), set(b)
+    return 1.0 if not sa | sb else len(sa & sb) / len(sa | sb)
+
+
 def agreement(author: dict[str, dict], blind: dict[str, dict]) -> dict[str, Any]:
-    """Per-field agreement and kappa over the cases labelled by both."""
+    """Per-field agreement and kappa over the cases labelled by both, plus citation overlap."""
     common = sorted(set(author) & set(blind))
     out: dict[str, Any] = {"n": len(common), "fields": {}, "disagreements": []}
     for field in COMPARED:
@@ -122,6 +128,18 @@ def agreement(author: dict[str, dict], blind: dict[str, dict]) -> dict[str, Any]
             else None,
             "kappa": cohen_kappa(a, b) if field != "required_citations" else None,
         }
+    out["fields"]["required_citations"]["jaccard_mean"] = (
+        round(
+            sum(
+                citation_jaccard(author[c]["required_citations"], blind[c]["required_citations"])
+                for c in common
+            )
+            / len(common),
+            4,
+        )
+        if common
+        else None
+    )
     for c in common:
         diff = {f: (author[c][f], blind[c][f]) for f in COMPARED if author[c][f] != blind[c][f]}
         if diff:
@@ -138,8 +156,54 @@ def cmd_sheet(labeller: str, hand_dir: Path = HAND_DIR) -> Path:
     return path
 
 
-def cmd_agree(hand_dir: Path = HAND_DIR, results_dir: Path = config.RESULTS_DIR) -> dict[str, Any]:
-    """Agreement report for every author/blind pair found, and a draft of final.csv."""
+def pipeline_labels(hand_dir: Path = HAND_DIR) -> dict[str, dict[str, Any]]:
+    """Run the pipeline on every hand-labelled case; clause citations only, as a label row."""
+    from .. import pipeline
+
+    raws = intake.load_synthetic_claims(hand_dir / "claims.json", hand_dir / "policies.json")
+    out: dict[str, dict[str, Any]] = {}
+    for cid, raw in sorted(raws.items()):
+        d = pipeline.process(raw)["decision"]
+        out[cid] = {
+            "decision": d.decision,
+            "route": d.route,
+            "required_citations": sorted({c for c in d.citations if c.startswith("C-")}),
+            "rule": d.rule,
+        }
+    return out
+
+
+def versus_pipeline(labels: dict[str, dict], pipe: dict[str, dict]) -> dict[str, Any]:
+    """Agreement of the pipeline with one labeller (labeller first, pipeline second)."""
+    out = agreement(labels, pipe)
+    common = sorted(set(labels) & set(pipe))
+    out["required_citations_included"] = (
+        round(
+            sum(set(labels[c]["required_citations"]) <= set(pipe[c]["required_citations"]) for c in common)
+            / len(common),
+            4,
+        )
+        if common
+        else None
+    )
+    return out
+
+
+def cmd_agree(
+    hand_dir: Path = HAND_DIR,
+    results_dir: Path = config.RESULTS_DIR,
+    pipe: dict[str, dict] | None = None,
+    draft_final: bool = True,
+) -> dict[str, Any]:
+    """Agreement report for every author/blind pair found, and a draft of final.csv.
+
+    Args:
+        hand_dir: Hand-labelled data folder.
+        results_dir: Where ``hand-labelled-agreement.json`` is written.
+        pipe: Pipeline outputs as label rows (``pipeline_labels``); when given, the
+            pipeline is compared with every label file separately.
+        draft_final: Write the adjudication draft ``labels/final.csv`` if it is absent.
+    """
     labels_dir = hand_dir / "labels"
     case_authors = authors(hand_dir)
     report: dict[str, Any] = {"pairs": {}, "preregistration": {}}
@@ -164,9 +228,31 @@ def cmd_agree(hand_dir: Path = HAND_DIR, results_dir: Path = config.RESULTS_DIR)
             blind_all.update(blind)
             report["pairs"][f"{author}->{labeller}"] = agreement(own, blind)
     report["overall"] = agreement(author_all, blind_all)
+    if pipe is not None:
+        report["pipeline"] = {
+            cid: {k: v for k, v in row.items() if k != "notes"} for cid, row in sorted(pipe.items())
+        }
+        report["pipeline_vs"] = {}
+        report["labels"] = {}
+        for path in sorted(labels_dir.glob("author-*.csv")) + sorted(labels_dir.glob("blind-*.csv")):
+            labels = read_labels(path)
+            if path.stem.startswith("author-"):
+                owner = path.stem.removeprefix("author-")
+                labels = {c: v for c, v in labels.items() if case_authors.get(c) == owner}
+            report["pipeline_vs"][path.stem] = versus_pipeline(labels, pipe)
+            report["labels"][path.stem] = {c: {k: v[k] for k in COMPARED} for c, v in sorted(labels.items())}
+
+        report["automatic_disputed_by_every_labeller"] = [
+            cid
+            for cid, row in sorted(pipe.items())
+            if row["route"] == "automatic"
+            and (sets := [v[cid] for v in report["labels"].values() if cid in v])
+            and all((x["decision"], x["route"]) != (row["decision"], row["route"]) for x in sets)
+        ]
 
     final_path = labels_dir / "final.csv"
-    if not final_path.is_file() and author_all:
+    report["final_labels_present"] = final_path.is_file()
+    if draft_final and not final_path.is_file() and author_all:
         rows = []
         for c in sorted(author_all):
             agreed = c in blind_all and all(author_all[c][f] == blind_all[c][f] for f in COMPARED)
@@ -221,7 +307,8 @@ def main() -> None:
     sub = parser.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("sheet", help="empty blind-labelling sheet for a labeller")
     s.add_argument("--labeller", required=True)
-    sub.add_parser("agree", help="agreement report + draft of labels/final.csv")
+    a = sub.add_parser("agree", help="agreement report (labellers and pipeline) + draft of labels/final.csv")
+    a.add_argument("--no-final-draft", action="store_true", help="do not draft labels/final.csv")
     h = sub.add_parser("hash", help="SHA-256 pre-registration of an author label file")
     h.add_argument("--author", required=True)
     args = parser.parse_args()
@@ -234,7 +321,8 @@ def main() -> None:
         (path.with_suffix(".sha256")).write_text(f"{digest}  {path.name}\n", encoding="utf-8")
         log.info("%s  %s", digest, path.name)
     else:
-        log.info(json.dumps(cmd_agree(), indent=2, ensure_ascii=False))
+        report = cmd_agree(pipe=pipeline_labels(), draft_final=not args.no_final_draft)
+        log.info(json.dumps(report, indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":
