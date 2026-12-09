@@ -105,3 +105,14 @@ def test_notebook_survives_corrupt_images_and_fails_fast(notebook):
     smoke = next(i for i, c in enumerate(cells) if c.startswith("# GPU smoke run"))
     full = next(i for i, c in enumerate(cells) if "run_conversion(split_jobs, DATA_DIR)" in c)
     assert smoke < full and "run_conversion(smoke_jobs" in cells[smoke]  # smoke run before the full pass
+
+
+def test_notebook_also_runs_on_colab(notebook):
+    """Plan B when the Kaggle GPU queue is long: same notebook on Colab, Kaggle paths unchanged."""
+    text = "".join("".join(c["source"]) for c in notebook["cells"])
+    assert 'ON_COLAB = not ON_KAGGLE and ("COLAB_RELEASE_TAG" in os.environ' in text
+    assert 'OUT_DIR = Path("/content/vehide_outputs")' in text
+    assert 'kagglehub.dataset_download(f"{VEHIDE_HANDLE}/versions/{VEHIDE_VERSION}")' in text
+    assert 'KAGGLEHUB_VERSION = "1.0.3"' in text and "VEHIDE_VERSION = 1" in text
+    assert "shutil.make_archive(str(OUT_DIR)" in text  # one zip for scripts/import_kaggle_outputs.py
+    assert "KAGGLE_KEY" in text and "userdata.get" in text  # credentials from Colab secrets only
