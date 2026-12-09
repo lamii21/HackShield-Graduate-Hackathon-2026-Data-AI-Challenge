@@ -146,7 +146,7 @@ def test_fraud_review_sentence_states_cited_evidence_values(results):
 
     base = results["CLM-SYN-001"]["evidence_store"]
     zone = Evidence(
-        evidence_id="ev-pdf-repair-estimate-zone",
+        evidence_id="ev-pdf-test-estimate-zone",
         source_type="pdf",
         claim="Zone du devis : hayon",
         confidence=0.9,
@@ -168,4 +168,4 @@ def test_fraud_review_sentence_states_cited_evidence_values(results):
     retriever = default_retriever()
     decision, rejected, _ = arbiter.arbitrate(store, contract.retrieve(store, retriever), retriever.ids())
     assert decision.rule == "R5-fraud-review" and not rejected
-    assert "ev-pdf-repair-estimate-zone : hayon" in decision.statements[-1].text
+    assert "ev-pdf-test-estimate-zone : hayon" in decision.statements[-1].text
