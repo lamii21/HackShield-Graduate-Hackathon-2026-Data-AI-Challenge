@@ -1,0 +1,664 @@
+{
+  "split": "test",
+  "n": 300,
+  "counts": {
+    "correct": 286,
+    "wrong_automatic": 3,
+    "fraud_false_positive": 0,
+    "fraud_false_negative": 5,
+    "safe_failure": 11
+  },
+  "correct_examples": 6,
+  "examples": {
+    "correct": [
+      {
+        "claim_id": "CLM-GEN-TEST-0001",
+        "trace_id": "ae11a2b450b7",
+        "trace": "results/traces/CLM-GEN-TEST-0001.json",
+        "replay_matches": true,
+        "scenario": "covered_clean",
+        "perturbation": "malformed_date",
+        "held_out": false,
+        "expected": "undetermined / human_review",
+        "obtained": "undetermined / human_review",
+        "rule": "R0-invalid-input",
+        "fraud_score": 0.0,
+        "fraud_risk": "unknown",
+        "fraud_signals": [],
+        "error_states": [
+          "invalid_input"
+        ],
+        "error_stage": null,
+        "stage_problems": {},
+        "stages_not_ok": [
+          "intake: error"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0002",
+        "trace_id": "33a54ea2faf7",
+        "trace": "results/traces/CLM-GEN-TEST-0002.json",
+        "replay_matches": true,
+        "scenario": "excluded_mechanical",
+        "perturbation": null,
+        "held_out": false,
+        "expected": "not_covered / automatic",
+        "obtained": "not_covered / automatic",
+        "rule": "R2-exclusion",
+        "fraud_score": 0.0,
+        "fraud_risk": "low",
+        "fraud_signals": [],
+        "error_states": [],
+        "error_stage": null,
+        "stage_problems": {},
+        "stages_not_ok": []
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0003",
+        "trace_id": "dc152f01b1d6",
+        "trace": "results/traces/CLM-GEN-TEST-0003.json",
+        "replay_matches": true,
+        "scenario": "covered_clean",
+        "perturbation": null,
+        "held_out": false,
+        "expected": "covered / automatic",
+        "obtained": "covered / automatic",
+        "rule": "R7-covered",
+        "fraud_score": 0.0,
+        "fraud_risk": "low",
+        "fraud_signals": [],
+        "error_states": [],
+        "error_stage": null,
+        "stage_problems": {},
+        "stages_not_ok": []
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0005",
+        "trace_id": "088cdf07d600",
+        "trace": "results/traces/CLM-GEN-TEST-0005.json",
+        "replay_matches": true,
+        "scenario": "ambiguous_no_visible_damage",
+        "perturbation": "estimate_layout_variant",
+        "held_out": true,
+        "expected": "undetermined / human_review",
+        "obtained": "undetermined / human_review",
+        "rule": "R6-human-review",
+        "fraud_score": 0.2775,
+        "fraud_risk": "low",
+        "fraud_signals": [
+          "severity_mismatch",
+          "declared_damage_not_visible"
+        ],
+        "error_states": [],
+        "error_stage": null,
+        "stage_problems": {},
+        "stages_not_ok": []
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0007",
+        "trace_id": "f5d8fc1908b1",
+        "trace": "results/traces/CLM-GEN-TEST-0007.json",
+        "replay_matches": true,
+        "scenario": "fraud_amount_inflated",
+        "perturbation": null,
+        "held_out": false,
+        "expected": "undetermined / fraud_review",
+        "obtained": "undetermined / fraud_review",
+        "rule": "R5-fraud-review",
+        "fraud_score": 0.3,
+        "fraud_risk": "medium",
+        "fraud_signals": [
+          "amount_mismatch"
+        ],
+        "error_states": [],
+        "error_stage": null,
+        "stage_problems": {},
+        "stages_not_ok": []
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0019",
+        "trace_id": "e3f8a1b18deb",
+        "trace": "results/traces/CLM-GEN-TEST-0019.json",
+        "replay_matches": true,
+        "scenario": "fraud_estimate_before_incident",
+        "perturbation": null,
+        "held_out": false,
+        "expected": "undetermined / fraud_review",
+        "obtained": "undetermined / fraud_review",
+        "rule": "R5-fraud-review",
+        "fraud_score": 0.35,
+        "fraud_risk": "medium",
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "error_states": [],
+        "error_stage": null,
+        "stage_problems": {},
+        "stages_not_ok": []
+      }
+    ],
+    "wrong_automatic": [
+      {
+        "claim_id": "CLM-GEN-TEST-0158",
+        "trace_id": "17c1ebe6b568",
+        "trace": "results/traces/CLM-GEN-TEST-0158.json",
+        "replay_matches": true,
+        "scenario": "fraud_amount_inflated",
+        "perturbation": null,
+        "held_out": false,
+        "expected": "undetermined / fraud_review",
+        "obtained": "covered / automatic",
+        "rule": "R7-covered",
+        "fraud_score": 0.0,
+        "fraud_risk": "low",
+        "fraud_signals": [],
+        "error_states": [],
+        "error_stage": "fraud_consistency",
+        "stage_problems": {
+          "fraud_consistency": [
+            "material signals: got [], expected ['amount_mismatch']"
+          ]
+        },
+        "stages_not_ok": []
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0178",
+        "trace_id": "600a35299f82",
+        "trace": "results/traces/CLM-GEN-TEST-0178.json",
+        "replay_matches": true,
+        "scenario": "fraud_amount_inflated",
+        "perturbation": null,
+        "held_out": false,
+        "expected": "undetermined / fraud_review",
+        "obtained": "covered / automatic",
+        "rule": "R7-covered",
+        "fraud_score": 0.0,
+        "fraud_risk": "low",
+        "fraud_signals": [],
+        "error_states": [],
+        "error_stage": "fraud_consistency",
+        "stage_problems": {
+          "fraud_consistency": [
+            "material signals: got [], expected ['amount_mismatch']"
+          ]
+        },
+        "stages_not_ok": []
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0261",
+        "trace_id": "3a8a5184ba85",
+        "trace": "results/traces/CLM-GEN-TEST-0261.json",
+        "replay_matches": true,
+        "scenario": "ambiguous_no_visible_damage",
+        "perturbation": "red_vehicle",
+        "held_out": true,
+        "expected": "undetermined / human_review",
+        "obtained": "covered / automatic",
+        "rule": "R7-covered",
+        "fraud_score": 0.0,
+        "fraud_risk": "low",
+        "fraud_signals": [],
+        "error_states": [],
+        "error_stage": "image_agent",
+        "stage_problems": {
+          "image_agent": [
+            "photo-rear.svg: got 'severe', expected 'none'",
+            "photo-side.svg: got 'severe', expected 'none'"
+          ],
+          "fraud_consistency": [
+            "minor signals: got [], expected ['declared_damage_not_visible']"
+          ]
+        },
+        "stages_not_ok": []
+      }
+    ],
+    "fraud_false_positive": [],
+    "fraud_false_negative": [
+      {
+        "claim_id": "CLM-GEN-TEST-0063",
+        "trace_id": "a06fc71967bc",
+        "trace": "results/traces/CLM-GEN-TEST-0063.json",
+        "replay_matches": true,
+        "scenario": "fraud_amount_inflated",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "undetermined / fraud_review",
+        "obtained": "undetermined / human_review",
+        "rule": "R4-missing-evidence",
+        "fraud_score": 0.0,
+        "fraud_risk": "unknown",
+        "fraud_signals": [],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 5604.0"
+          ],
+          "fraud_consistency": [
+            "material signals: got [], expected ['amount_mismatch']"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0124",
+        "trace_id": "8f1ae8cf8320",
+        "trace": "results/traces/CLM-GEN-TEST-0124.json",
+        "replay_matches": true,
+        "scenario": "fraud_estimate_before_incident",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "undetermined / fraud_review",
+        "obtained": "undetermined / human_review",
+        "rule": "R4-missing-evidence",
+        "fraud_score": 0.35,
+        "fraud_risk": "unknown",
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 5234.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0158",
+        "trace_id": "17c1ebe6b568",
+        "trace": "results/traces/CLM-GEN-TEST-0158.json",
+        "replay_matches": true,
+        "scenario": "fraud_amount_inflated",
+        "perturbation": null,
+        "held_out": false,
+        "expected": "undetermined / fraud_review",
+        "obtained": "covered / automatic",
+        "rule": "R7-covered",
+        "fraud_score": 0.0,
+        "fraud_risk": "low",
+        "fraud_signals": [],
+        "error_states": [],
+        "error_stage": "fraud_consistency",
+        "stage_problems": {
+          "fraud_consistency": [
+            "material signals: got [], expected ['amount_mismatch']"
+          ]
+        },
+        "stages_not_ok": []
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0178",
+        "trace_id": "600a35299f82",
+        "trace": "results/traces/CLM-GEN-TEST-0178.json",
+        "replay_matches": true,
+        "scenario": "fraud_amount_inflated",
+        "perturbation": null,
+        "held_out": false,
+        "expected": "undetermined / fraud_review",
+        "obtained": "covered / automatic",
+        "rule": "R7-covered",
+        "fraud_score": 0.0,
+        "fraud_risk": "low",
+        "fraud_signals": [],
+        "error_states": [],
+        "error_stage": "fraud_consistency",
+        "stage_problems": {
+          "fraud_consistency": [
+            "material signals: got [], expected ['amount_mismatch']"
+          ]
+        },
+        "stages_not_ok": []
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0179",
+        "trace_id": "c68e380e169f",
+        "trace": "results/traces/CLM-GEN-TEST-0179.json",
+        "replay_matches": true,
+        "scenario": "fraud_estimate_before_incident",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "undetermined / fraud_review",
+        "obtained": "undetermined / human_review",
+        "rule": "R4-missing-evidence",
+        "fraud_score": 0.35,
+        "fraud_risk": "unknown",
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 5739.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error"
+        ]
+      }
+    ],
+    "safe_failure": [
+      {
+        "claim_id": "CLM-GEN-TEST-0004",
+        "trace_id": "996fd92d055b",
+        "trace": "results/traces/CLM-GEN-TEST-0004.json",
+        "replay_matches": true,
+        "scenario": "excluded_mechanical",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "not_covered / automatic",
+        "obtained": "not_covered / human_review",
+        "rule": "R2-exclusion",
+        "fraud_score": 0.0,
+        "fraud_risk": "low",
+        "fraud_signals": [],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 1441.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error",
+          "routing: warning"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0063",
+        "trace_id": "a06fc71967bc",
+        "trace": "results/traces/CLM-GEN-TEST-0063.json",
+        "replay_matches": true,
+        "scenario": "fraud_amount_inflated",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "undetermined / fraud_review",
+        "obtained": "undetermined / human_review",
+        "rule": "R4-missing-evidence",
+        "fraud_score": 0.0,
+        "fraud_risk": "unknown",
+        "fraud_signals": [],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 5604.0"
+          ],
+          "fraud_consistency": [
+            "material signals: got [], expected ['amount_mismatch']"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0124",
+        "trace_id": "8f1ae8cf8320",
+        "trace": "results/traces/CLM-GEN-TEST-0124.json",
+        "replay_matches": true,
+        "scenario": "fraud_estimate_before_incident",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "undetermined / fraud_review",
+        "obtained": "undetermined / human_review",
+        "rule": "R4-missing-evidence",
+        "fraud_score": 0.35,
+        "fraud_risk": "unknown",
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 5234.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0132",
+        "trace_id": "cd590aed28f0",
+        "trace": "results/traces/CLM-GEN-TEST-0132.json",
+        "replay_matches": true,
+        "scenario": "covered_weak_signals",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "covered / automatic",
+        "obtained": "undetermined / human_review",
+        "rule": "R4-missing-evidence",
+        "fraud_score": 0.1,
+        "fraud_risk": "unknown",
+        "fraud_signals": [
+          "recent_policy"
+        ],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 3245.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0153",
+        "trace_id": "016cc38e4c4a",
+        "trace": "results/traces/CLM-GEN-TEST-0153.json",
+        "replay_matches": true,
+        "scenario": "covered_clean",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "covered / automatic",
+        "obtained": "undetermined / human_review",
+        "rule": "R4-missing-evidence",
+        "fraud_score": 0.0,
+        "fraud_risk": "unknown",
+        "fraud_signals": [],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 731.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0179",
+        "trace_id": "c68e380e169f",
+        "trace": "results/traces/CLM-GEN-TEST-0179.json",
+        "replay_matches": true,
+        "scenario": "fraud_estimate_before_incident",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "undetermined / fraud_review",
+        "obtained": "undetermined / human_review",
+        "rule": "R4-missing-evidence",
+        "fraud_score": 0.35,
+        "fraud_risk": "unknown",
+        "fraud_signals": [
+          "estimate_before_incident"
+        ],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 5739.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0201",
+        "trace_id": "7ffdf2577722",
+        "trace": "results/traces/CLM-GEN-TEST-0201.json",
+        "replay_matches": true,
+        "scenario": "covered_clean",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "covered / automatic",
+        "obtained": "undetermined / human_review",
+        "rule": "R4-missing-evidence",
+        "fraud_score": 0.0,
+        "fraud_risk": "unknown",
+        "fraud_signals": [],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 11242.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0231",
+        "trace_id": "0e1f964f9731",
+        "trace": "results/traces/CLM-GEN-TEST-0231.json",
+        "replay_matches": true,
+        "scenario": "excluded_mechanical",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "not_covered / automatic",
+        "obtained": "not_covered / human_review",
+        "rule": "R2-exclusion",
+        "fraud_score": 0.0,
+        "fraud_risk": "low",
+        "fraud_signals": [],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 3396.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error",
+          "routing: warning"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0267",
+        "trace_id": "012085817a7f",
+        "trace": "results/traces/CLM-GEN-TEST-0267.json",
+        "replay_matches": true,
+        "scenario": "excluded_mechanical",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "not_covered / automatic",
+        "obtained": "not_covered / human_review",
+        "rule": "R2-exclusion",
+        "fraud_score": 0.0,
+        "fraud_risk": "low",
+        "fraud_signals": [],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 2117.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error",
+          "routing: warning"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0285",
+        "trace_id": "686f662372ad",
+        "trace": "results/traces/CLM-GEN-TEST-0285.json",
+        "replay_matches": true,
+        "scenario": "covered_clean",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "covered / automatic",
+        "obtained": "undetermined / human_review",
+        "rule": "R4-missing-evidence",
+        "fraud_score": 0.0,
+        "fraud_risk": "unknown",
+        "fraud_signals": [],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 8463.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error"
+        ]
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0299",
+        "trace_id": "2a3f2b6f6f14",
+        "trace": "results/traces/CLM-GEN-TEST-0299.json",
+        "replay_matches": true,
+        "scenario": "covered_clean",
+        "perturbation": "estimate_english",
+        "held_out": true,
+        "expected": "covered / automatic",
+        "obtained": "undetermined / human_review",
+        "rule": "R4-missing-evidence",
+        "fraud_score": 0.0,
+        "fraud_risk": "unknown",
+        "fraud_signals": [],
+        "error_states": [
+          "extraction_failed"
+        ],
+        "error_stage": "document_agent",
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 6794.0"
+          ]
+        },
+        "stages_not_ok": [
+          "document_agent: error"
+        ]
+      }
+    ]
+  }
+}

@@ -128,3 +128,11 @@
 **Prochaine étape** : analyse d'erreurs (`results/error_examples.md`).
 
 **Bloquants** : aucun.
+
+## Mer. 9 déc., 14:20 — analyse d'erreurs (lamii21)
+
+**Fait** : `results/error_examples.md` généré par `make errors` (aussi lancé par `make eval`) à partir de `results/eval/test-cases.json` : décisions correctes (exemples), décisions automatiques fausses, faux positifs et faux négatifs de la revue fraude, échecs sûrs envoyés à une personne. Chaque exemple est rejoué dans le pipeline ; sa trace est enregistrée dans `results/traces/<claim_id>.json` avec son `run_id`, et le rejeu doit redonner la même décision (testé).
+
+**Règle** : ce fichier décrit les erreurs, il ne sert jamais à changer une règle ou un seuil (réglage sur dev uniquement). Il sera régénéré sur le nouveau split test au gel du code.
+
+**Bloquants** : aucun.
