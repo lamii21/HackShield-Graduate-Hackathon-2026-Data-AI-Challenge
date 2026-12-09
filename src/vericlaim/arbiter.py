@@ -2,8 +2,8 @@
 
 The arbiter's inputs are, by construction, only the validated ``EvidenceStore`` and
 the contract clauses. It has no access to claim files or attachments: its signature
-does not accept paths, and ``tests/test_blind_arbiter.py`` checks it decides with all
-raw files made unreadable.
+does not accept paths, and ``test_blind_arbiter_decides_without_raw_files`` in
+``tests/test_traceability.py`` checks it decides with all raw files made unreadable.
 
 Decision precedence (documented in docs/DECISIONS.md):
 1. no policy evidence            -> undetermined / human_review   (C-03)
