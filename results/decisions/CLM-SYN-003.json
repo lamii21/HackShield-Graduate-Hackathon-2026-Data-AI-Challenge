@@ -1,0 +1,46 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "decision": "undetermined",
+  "route": "fraud_review",
+  "fraud_score": 0.6519,
+  "fraud_risk": "high",
+  "fraud_signals": [
+    "estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25).",
+    "amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3).",
+    "severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'.",
+    "recent_policy: Incident 177 jours apres la souscription."
+  ],
+  "eligible_amount_eur": null,
+  "citations": [
+    "C-01",
+    "C-04",
+    "ev-doc1-amount",
+    "ev-doc1-date",
+    "ev-form-declared-amount",
+    "ev-form-description",
+    "ev-form-incident-date",
+    "ev-form-incident-type",
+    "ev-img-damage-left-side"
+  ],
+  "confidence": 0.8,
+  "needs_human_review": true,
+  "explanation": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.6519) : estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25) ; amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3) ; severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'. Un signal n'est pas une preuve de fraude : revue fraude requise.",
+  "statements": [
+    {
+      "text": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.6519) : estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25) ; amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3) ; severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'. Un signal n'est pas une preuve de fraude : revue fraude requise.",
+      "citations": [
+        "ev-form-incident-type",
+        "C-01",
+        "C-04",
+        "ev-doc1-amount",
+        "ev-doc1-date",
+        "ev-form-declared-amount",
+        "ev-form-description",
+        "ev-form-incident-date",
+        "ev-img-damage-left-side"
+      ]
+    }
+  ],
+  "errors": [],
+  "letter": "Objet : votre dossier CLM-SYN-003\n\nMadame, Monsieur,\n\nVotre dossier est en cours d'examen par un gestionnaire. Nous reviendrons vers vous rapidement.\n\nCordialement,\nService sinistres (projet de lettre)"
+}

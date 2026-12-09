@@ -1,0 +1,75 @@
+{
+  "claim_id": "CLM-SYN-002",
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "ok",
+      "duration_ms": 0.12,
+      "errors": []
+    },
+    {
+      "stage": "form_agent",
+      "status": "ok",
+      "duration_ms": 0.49,
+      "evidence_ids": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period"
+      ],
+      "errors": []
+    },
+    {
+      "stage": "document_agent",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "evidence_ids": [],
+      "errors": []
+    },
+    {
+      "stage": "image_agent",
+      "status": "ok",
+      "duration_ms": 22.27,
+      "evidence_ids": [
+        "ev-img-damage-front-bumper"
+      ],
+      "errors": []
+    },
+    {
+      "stage": "fraud_aggregator",
+      "duration_ms": 0.04,
+      "score": 0.15,
+      "signals": [
+        {
+          "code": "declared_damage_not_visible",
+          "weight": 0.15,
+          "reason": "Collision declaree mais aucun dommage visible sur les images fournies.",
+          "evidence_ids": [
+            "ev-form-incident-type",
+            "ev-img-damage-front-bumper"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "consistency_auditor",
+      "duration_ms": 0.01,
+      "status": "ambiguous",
+      "issues": [
+        "declared_damage_not_visible: Collision declaree mais aucun dommage visible sur les images fournies. [ev-form-incident-type, ev-img-damage-front-bumper]"
+      ]
+    },
+    {
+      "stage": "arbiter",
+      "duration_ms": 0.17,
+      "attempts": 1,
+      "rejected_citations": [],
+      "route": "human_review",
+      "decision": "undetermined"
+    }
+  ],
+  "total_ms": 23.94
+}

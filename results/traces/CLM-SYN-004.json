@@ -1,0 +1,67 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "ok",
+      "duration_ms": 0.11,
+      "errors": []
+    },
+    {
+      "stage": "form_agent",
+      "status": "ok",
+      "duration_ms": 0.15,
+      "evidence_ids": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period"
+      ],
+      "errors": []
+    },
+    {
+      "stage": "document_agent",
+      "status": "ok",
+      "duration_ms": 0.23,
+      "evidence_ids": [
+        "ev-doc1-amount",
+        "ev-doc1-date",
+        "ev-doc1-zone"
+      ],
+      "errors": []
+    },
+    {
+      "stage": "image_agent",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "evidence_ids": [],
+      "errors": []
+    },
+    {
+      "stage": "fraud_aggregator",
+      "duration_ms": 0.03,
+      "score": 0.0,
+      "signals": []
+    },
+    {
+      "stage": "consistency_auditor",
+      "duration_ms": 0.01,
+      "status": "ambiguous",
+      "issues": [
+        "type_document_mismatch: panne mecanique declaree mais devis de carrosserie [ev-form-incident-type, ev-doc1-zone]"
+      ]
+    },
+    {
+      "stage": "arbiter",
+      "duration_ms": 0.11,
+      "attempts": 1,
+      "rejected_citations": [],
+      "route": "automatic",
+      "decision": "not_covered"
+    }
+  ],
+  "total_ms": 1.47
+}

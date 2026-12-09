@@ -1,0 +1,107 @@
+{
+  "claim_id": "CLM-SYN-003",
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "ok",
+      "duration_ms": 0.21,
+      "errors": []
+    },
+    {
+      "stage": "form_agent",
+      "status": "ok",
+      "duration_ms": 0.75,
+      "evidence_ids": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period"
+      ],
+      "errors": []
+    },
+    {
+      "stage": "document_agent",
+      "status": "ok",
+      "duration_ms": 7.06,
+      "evidence_ids": [
+        "ev-doc1-amount",
+        "ev-doc1-date",
+        "ev-doc1-zone"
+      ],
+      "errors": []
+    },
+    {
+      "stage": "image_agent",
+      "status": "ok",
+      "duration_ms": 37.55,
+      "evidence_ids": [
+        "ev-img-damage-left-side"
+      ],
+      "errors": []
+    },
+    {
+      "stage": "fraud_aggregator",
+      "duration_ms": 0.06,
+      "score": 0.6519,
+      "signals": [
+        {
+          "code": "estimate_before_incident",
+          "weight": 0.35,
+          "reason": "Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25).",
+          "evidence_ids": [
+            "ev-doc1-date",
+            "ev-form-incident-date"
+          ]
+        },
+        {
+          "code": "amount_mismatch",
+          "weight": 0.3,
+          "reason": "Montant declare 9800 EUR vs devis 1850 EUR (x5.3).",
+          "evidence_ids": [
+            "ev-form-declared-amount",
+            "ev-doc1-amount"
+          ]
+        },
+        {
+          "code": "severity_mismatch",
+          "weight": 0.15,
+          "reason": "Gravite declaree 'severe', gravite observee 'moderate'.",
+          "evidence_ids": [
+            "ev-form-description",
+            "ev-img-damage-left-side"
+          ]
+        },
+        {
+          "code": "recent_policy",
+          "weight": 0.1,
+          "reason": "Incident 177 jours apres la souscription.",
+          "evidence_ids": [
+            "ev-policy-period"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "consistency_auditor",
+      "duration_ms": 0.02,
+      "status": "inconsistent",
+      "issues": [
+        "estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25). [ev-doc1-date, ev-form-incident-date]",
+        "amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3). [ev-form-declared-amount, ev-doc1-amount]",
+        "severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'. [ev-form-description, ev-img-damage-left-side]"
+      ]
+    },
+    {
+      "stage": "arbiter",
+      "duration_ms": 0.53,
+      "attempts": 1,
+      "rejected_citations": [],
+      "route": "fraud_review",
+      "decision": "undetermined"
+    }
+  ],
+  "total_ms": 39.97
+}

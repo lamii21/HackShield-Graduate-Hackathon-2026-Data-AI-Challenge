@@ -1,0 +1,19 @@
+{
+  "official_cases": {
+    "n": 4,
+    "decision_accuracy": 1.0,
+    "route_accuracy": 1.0,
+    "fraud_risk_accuracy": 1.0,
+    "required_citation_recall": 1.0,
+    "human_review_rate": 0.5,
+    "invalid_citation_rate": 0.0,
+    "latency_ms_mean": 52.54,
+    "latency_ms_p95": 144.77,
+    "estimated_cost_eur_per_claim": 0.0
+  },
+  "perturbations": {
+    "n": 5,
+    "pass_rate": 1.0
+  },
+  "note": "4 official cases are development labels (visible). A separate hidden test split must be generated before reporting final metrics."
+}

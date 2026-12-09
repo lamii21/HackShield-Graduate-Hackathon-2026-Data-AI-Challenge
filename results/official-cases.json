@@ -1,0 +1,88 @@
+[
+  {
+    "claim_id": "CLM-SYN-001",
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "expected_fraud_risk": "low",
+    "fraud_risk": "low",
+    "fraud_score": 0.0,
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "missing_citations": [],
+    "decision_ok": true,
+    "route_ok": true,
+    "fraud_risk_ok": true,
+    "citations_ok": true,
+    "eligible_amount_eur": 1550.0,
+    "latency_ms": 144.77,
+    "invalid_citations": 0
+  },
+  {
+    "claim_id": "CLM-SYN-002",
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "expected_fraud_risk": "unknown",
+    "fraud_risk": "unknown",
+    "fraud_score": 0.15,
+    "required_citations": [
+      "C-03"
+    ],
+    "missing_citations": [],
+    "decision_ok": true,
+    "route_ok": true,
+    "fraud_risk_ok": true,
+    "citations_ok": true,
+    "eligible_amount_eur": null,
+    "latency_ms": 23.94,
+    "invalid_citations": 0
+  },
+  {
+    "claim_id": "CLM-SYN-003",
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "expected_fraud_risk": "high",
+    "fraud_risk": "high",
+    "fraud_score": 0.6519,
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "missing_citations": [],
+    "decision_ok": true,
+    "route_ok": true,
+    "fraud_risk_ok": true,
+    "citations_ok": true,
+    "eligible_amount_eur": null,
+    "latency_ms": 39.97,
+    "invalid_citations": 0
+  },
+  {
+    "claim_id": "CLM-SYN-004",
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "expected_fraud_risk": "low",
+    "fraud_risk": "low",
+    "fraud_score": 0.0,
+    "required_citations": [
+      "C-02"
+    ],
+    "missing_citations": [],
+    "decision_ok": true,
+    "route_ok": true,
+    "fraud_risk_ok": true,
+    "citations_ok": true,
+    "eligible_amount_eur": null,
+    "latency_ms": 1.47,
+    "invalid_citations": 0
+  }
+]

@@ -1,0 +1,79 @@
+[
+  {
+    "perturbation": "remove_estimate",
+    "route": "human_review",
+    "decision": "undetermined",
+    "error_states": [],
+    "expected": {
+      "route": "human_review",
+      "decision": "undetermined",
+      "citations": [
+        "C-03"
+      ]
+    },
+    "ok": true,
+    "latency_ms": 26.53
+  },
+  {
+    "perturbation": "corrupt_estimate",
+    "route": "human_review",
+    "decision": "undetermined",
+    "error_states": [
+      "extraction_failed"
+    ],
+    "expected": {
+      "route": "human_review",
+      "decision": "undetermined",
+      "citations": [
+        "C-03"
+      ]
+    },
+    "ok": true,
+    "latency_ms": 25.86
+  },
+  {
+    "perturbation": "estimate_before_incident",
+    "route": "fraud_review",
+    "decision": "undetermined",
+    "error_states": [],
+    "expected": {
+      "route": "fraud_review",
+      "decision": "undetermined",
+      "citations": [
+        "C-04"
+      ]
+    },
+    "ok": true,
+    "latency_ms": 25.8
+  },
+  {
+    "perturbation": "missing_file_on_disk",
+    "route": "human_review",
+    "decision": "covered",
+    "error_states": [
+      "invalid_input"
+    ],
+    "expected": {
+      "route": "human_review",
+      "decision": "covered",
+      "error_state": "invalid_input"
+    },
+    "ok": true,
+    "latency_ms": 33.58
+  },
+  {
+    "perturbation": "malformed_claim",
+    "route": "human_review",
+    "decision": "undetermined",
+    "error_states": [
+      "invalid_input"
+    ],
+    "expected": {
+      "route": "human_review",
+      "decision": "undetermined",
+      "error_state": "invalid_input"
+    },
+    "ok": true,
+    "latency_ms": 0.34
+  }
+]

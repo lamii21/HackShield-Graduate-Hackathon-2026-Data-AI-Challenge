@@ -1,0 +1,67 @@
+{
+  "claim_id": "CLM-SYN-001",
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "ok",
+      "duration_ms": 0.38,
+      "errors": []
+    },
+    {
+      "stage": "form_agent",
+      "status": "ok",
+      "duration_ms": 0.73,
+      "evidence_ids": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period"
+      ],
+      "errors": []
+    },
+    {
+      "stage": "document_agent",
+      "status": "ok",
+      "duration_ms": 0.9,
+      "evidence_ids": [
+        "ev-doc1-amount",
+        "ev-doc1-date",
+        "ev-doc1-zone"
+      ],
+      "errors": []
+    },
+    {
+      "stage": "image_agent",
+      "status": "ok",
+      "duration_ms": 142.17,
+      "evidence_ids": [
+        "ev-img-damage-left-side"
+      ],
+      "errors": []
+    },
+    {
+      "stage": "fraud_aggregator",
+      "duration_ms": 0.04,
+      "score": 0.0,
+      "signals": []
+    },
+    {
+      "stage": "consistency_auditor",
+      "duration_ms": 0.01,
+      "status": "consistent",
+      "issues": []
+    },
+    {
+      "stage": "arbiter",
+      "duration_ms": 0.29,
+      "attempts": 1,
+      "rejected_citations": [],
+      "route": "automatic",
+      "decision": "covered"
+    }
+  ],
+  "total_ms": 144.77
+}

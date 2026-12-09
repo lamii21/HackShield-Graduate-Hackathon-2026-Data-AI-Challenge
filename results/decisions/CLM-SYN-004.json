@@ -1,0 +1,29 @@
+{
+  "claim_id": "CLM-SYN-004",
+  "decision": "not_covered",
+  "route": "automatic",
+  "fraud_score": 0.0,
+  "fraud_risk": "low",
+  "fraud_signals": [],
+  "eligible_amount_eur": null,
+  "citations": [
+    "C-02",
+    "ev-form-incident-type",
+    "ev-policy-coverage"
+  ],
+  "confidence": 0.95,
+  "needs_human_review": false,
+  "explanation": "Le sinistre de type mechanical_failure est exclu de la garantie collision_damage ; la police couvre third_party_liability.",
+  "statements": [
+    {
+      "text": "Le sinistre de type mechanical_failure est exclu de la garantie collision_damage ; la police couvre third_party_liability.",
+      "citations": [
+        "ev-form-incident-type",
+        "ev-policy-coverage",
+        "C-02"
+      ]
+    }
+  ],
+  "errors": [],
+  "letter": "Objet : votre dossier CLM-SYN-004\n\nMadame, Monsieur,\n\nApres examen, nous ne pouvons pas prendre en charge ce sinistre au titre de votre contrat.\n\nMotif : Le sinistre de type mechanical_failure est exclu de la garantie collision_damage ; la police couvre third_party_liability.\n\nReferences : C-02, ev-form-incident-type, ev-policy-coverage\n\nVous pouvez contester cette decision aupres de notre service.\n\nCordialement,\nService sinistres (projet de lettre)"
+}

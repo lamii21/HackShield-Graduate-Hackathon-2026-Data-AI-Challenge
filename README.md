@@ -1,4 +1,83 @@
-# VeriClaim Hackathon
+# VeriClaim — équipe TwinNeurons
+
+Prototype d'arbitrage de sinistres automobiles **explicable et traçable** (HackShield Graduate Hackathon 2026, défi Data & AI).
+Le système reçoit un dossier, analyse trois modalités (formulaire, devis, photos), écrit des preuves structurées dans un **EvidenceStore**, recherche les clauses du contrat, calcule un **score de risque de fraude explicable** et décide : **couvert**, **non couvert** ou **revue humaine / revue fraude**. Chaque affirmation de la décision cite un `evidence_id` ou une clause existante, vérifiée automatiquement.
+
+## Démarrage rapide
+
+```bash
+python -m venv .venv && source .venv/bin/activate      # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+make run      # ou : PYTHONPATH=src python -m vericlaim --all
+make test     # ou : python -m pytest -q
+make eval     # ou : PYTHONPATH=src python -m vericlaim.eval.evaluate
+make demo     # ou : streamlit run app/streamlit_app.py
+```
+
+Sous Windows sans `make` : `set PYTHONPATH=src` (cmd) ou `$env:PYTHONPATH="src"` (PowerShell), puis les commandes `python -m ...` ci-dessus.
+
+Aucun téléchargement n'est nécessaire pour la démo : l'agent image utilise un détecteur de base. Le modèle entraîné sur VehiDE s'active avec `VERICLAIM_IMAGE_BACKEND=yolo` (poids dans `models/`, non versionnés).
+
+## Résultats actuels (cas officiels de `data/synthetic-dataset/`)
+
+| Cas | Décision | Routage | Risque fraude | Citations clés |
+|---|---|---|---|---|
+| CLM-SYN-001 | covered (1550 EUR) | automatic | low (0.00) | C-01, C-05 |
+| CLM-SYN-002 | undetermined | human_review | unknown | C-03 |
+| CLM-SYN-003 | undetermined | fraud_review | high (0.65) | C-01, C-04 |
+| CLM-SYN-004 | not_covered | automatic | low (0.00) | C-02 |
+
+5 perturbations (devis supprimé, devis illisible, devis antidaté, fichier absent, dossier mal formé) : toutes gérées avec un état d'erreur explicite. Détails : `results/metrics.json`, `results/official-cases.json`, `results/perturbations.json`, exemple de sortie : `results/example-decision.json`.
+
+> Ces 4 cas ont des labels visibles (développement). Les métriques finales seront mesurées sur un jeu de test séparé, généré avec des perturbations non utilisées pendant le réglage.
+
+## Architecture
+
+```text
+Dossier ─► Intake + validation (Pydantic) ─► Orchestrateur déterministe (code)
+              ├─ Agent formulaire  ─┐
+              ├─ Agent document    ─┼─► EvidenceStore (schéma officiel validé)
+              └─ Agent image       ─┘          │
+                                   ┌───────────┴───────────┐
+                         Agrégateur fraude          Auditeur de cohérence
+                                   └───────────┬───────────┘
+                     Arbitre aveugle (EvidenceStore + clauses uniquement)
+                                   │  ◄── Recherche de clauses (BM25, par section)
+                        Validateur de citations (3 niveaux) ─► rejet + nouvelle tentative + repli
+                                   │
+                     Décision / routage ─► Projet de lettre ─► Trace JSON
+```
+
+| Module | Rôle |
+|---|---|
+| `src/vericlaim/schemas.py` | Contrats de données : EvidenceStore (identique au schéma officiel), décisions, états d'erreur |
+| `src/vericlaim/intake.py` | Chargement des deux formats de dossier, normalisation, validation |
+| `src/vericlaim/agents/` | Agents formulaire, document (.txt/.pdf), image (base colorimétrique ou YOLO VehiDE) |
+| `src/vericlaim/contract.py` | Découpage du contrat par clause + recherche BM25 |
+| `src/vericlaim/fraud.py` | Signaux de fraude explicables, score noisy-OR borné dans [0, 1] |
+| `src/vericlaim/consistency.py` | Contradictions entre modalités : consistent / ambiguous / inconsistent |
+| `src/vericlaim/arbiter.py` | Arbitre aveugle, règles de priorité, validateur de citations |
+| `src/vericlaim/pipeline.py` | Orchestrateur, parallélisme des agents, traces, chronométrage |
+| `src/vericlaim/eval/` | Banc d'évaluation et générateur de perturbations |
+| `app/streamlit_app.py` | Démonstration |
+
+États d'erreur gérés : `invalid_input`, `low_quality`, `extraction_failed`, `citation_invalid`, `needs_human_review`. Le pipeline va toujours jusqu'au bout et produit une trace (`results/traces/`).
+
+Choix techniques : [docs/DECISIONS.md](docs/DECISIONS.md) · Journal : [docs/JOURNAL.md](docs/JOURNAL.md)
+
+## Limites connues (à ce stade)
+
+- Agent image : détecteur de base par couleur, adapté aux illustrations synthétiques ; le modèle VehiDE est en cours d'intégration.
+- Labels des cas générés dérivés des règles du contrat : risque de circularité, à compenser par des cas étiquetés à la main.
+- Pas de LLM dans la boucle de décision (choix délibéré de traçabilité) ; extraction LLM locale optionnelle prévue avec validation de schéma.
+
+## Équipe
+
+**TwinNeurons** — voir le rapport PDF pour la composition de l'équipe.
+
+---
+
+# Kit de départ fourni par les organisateurs
 
 VeriClaim est un prototype de tri et d'arbitrage de sinistres d'assurance. Le systeme recoit un dossier de sinistre automobile et produit une decision traceable, un score de risque de fraude et un projet de lettre.
 

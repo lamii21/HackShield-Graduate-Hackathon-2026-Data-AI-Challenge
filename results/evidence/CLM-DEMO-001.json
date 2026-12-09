@@ -1,0 +1,172 @@
+{
+  "claim_id": "CLM-DEMO-001",
+  "domain": "auto",
+  "evidences": [
+    {
+      "evidence_id": "ev-form-incident-date",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/date",
+      "claim": "La date du sinistre declaree est le 2026-11-17.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_date": "2026-11-17"
+      }
+    },
+    {
+      "evidence_id": "ev-form-incident-type",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/type",
+      "claim": "Le type de sinistre declare est 'collision'.",
+      "confidence": 1.0,
+      "attributes": {
+        "incident_type": "collision"
+      }
+    },
+    {
+      "evidence_id": "ev-form-description",
+      "source_type": "form",
+      "source_ref": "claim.json#/incident/description",
+      "claim": "Description declaree : Choc lateral gauche lors d'une manoeuvre de stationnement.",
+      "confidence": 0.9,
+      "attributes": {
+        "description": "Choc lateral gauche lors d'une manoeuvre de stationnement.",
+        "declared_severity": "unspecified",
+        "declared_zone": "side"
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-amount",
+      "source_type": "form",
+      "source_ref": "claim.json#/estimated_amount_eur",
+      "claim": "Le montant declare par l'assure est de 1850 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "amount_eur": 1850.0
+      }
+    },
+    {
+      "evidence_id": "ev-form-declared-at",
+      "source_type": "form",
+      "source_ref": "claim.json#/declared_at",
+      "claim": "Le sinistre a ete declare le 2026-11-18, soit 1 jour(s) apres l'incident.",
+      "confidence": 1.0,
+      "attributes": {
+        "declared_at": "2026-11-18",
+        "report_delay_days": 1
+      }
+    },
+    {
+      "evidence_id": "ev-policy-coverage",
+      "source_type": "contract",
+      "source_ref": "policy:POL-SYN-001#/coverage",
+      "claim": "La police POL-SYN-001 couvre : collision_damage.",
+      "confidence": 1.0,
+      "attributes": {
+        "policy_id": "POL-SYN-001",
+        "coverage": [
+          "collision_damage"
+        ]
+      }
+    },
+    {
+      "evidence_id": "ev-policy-deductible",
+      "source_type": "contract",
+      "source_ref": "policy:POL-SYN-001#/deductible_eur",
+      "claim": "La franchise de la police est de 300 EUR.",
+      "confidence": 1.0,
+      "attributes": {
+        "deductible_eur": 300.0
+      }
+    },
+    {
+      "evidence_id": "ev-doc1-amount",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#Montant total TTC",
+      "claim": "Le devis de reparation indique un montant de 1850 EUR TTC.",
+      "confidence": 0.99,
+      "attributes": {
+        "amount_eur": 1850.0,
+        "reference": "DEV-001"
+      }
+    },
+    {
+      "evidence_id": "ev-doc1-date",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#Date du devis",
+      "claim": "Le devis est date du 2026-11-18.",
+      "confidence": 0.99,
+      "attributes": {
+        "estimate_date": "2026-11-18"
+      }
+    },
+    {
+      "evidence_id": "ev-doc1-zone",
+      "source_type": "pdf",
+      "source_ref": "repair-estimate.txt#Zone",
+      "claim": "Le devis porte sur la zone : aile avant gauche et portiere avant gauche.",
+      "confidence": 0.95,
+      "attributes": {
+        "zone": "aile avant gauche et portiere avant gauche"
+      }
+    },
+    {
+      "evidence_id": "ev-img-damage-left-side",
+      "source_type": "image",
+      "source_ref": "damage-left-side.svg",
+      "claim": "L'image montre un dommage de gravite 'moderate' (1 zone(s) detectee(s)).",
+      "confidence": 0.75,
+      "attributes": {
+        "damage_detected": true,
+        "severity": "moderate",
+        "detections": [
+          {
+            "label": "damage",
+            "confidence": 0.75,
+            "bbox": [
+              0.383,
+              0.393,
+              0.52,
+              0.57
+            ],
+            "area_ratio": 0.0222
+          }
+        ],
+        "backend": "heuristic-colour-v1"
+      }
+    },
+    {
+      "evidence_id": "ev-img-damage-front-bumper",
+      "source_type": "image",
+      "source_ref": "damage-front-bumper.svg",
+      "claim": "L'image ne montre pas de dommage detectable.",
+      "confidence": 0.8,
+      "attributes": {
+        "damage_detected": false,
+        "severity": "none",
+        "detections": [],
+        "backend": "heuristic-colour-v1"
+      }
+    },
+    {
+      "evidence_id": "ev-img-damage-rear-view",
+      "source_type": "image",
+      "source_ref": "damage-rear-view.svg",
+      "claim": "L'image ne montre pas de dommage detectable.",
+      "confidence": 0.8,
+      "attributes": {
+        "damage_detected": false,
+        "severity": "none",
+        "detections": [],
+        "backend": "heuristic-colour-v1"
+      }
+    }
+  ],
+  "fraud": {
+    "score": 0.0,
+    "signals": []
+  },
+  "consistency": {
+    "status": "consistent",
+    "issues": []
+  }
+}
