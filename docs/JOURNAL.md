@@ -184,3 +184,17 @@
 **Prochaine étape** : étiquetage à l'aveugle L01 à L08, mes cas S01 et suivants, captures d'écran de la démo.
 
 **Bloquants** : aucun.
+
+## Mer. 9 déc., 15:40 — carnet Kaggle robuste (lamii21)
+
+**Ce qui a échoué et pourquoi** : la première exécution Kaggle s'est arrêtée au bout de 25 min. Le contrôle EXIF, une lecture séquentielle de chaque image, a pris 18,5 min et n'a trouvé aucune image tournée ; puis une seule image VehiDE tronquée (`OSError: image file is truncated`) a fait tomber toute la conversion parallèle.
+
+**Fait** :
+- chaque image est lue une seule fois, dans la passe parallèle (décodage, orientation, réduction, étiquettes) ;
+- une image illisible est ignorée et listée avec la raison dans `dataset_report.json` et dans `results/data_quality.md` ; `LOAD_TRUNCATED_IMAGES` n'est pas activé, et au-delà de 2 % d'images ignorées l'exécution s'arrête (bug, pas fichier abîmé) ;
+- l'essai rapide convertit environ 200 images, entraîne une époque, évalue sur le test et exporte en ONNX **avant** la conversion complète ;
+- une ligne de progression tous les 1000 fichiers.
+
+Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une exécution à blanc sur un faux VehiDE contenant un JPEG tronqué volontairement, et par des tests.
+
+**Bloquants** : relancer le carnet sur Kaggle.

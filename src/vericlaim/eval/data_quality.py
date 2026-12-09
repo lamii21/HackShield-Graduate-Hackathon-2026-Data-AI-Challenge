@@ -293,6 +293,7 @@ def to_markdown(r: dict[str, Any]) -> str:
             f"présents dans les deux fichiers officiels : {v['filenames_in_both_official_splits']}.",
             f"- Orientation EXIF : {v['exif']['rotated_annotated_images']} images annotées tournées de 90° ; "
             f"repère des annotations : {v['exif']['frame']} (votes {v['exif']['box_fit_votes']}).",
+            *_unreadable_lines(v.get("unreadable_images")),
             "",
             "| Split | Images | Boîtes | Sans boîte | Manquantes | Retirées (doublon du test) "
             "| Boîtes rognées |",
@@ -312,6 +313,20 @@ def to_markdown(r: dict[str, Any]) -> str:
             )
         out.append("")
     return "\n".join(out)
+
+
+def _unreadable_lines(block: dict[str, Any] | None) -> list[str]:
+    """Unreadable VehiDE images (truncated or corrupt files), skipped by the conversion."""
+    if block is None:
+        return []
+    lines = [
+        "- Images illisibles ignorées (fichier tronqué ou corrompu, jamais chargées à moitié) : "
+        f"{block['count']}."
+    ]
+    lines += [
+        f"  - `{u['split']}` : `{u.get('source') or u.get('file')}` ({u['reason']})" for u in block["files"]
+    ]
+    return lines
 
 
 def main() -> None:
