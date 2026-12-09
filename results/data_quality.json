@@ -1,0 +1,196 @@
+{
+  "dev": {
+    "attachments": 539,
+    "attachments_absent_on_disk": [
+      "CLM-GEN-DEV-0001:files/CLM-GEN-DEV-0001/photo-extra.jpg",
+      "CLM-GEN-DEV-0031:files/CLM-GEN-DEV-0031/photo-extra.jpg",
+      "CLM-GEN-DEV-0034:files/CLM-GEN-DEV-0034/photo-extra.jpg",
+      "CLM-GEN-DEV-0036:files/CLM-GEN-DEV-0036/photo-extra.jpg",
+      "CLM-GEN-DEV-0047:files/CLM-GEN-DEV-0047/photo-extra.jpg",
+      "CLM-GEN-DEV-0079:files/CLM-GEN-DEV-0079/photo-extra.jpg",
+      "CLM-GEN-DEV-0083:files/CLM-GEN-DEV-0083/photo-extra.jpg",
+      "CLM-GEN-DEV-0097:files/CLM-GEN-DEV-0097/photo-extra.jpg",
+      "CLM-GEN-DEV-0098:files/CLM-GEN-DEV-0098/photo-extra.jpg",
+      "CLM-GEN-DEV-0136:files/CLM-GEN-DEV-0136/photo-extra.jpg",
+      "CLM-GEN-DEV-0145:files/CLM-GEN-DEV-0145/photo-extra.jpg",
+      "CLM-GEN-DEV-0158:files/CLM-GEN-DEV-0158/photo-extra.jpg"
+    ],
+    "claims": 200,
+    "claims_without_attachments_by_scenario": {
+      "uncovered_peril": 3
+    },
+    "claims_without_known_policy": [],
+    "decisions": {
+      "covered": 66,
+      "not_covered": 32,
+      "undetermined": 102
+    },
+    "duplicate_claim_ids": [],
+    "files_shared_by_several_claims": 17,
+    "fraud_patterns": 37,
+    "held_out_cases": 0,
+    "malformed_incident_dates": [
+      "CLM-GEN-DEV-0035",
+      "CLM-GEN-DEV-0072",
+      "CLM-GEN-DEV-0075",
+      "CLM-GEN-DEV-0108",
+      "CLM-GEN-DEV-0150",
+      "CLM-GEN-DEV-0151",
+      "CLM-GEN-DEV-0160",
+      "CLM-GEN-DEV-0170",
+      "CLM-GEN-DEV-0185"
+    ],
+    "missing_optional_fields": {},
+    "missing_required_fields": {
+      "attachments": 3
+    },
+    "perturbations": {
+      "blank_photos": 16,
+      "corrupt_estimate": 6,
+      "malformed_date": 9,
+      "missing_file_listed": 12,
+      "none": 157
+    },
+    "routes": {
+      "automatic": 90,
+      "fraud_review": 32,
+      "human_review": 78
+    },
+    "scenarios": {
+      "ambiguous_no_visible_damage": 12,
+      "ambiguous_severity_mismatch": 12,
+      "covered_clean": 62,
+      "covered_weak_signals": 18,
+      "excluded_mechanical": 9,
+      "fraud_amount_inflated": 15,
+      "fraud_combined": 5,
+      "fraud_estimate_before_incident": 17,
+      "missing_estimate": 18,
+      "missing_photo": 9,
+      "outside_period": 13,
+      "uncovered_peril": 10
+    },
+    "shared_files": {},
+    "shared_groups_all_uninformative": 17
+  },
+  "leakage_dev_test": {
+    "byte_identical_attachments": 17,
+    "byte_identical_attachments_all_uninformative": 17,
+    "distinct_descriptions": {
+      "dev": 76,
+      "test": 83
+    },
+    "identical_cases_scenario_amount_dates": 0,
+    "official_files_in_generated_splits": 0,
+    "shared_claim_ids": 0,
+    "shared_policy_ids": 0,
+    "test_claims_with_a_description_seen_in_dev": 278
+  },
+  "official": {
+    "attachments": 6,
+    "attachments_absent_on_disk": [],
+    "claims": 4,
+    "claims_without_known_policy": [],
+    "duplicate_claim_ids": [],
+    "files_shared_by_several_claims": 2,
+    "malformed_incident_dates": [],
+    "missing_optional_fields": {
+      "declared_at": 4
+    },
+    "missing_required_fields": {},
+    "sample_claim_files_also_in_official_claims": 3,
+    "shared_files": {
+      "damage-left-side.svg": [
+        "CLM-SYN-001",
+        "CLM-SYN-003"
+      ],
+      "repair-estimate.txt": [
+        "CLM-SYN-001",
+        "CLM-SYN-003",
+        "CLM-SYN-004"
+      ]
+    }
+  },
+  "test": {
+    "attachments": 795,
+    "attachments_absent_on_disk": [
+      "CLM-GEN-TEST-0049:files/CLM-GEN-TEST-0049/photo-extra.jpg",
+      "CLM-GEN-TEST-0085:files/CLM-GEN-TEST-0085/photo-extra.jpg",
+      "CLM-GEN-TEST-0088:files/CLM-GEN-TEST-0088/photo-extra.jpg",
+      "CLM-GEN-TEST-0119:files/CLM-GEN-TEST-0119/photo-extra.jpg",
+      "CLM-GEN-TEST-0120:files/CLM-GEN-TEST-0120/photo-extra.jpg",
+      "CLM-GEN-TEST-0142:files/CLM-GEN-TEST-0142/photo-extra.jpg",
+      "CLM-GEN-TEST-0159:files/CLM-GEN-TEST-0159/photo-extra.jpg",
+      "CLM-GEN-TEST-0184:files/CLM-GEN-TEST-0184/photo-extra.jpg",
+      "CLM-GEN-TEST-0200:files/CLM-GEN-TEST-0200/photo-extra.jpg",
+      "CLM-GEN-TEST-0263:files/CLM-GEN-TEST-0263/photo-extra.jpg",
+      "CLM-GEN-TEST-0269:files/CLM-GEN-TEST-0269/photo-extra.jpg",
+      "CLM-GEN-TEST-0272:files/CLM-GEN-TEST-0272/photo-extra.jpg",
+      "CLM-GEN-TEST-0297:files/CLM-GEN-TEST-0297/photo-extra.jpg"
+    ],
+    "claims": 300,
+    "claims_without_attachments_by_scenario": {
+      "uncovered_peril": 7
+    },
+    "claims_without_known_policy": [],
+    "decisions": {
+      "covered": 100,
+      "not_covered": 53,
+      "undetermined": 147
+    },
+    "duplicate_claim_ids": [],
+    "files_shared_by_several_claims": 20,
+    "fraud_patterns": 51,
+    "held_out_cases": 67,
+    "malformed_incident_dates": [
+      "CLM-GEN-TEST-0001",
+      "CLM-GEN-TEST-0020",
+      "CLM-GEN-TEST-0053",
+      "CLM-GEN-TEST-0066",
+      "CLM-GEN-TEST-0076",
+      "CLM-GEN-TEST-0084",
+      "CLM-GEN-TEST-0129",
+      "CLM-GEN-TEST-0154",
+      "CLM-GEN-TEST-0211",
+      "CLM-GEN-TEST-0253",
+      "CLM-GEN-TEST-0279"
+    ],
+    "missing_optional_fields": {},
+    "missing_required_fields": {
+      "attachments": 7
+    },
+    "perturbations": {
+      "blank_photos": 15,
+      "corrupt_estimate": 13,
+      "estimate_english": 14,
+      "estimate_layout_variant": 20,
+      "malformed_date": 11,
+      "missing_file_listed": 13,
+      "none": 181,
+      "photo_jpeg_noisy": 15,
+      "red_vehicle": 18
+    },
+    "routes": {
+      "automatic": 138,
+      "fraud_review": 46,
+      "human_review": 116
+    },
+    "scenarios": {
+      "ambiguous_no_visible_damage": 17,
+      "ambiguous_severity_mismatch": 17,
+      "covered_clean": 96,
+      "covered_weak_signals": 22,
+      "excluded_mechanical": 21,
+      "fraud_amount_inflated": 20,
+      "fraud_combined": 12,
+      "fraud_estimate_before_incident": 19,
+      "missing_estimate": 22,
+      "missing_photo": 19,
+      "outside_period": 13,
+      "uncovered_peril": 22
+    },
+    "shared_files": {},
+    "shared_groups_all_uninformative": 20
+  },
+  "vehide": null
+}
