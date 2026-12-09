@@ -15,7 +15,7 @@ python tasks.py demo     # ou : make demo  (interface Streamlit)
 python tasks.py report   # ou : make report (report/report.pdf depuis results/)
 ```
 
-`tasks.py` fonctionne à l'identique sous Windows, macOS et Linux, sans `make` ni variable `PYTHONPATH` à régler : il ajoute `src/` lui-même. Pour lancer directement un module `python -m vericlaim...`, définir d'abord `PYTHONPATH=src` (`$env:PYTHONPATH="src"` sous PowerShell, `set PYTHONPATH=src` sous cmd). Le `Makefile` ne fait que lui transmettre ses cibles. `python tasks.py help` liste toutes les tâches (`setup`, `run`, `sample`, `generate`, `eval`, `tune`, `plots`, `quality`, `test`, `lint`, `format`, `demo`, `report`, `all`).
+`tasks.py` fonctionne à l'identique sous Windows, macOS et Linux, sans `make` ni variable `PYTHONPATH` à régler : il ajoute `src/` lui-même. Pour lancer directement un module `python -m vericlaim...`, définir d'abord `PYTHONPATH=src` (`$env:PYTHONPATH="src"` sous PowerShell, `set PYTHONPATH=src` sous cmd). Le `Makefile` ne fait que lui transmettre ses cibles. `python tasks.py help` liste toutes les tâches (`setup`, `run`, `sample`, `generate`, `eval`, `tune`, `plots`, `quality`, `docs`, `test`, `lint`, `format`, `demo`, `report`, `all`).
 
 Aucun téléchargement n'est nécessaire pour la démo : l'agent image utilise un détecteur de base. Le modèle entraîné sur VehiDE s'active avec `VERICLAIM_IMAGE_BACKEND=onnx` (fichier `models/vehide-yolo.onnx`, exécuté avec onnxruntime, sans torch).
 
@@ -67,6 +67,8 @@ Erreurs du split test par étape (première étape fautive) : agent document 11,
 Prudence sur ces chiffres : le split test a été examiné pendant la construction du banc. L'agent document a été amélioré à partir de conventions générales de devis, vérifié sur dev et sur des tests unitaires, sans ouvrir les dossiers test en échec ; les chiffres finaux viendront d'un nouveau split test tiré au gel du code, avec de nouveaux types de perturbations ([D-10](docs/DECISIONS.md), [D-14](docs/DECISIONS.md)).
 
 Qualité des données (champs manquants, doublons, équilibre des routages, fuites entre dev et test, VehiDE) : [results/data_quality.md](results/data_quality.md), regénéré par `make eval` ou `make quality` (`python tasks.py eval` ou `python tasks.py quality`).
+
+Fiche modèle (détecteur de dommages et score de fraude) : [docs/MODEL_CARD.md](docs/MODEL_CARD.md), rendue depuis `results/` par `make docs` (ou `python tasks.py docs`) ; aucun chiffre saisi à la main.
 
 Des dossiers écrits à la main par l'équipe et étiquetés à l'aveugle complètent le banc (`data/hand-labelled/`, protocole avec pré-enregistrement des labels : [D-11](docs/DECISIONS.md)).
 

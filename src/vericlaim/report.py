@@ -582,6 +582,8 @@ def s_time_cost(m: dict | None) -> str:
 
 def s_vision(vision: dict | None) -> str:
     out = "<h2>13. Modèle image (VehiDE)</h2>"
+    if (config.ROOT / "docs" / "MODEL_CARD.md").is_file():
+        out += "<p>Fiche modèle complète (usage prévu, données, métriques, limites) : <code>docs/MODEL_CARD.md</code>.</p>"
     if not vision:
         return out + missing(
             "métriques VehiDE (mAP50, mAP50-95 par classe sur le split réservé)",

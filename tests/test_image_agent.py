@@ -64,3 +64,15 @@ def test_malformed_svg_gives_low_quality_state(tmp_path):
     )
     assert not res.evidences
     assert [e.state for e in res.errors] == [ErrorState.LOW_QUALITY]
+
+
+def test_exif_orientation_is_applied(tmp_path):
+    """A photo stored sideways with an EXIF orientation tag reaches the detector upright."""
+    from PIL import Image
+
+    stored = Image.new("RGB", (40, 20), (200, 200, 200))
+    exif = stored.getexif()
+    exif[0x0112] = 6  # stored rotated: display needs a 90 degree turn
+    path = tmp_path / "phone.jpg"
+    stored.save(path, exif=exif)
+    assert image_agent.load_rgb(path).shape[:2] == (40, 20)

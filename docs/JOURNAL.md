@@ -118,6 +118,14 @@
 
 **Bloquants** : aucun.
 
+## Mer. 9 déc., 14:00 — fiche modèle (lamii21)
+
+**Fait** : `docs/MODEL_CARD.md` (détecteur de dommages et score de fraude : usage prévu et exclu, données, métriques, modes d'échec, équité, limites dont la vue déclarée de D-15). Écrite comme un gabarit (`docs/templates/`) rendu par `make docs` (aussi lancé par `make eval`) : chaque chiffre est lu dans `results/` ou `config.py`, une valeur absente fait échouer le rendu, sauf les valeurs VehiDE marquées « à compléter » jusqu'à l'import Kaggle. Le même moteur rendra les sections du rapport.
+
+**Ce qui a échoué et pourquoi** : en rédigeant la fiche, un écart est apparu : l'entraînement redresse les images selon leur balise EXIF, l'inférence ne le faisait pas. `load_rgb` applique maintenant l'orientation ; métriques du banc inchangées (images générées sans balise).
+
+**Prochaine étape** : analyse d'erreurs (`results/error_examples.md`).
+
 ## Mer. 9 déc., 14:25 — raisonnement et produit (Saadblkk)
 
 **Fait** :

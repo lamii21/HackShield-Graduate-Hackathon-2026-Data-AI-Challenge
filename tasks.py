@@ -79,6 +79,11 @@ def quality() -> None:
     _run(PY, "-m", "vericlaim.eval.data_quality")
 
 
+def docs() -> None:
+    """Render docs/ (model card) and report/sections/ from results/ (also run by eval)."""
+    _run(PY, "-m", "vericlaim.eval.render")
+
+
 def test() -> None:
     """Run the automated tests."""
     _run(PY, "-m", "pytest", "-q")
@@ -121,6 +126,7 @@ TASKS: dict[str, Callable[[], None]] = {
     "tune": tune,
     "plots": plots,
     "quality": quality,
+    "docs": docs,
     "test": test,
     "lint": lint,
     "format": fmt,
