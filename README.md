@@ -11,8 +11,9 @@ Le système reçoit un dossier, analyse trois modalités (formulaire, devis, pho
 > - **Cas officiels** : 4 dossiers, décision 100 %, routage 100 %, niveau de risque 100 %, citations requises 100 %.
 > - **Test final**, tiré au gel du code avec une graine jamais utilisée (chiffres de référence) : 300 dossiers, 93,3 % correctement décidés (IC 95 % : 90,3 % à 96,0 %), dont 72,2 % sur les perturbations réservées.
 > - **Test de développement**, examiné pendant la construction, donc optimiste : 300 dossiers, 95,3 % correctement décidés (IC 95 % : 93,0 % à 97,7 %), dont 82,1 % sur les perturbations réservées.
-> - **Citations invalides** : 0,0 % des décisions ; une citation inexistante fait rejeter la sortie de l'arbitre.
-> - **Fraude** (test de développement) : revue fraude, précision 100,0 % et rappel 89,1 % ; AUC du score 0,95. Le score sert à trier les dossiers, il ne prouve pas une fraude : un humain décide.
+> - **Citations invalides** : 0,0 % des décisions du test final ; une citation inexistante fait rejeter la sortie de l'arbitre.
+> - **Fraude** (test final) : revue fraude, précision 100,0 % (0 faux positif sur 46 envois ; borne basse à 95 % par la règle de trois : 93,5 %) et rappel 90,2 % (IC 95 % : 81,4 % à 97,8 %) ; AUC du score 0,97. Le score sert à trier les dossiers, il ne prouve pas une fraude : un humain décide.
+> - **Erreurs du test final** : 1 décision automatique fausse (montant gonflé sous le seuil) ; les autres erreurs sont des devis illisibles (montant en toutes lettres, devis en anglais) envoyés en revue humaine ([section 5.5 du rapport](report/sections/05-protocole-evaluation.md)).
 > - **Image** : détecteur YOLO11n entraîné sur VehiDE (Google Colab, GPU Tesla T4), mAP50 0,438 et mAP50-95 0,274 sur le test réservé de VehiDE ; bosses, rayures et déchirures restent les classes faibles. Sur 20 photos réelles endommagées, il voit le dommage 18 fois, contre 6 pour le détecteur de base. Il n'est pas activé par défaut : sur les dessins SVG du défi, il fait baisser le dev de 100,0 % à 67,0 % de dossiers correctement décidés ([D-20](docs/DECISIONS.md)).
 > - **Cas étiquetés à la main** : accord faible entre nos deux annotations (κ décision -0,12, 8 dossiers), rapporté tel quel ([D-11](docs/DECISIONS.md)).
 <!-- results:end -->
@@ -31,7 +32,7 @@ python tasks.py demo     # ou : make demo  (interface Streamlit)
 python tasks.py report   # ou : make report (report/report.pdf depuis results/)
 ```
 
-`tasks.py` fonctionne à l'identique sous Windows, macOS et Linux, sans `make` ni variable `PYTHONPATH` à régler : il ajoute `src/` lui-même. Pour lancer directement un module `python -m vericlaim...`, définir d'abord `PYTHONPATH=src` (`$env:PYTHONPATH="src"` sous PowerShell, `set PYTHONPATH=src` sous cmd). Le `Makefile` ne fait que lui transmettre ses cibles. `python tasks.py help` liste toutes les tâches (`setup`, `run`, `sample`, `generate`, `eval`, `tune`, `plots`, `quality`, `docs`, `test`, `lint`, `format`, `demo`, `report`, `all`).
+`tasks.py` fonctionne à l'identique sous Windows, macOS et Linux, sans `make` ni variable `PYTHONPATH` à régler : il ajoute `src/` lui-même. Pour lancer directement un module `python -m vericlaim...`, définir d'abord `PYTHONPATH=src` (`$env:PYTHONPATH="src"` sous PowerShell, `set PYTHONPATH=src` sous cmd). Le `Makefile` ne fait que lui transmettre ses cibles. `python tasks.py help` liste toutes les tâches (`setup`, `run`, `sample`, `generate`, `eval`, `tune`, `plots`, `quality`, `errors`, `docs`, `freeze`, `test`, `lint`, `format`, `demo`, `report`, `slides`, `all`).
 
 Aucun téléchargement n'est nécessaire pour la démo : l'agent image utilise un détecteur de base. Le modèle entraîné sur VehiDE s'active avec `VERICLAIM_IMAGE_BACKEND=onnx` (fichier `models/vehide-yolo.onnx`, exécuté avec onnxruntime, sans torch).
 
@@ -108,17 +109,61 @@ Des dossiers écrits à la main et étiquetés à l'aveugle complètent le banc 
 
 Script de démonstration en 7 minutes, avec les questions probables : [docs/DEMO.md](docs/DEMO.md).
 
+<!-- Captures d'écran : retirer ce commentaire une fois docs/img/demo-decision.png, demo-review.png et demo-eval.png ajoutées.
 | Décision expliquée | Portail de revue | Évaluation |
 |---|---|---|
 | ![Décision d'un dossier avec ses citations](docs/img/demo-decision.png) | ![File de revue humaine](docs/img/demo-review.png) | ![Page d'évaluation](docs/img/demo-eval.png) |
+-->
 
-**Photos réelles** : une fois le modèle VehiDE importé, `python -m vericlaim.eval.real_photos` fait passer les 20 images de test de référence (locales, jamais versionnées) dans tout le pipeline, chacune à la place de la photo du cas officiel 001, et écrit `results/vision/real-photo-demo.json` (noms de fichiers et chiffres seulement). C'est une démonstration, pas une mesure : les scores du détecteur sont dans `results/vision/vehide_metrics.json`.
+**Photos réelles** : avec le modèle VehiDE (versionné) et les images de référence du carnet (locales), la page Dossier propose aussi des cas « photo réelle VehiDE », traités par le modèle VehiDE, les autres cas gardant le détecteur par défaut. `python -m vericlaim.eval.real_photos` fait passer les 20 images de test de référence (locales, jamais versionnées) dans tout le pipeline, chacune à la place de la photo du cas officiel 001, et écrit `results/vision/real-photo-demo.json` (noms de fichiers et chiffres seulement). C'est une démonstration, pas une mesure : les scores du détecteur sont dans `results/vision/vehide_metrics.json`.
 
 <!-- deployment:start -->
 **Démo en ligne (Streamlit Community Cloud)** : l'application se déploie depuis ce dépôt sans configuration supplémentaire. Elle ajoute `src/` à son chemin, les dépendances viennent de `requirements.txt` et les réglages par défaut conviennent : détecteur de base, recherche BM25, explications par LLM désactivées, **aucun secret à définir**. Réglages : dépôt `lamii21/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge`, branche `BRANCH_TwinNeurons`, fichier principal `app/streamlit_app.py`, Python 3.12. Les décisions saisies dans le portail de revue ne sont pas conservées entre deux redémarrages : le disque du service est temporaire.
 
 **Détecteur d'images en ligne : celui par défaut** ([D-20](docs/DECISIONS.md)). Le choix du détecteur vaut pour toute l'application (`VERICLAIM_IMAGE_BACKEND`). Avec le modèle VehiDE, entraîné sur des photos réelles, 1 des 4 cas officiels (dessins SVG) change de décision, de routage et de citations : le cas 001 ne montre plus de dommage visible et part en revue humaine au lieu d'une décision automatique. Sur le split dev, les dossiers correctement décidés passent de 100,0 % à 67,0 % (`results/vision/onnx-backend.json`, `python -m vericlaim.eval.onnx_backend`). Ne pas définir `VERICLAIM_IMAGE_BACKEND` dans les secrets de Streamlit Cloud. En local, les cas « photo réelle VehiDE » de la démo passent seuls par le modèle VehiDE ; ils n'apparaissent pas en ligne, car les images VehiDE ne sont pas versionnées.
 <!-- deployment:end -->
+
+## Questions de soutenance
+
+Réponses courtes aux questions de [SUBMISSION.md](SUBMISSION.md), avec le code et les résultats qui les justifient.
+
+**Quelle partie est déterministe et quelle partie est probabiliste ?** Dans la configuration par défaut, tout est déterministe : coordinateur en code ([pipeline.py](src/vericlaim/pipeline.py)), agents formulaire et document à règles, arbitre à règles R1 à R7 ([arbiter.py](src/vericlaim/arbiter.py)), validateur de citations, routeur, recherche de clauses BM25 et score de fraude noisy-OR à poids a priori ([fraud.py](src/vericlaim/fraud.py)). Trois composants optionnels sont appris : le détecteur d'images VehiDE (YOLO11n en ONNX, [D-20](docs/DECISIONS.md)), la recherche dense de clauses ([D-17](docs/DECISIONS.md)) et la reformulation des phrases par un LLM local ([D-18](docs/DECISIONS.md)), dont chaque sortie repasse le validateur. Aucun d'eux ne décide seul.
+
+**Comment empêchez-vous l'arbitre d'utiliser une pièce brute ?** `arbiter.decide(store, clauses)` ne reçoit que l'EvidenceStore validé et les clauses retrouvées, sans chemin de fichier. Deux tests le vérifient : [test_arbiter_signature_is_blind](tests/test_contracts.py) contrôle la signature, [test_blind_arbiter_decides_without_raw_files](tests/test_traceability.py) bloque toute ouverture de fichier pendant la décision. La trace de chaque dossier ([results/traces/](results/traces/)) liste ce que l'arbitre a lu.
+
+**Comment détectez-vous une citation inventée ?** Le validateur ([citations.py](src/vericlaim/citations.py)) contrôle chaque citation sur trois niveaux : l'`evidence_id` existe dans l'EvidenceStore (niveau 1), la clause existe et a été retrouvée pour ce dossier (niveau 2), la valeur précise de la preuve figure dans la phrase comme mot entier (niveau 3 ; une valeur vide ne soutient rien). Une citation qui échoue fait rejeter la sortie (`citation_invalid`) et le dossier part en revue humaine. Tests : [tests/test_citations_router.py](tests/test_citations_router.py) ; taux mesurés dans `results/metrics.json` (clés `invalid_citation_rate` et `citations`).
+
+**Quels cas doivent obligatoirement être transmis à un humain ?** Dossier mal formé (`invalid_input`), pièce manquante ou illisible (C-03, `extraction_failed`, `low_quality`), contradiction matérielle ou risque élevé (C-04, revue fraude, jamais « fraude »), confiance faible sur une preuve clé, citation invalide, et toute erreur d'un agent en amont : la règle de sécurité du routeur ([router.py](src/vericlaim/router.py)) interdit alors une décision automatique. Ordre de priorité : [D-02](docs/DECISIONS.md) ; tests : [tests/test_perturbations.py](tests/test_perturbations.py) et [tests/test_official_cases.py](tests/test_official_cases.py).
+
+**Qu'avez-vous mesuré, et quelles erreurs restent non mesurées ?** Mesuré : les 4 cas officiels, un split dev pour le réglage, un test vu pendant le développement et un test final tiré une seule fois au gel du code, avec intervalles de confiance par bootstrap ([rapport, section 5](report/sections/05-protocole-evaluation.md)), des perturbations réservées, les erreurs par étape, les faux positifs et faux négatifs de revue fraude ([section 4](report/sections/04-performance-fraude.md)), le détecteur VehiDE sur son test réservé ([section 3](report/sections/03-resultats-image.md)), l'accord sur 8 dossiers étiquetés à la main ([D-11](docs/DECISIONS.md)), la latence et le coût ([section 6](report/sections/06-temps-et-cout.md)). Non mesuré ([section 7](report/sections/07-limites-et-ameliorations.md)) : de vrais dossiers et de vraies fraudes (nos labels viennent du générateur et du contrat), le détecteur VehiDE sur d'autres photos que VehiDE, la calibration du score en probabilité, la variété des écarts honnêtes qui produiraient des faux positifs, et le coût réel de la revue humaine.
+
+## Checklist de rendu
+
+| Exigence | Où la trouver |
+|---|---|
+| Dépôt lisible avec instructions d'installation | [Démarrage rapide](#démarrage-rapide), [requirements.txt](requirements.txt), [requirements-lock.txt](requirements-lock.txt) |
+| Prototype exécutable sur au moins un dossier complet | `python tasks.py run` (4 cas officiels), `python tasks.py demo`, [results/decisions/](results/decisions/) |
+| Schéma ou contrat de l'EvidenceStore | [src/vericlaim/schemas.py](src/vericlaim/schemas.py), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Au moins une décision avec citations vérifiables | [results/example-decision.json](results/example-decision.json), [results/decisions/](results/decisions/), [results/traces/](results/traces/) |
+| Score de fraude et explication des signaux | [src/vericlaim/fraud.py](src/vericlaim/fraud.py), [fiche modèle, partie B](docs/MODEL_CARD.md), [rapport, section 4](report/sections/04-performance-fraude.md) |
+| Cas d'erreur ou de revue humaine | [results/error_examples-final.md](results/error_examples-final.md), [results/perturbations.json](results/perturbations.json), cas `CLM-SYN-002` et `CLM-SYN-003` |
+| Évaluation avec protocole et chiffres | [rapport, section 5](report/sections/05-protocole-evaluation.md), [results/metrics-final.json](results/metrics-final.json), [results/metrics.json](results/metrics.json), [results/bootstrap-final.json](results/bootstrap-final.json) |
+| Limites, coût, latence et risques | [rapport, sections 6 et 7](report/sections/07-limites-et-ameliorations.md), [Limites connues](#limites-connues-à-ce-stade) |
+| Présentation de 5 à 8 minutes | [report/slides.pdf](report/slides.pdf) (8 diapositives), [docs/DEMO.md](docs/DEMO.md) (déroulé de la démonstration) |
+| Aucune donnée personnelle ni secret dans le dépôt | [.gitignore](.gitignore) (`.env`, données VehiDE, poids `.pt` exclus) ; données synthétiques uniquement |
+| Fichier `results/example-decision.json` | [results/example-decision.json](results/example-decision.json) |
+| Les 4 cas de `data/synthetic-dataset/` | [results/official-cases.json](results/official-cases.json), [tests/test_official_cases.py](tests/test_official_cases.py) |
+| Exactitude des décisions, précision du routage, taux de revue humaine | [results/metrics-final.json](results/metrics-final.json) (`outcome_accuracy`, `route_precision_recall`, `human_review_rate`) |
+| Taux de décisions sans citation valide (doit être nul) | `invalid_citation_rate`, `decisions_without_valid_citation` dans [results/metrics.json](results/metrics.json) |
+| Fraude : précision, rappel, F1, matrice de confusion | `fraud_review_detection`, `route_confusion` ; [results/plots/route_confusion_test.png](results/plots/route_confusion_test.png) |
+| Distribution des scores et seuil de revue | [results/plots/fraud_scores_test.png](results/plots/fraud_scores_test.png), seuils dans [config.py](src/vericlaim/config.py), réglage dans [results/tuning.json](results/tuning.json) |
+| Exemples de faux positifs et faux négatifs | [results/error_examples-final.md](results/error_examples-final.md), [results/error_examples.md](results/error_examples.md) |
+| Exactitude des champs extraits | `field_exact_match` dans [results/metrics.json](results/metrics.json) |
+| Citations existantes, citations qui soutiennent la conclusion, erreurs de schéma, sorties régénérées | `citations` (`exist_rate`, `support_rate`, `schema_errors`, `regenerations`) dans [results/metrics.json](results/metrics.json) |
+| Latence moyenne et p95, taux d'échec par agent, coût par dossier | `latency_ms_mean`, `latency_ms_p95`, `agent_failure_rate`, `estimated_cost_eur_per_claim` ; [rapport, section 6](report/sections/06-temps-et-cout.md) |
+| Image, document ou modèle indisponible | [tests/test_perturbations.py](tests/test_perturbations.py), repli sur le détecteur de base si le modèle manque ([fiche modèle, A.1](docs/MODEL_CARD.md)) |
+| Mesure sur des cas non utilisés pour régler | test final tiré au gel ([D-16](docs/DECISIONS.md)), réglage sur dev seulement ([results/tuning.json](results/tuning.json)) |
+| Code à examiner : schéma, validateur, orchestrateur, score, tests | [schemas.py](src/vericlaim/schemas.py), [citations.py](src/vericlaim/citations.py), [pipeline.py](src/vericlaim/pipeline.py), [fraud.py](src/vericlaim/fraud.py), [tests/](tests/) |
 
 ## Architecture
 
@@ -171,7 +216,7 @@ Choix techniques : [docs/DECISIONS.md](docs/DECISIONS.md) · Journal : [docs/JOU
 - Modèle VehiDE entraîné et testé sur VehiDE seulement : ses scores ne sont pas mesurés sur d'autres parcs automobiles, d'autres conditions de prise de vue ni sur nos dessins SVG, où il dégrade les décisions ([D-20](docs/DECISIONS.md)). Il détecte des types de dommages, pas des pièces ni des montants.
 - Labels des cas générés dérivés des règles du contrat et splits rendus avec nos propres gabarits : le banc mesure la logique de décision et la robustesse, pas la perception réelle. Le contrôle par des cas étiquetés à la main n'a été mené que sur 8 dossiers, avec un accord très faible entre nous (D-11).
 - Cohérence de zone ([D-15](docs/DECISIONS.md)) : la vue d'une photo (avant, arrière, côté) n'est connue que si le dossier la déclare, dans le champ optionnel `view` d'une pièce jointe image (`{"type": "image", "path": ..., "view": "rear"}`), comme le ferait une application de déclaration qui guide la prise de vue. Elle n'est jamais déduite des pixels ni du nom du fichier. Sans vue déclarée, seule la zone du devis est comparée à la déclaration. Sur de vraies photos sans vue déclarée, il faudrait un modèle de segmentation des pièces du véhicule (le modèle VehiDE détecte des types de dommages, pas des pièces).
-- Agent document : règles guidées par les libellés (français et anglais, montants européens et anglo-saxons, dates numériques et en toutes lettres) ; un libellé inconnu fait échouer l'extraction, et le dossier part en revue humaine.
+- Agent document : règles guidées par les libellés (français et anglais, montants européens et anglo-saxons, dates numériques et en toutes lettres) ; un libellé inconnu fait échouer l'extraction, et le dossier part en revue humaine. Sur le test final, les montants écrits en toutes lettres et les devis en anglais restent presque toujours illisibles : c'est la première cause d'erreur, toujours du côté sûr ([rapport, section 5.5](report/sections/05-protocole-evaluation.md)).
 - Pas de LLM dans la boucle de décision (choix délibéré de traçabilité). Un LLM local peut, en option, reformuler les phrases de la décision : chaque reformulation repasse le validateur de citations, sinon la phrase du gabarit est conservée ([D-18](docs/DECISIONS.md)). Mesuré avec Ollama (llama3.2 3B) sur les 4 cas officiels : `results/explainer.json`.
 
 ## Équipe

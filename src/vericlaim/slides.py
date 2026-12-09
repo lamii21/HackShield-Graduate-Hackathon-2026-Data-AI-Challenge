@@ -47,7 +47,10 @@ def _results_split() -> tuple[str, dict[str, Any] | None]:
     """(label, metrics) of the split shown on the results slide: final if drawn, else dev test."""
     final = load("metrics-final.json")
     if final and final.get("final_test"):
-        return f"test final (gel, graine {final.get('seed', '?')})", final["final_test"]
+        return (
+            f"test final (gel, graine {final.get('protocol', {}).get('seed', final.get('seed', '?'))})",
+            final["final_test"],
+        )
     m = load("metrics.json")
     return "test (vu pendant le développement)", (m or {}).get("test")
 
@@ -207,7 +210,7 @@ def s_next() -> str:
         "<tr><td><code>python tasks.py report</code></td><td>rapport PDF depuis <code>results/</code></td></tr>"
         "</table>"
         "<p>Ensuite : extraction de devis de second recours par LLM local sous validation de schéma ; "
-        "banc complet avec le modèle VehiDE ; signal de montant gradué ; calibration du score sur des revues réelles.</p>"
+        "choix du détecteur d'image selon le domaine de la photo ; signal de montant gradué ; calibration du score sur des revues réelles.</p>"
     )
 
 
