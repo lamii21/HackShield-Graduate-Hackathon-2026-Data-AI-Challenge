@@ -4,12 +4,15 @@ Backends (selected by ``VERICLAIM_IMAGE_BACKEND``):
 - ``heuristic``: colour-anomaly baseline, works without any download (demo default);
 - ``yolo``: detector fine-tuned on VehiDE (weights in ``models/``, never committed).
 
-Important: SVG ``<title>``/``<desc>`` text is NEVER used as model input. It is only
-used as ground truth to evaluate this agent (see eval/).
+Important: SVG ``<title>``, ``<desc>`` and ``<text>`` elements are NEVER model input.
+They are removed before rasterisation (:func:`strip_svg_text`), so neither their
+words nor the rendered caption pixels reach a detector. They are only used as ground
+truth to evaluate this agent (see eval/).
 """
 
 from __future__ import annotations
 
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -28,12 +31,41 @@ class Detection:
     area_ratio: float
 
 
+SVG_TEXT_TAGS = {"title", "desc", "text"}
+ET.register_namespace("", "http://www.w3.org/2000/svg")
+ET.register_namespace("xlink", "http://www.w3.org/1999/xlink")
+
+
+def strip_svg_text(data: bytes) -> bytes:
+    """Remove every ``<title>``, ``<desc>`` and ``<text>`` element from an SVG document.
+
+    Args:
+        data: Raw SVG bytes.
+
+    Returns:
+        The SVG without any text element, serialised again.
+
+    Raises:
+        xml.etree.ElementTree.ParseError: If the file is not well-formed XML.
+    """
+    root = ET.fromstring(data)
+    for parent in list(root.iter()):
+        for child in list(parent):
+            if isinstance(child.tag, str) and child.tag.rsplit("}", 1)[-1] in SVG_TEXT_TAGS:
+                parent.remove(child)
+    return ET.tostring(root)
+
+
 def load_rgb(path: Path) -> np.ndarray:
-    """Load any supported image (SVG rasterised with PyMuPDF) as an HxWx3 uint8 array."""
+    """Load any supported image as an HxWx3 uint8 array.
+
+    SVG files are stripped of their text elements, then rasterised with PyMuPDF.
+    """
     if path.suffix.lower() == ".svg":
         import pymupdf
 
-        pix = pymupdf.open(str(path))[0].get_pixmap()
+        svg = strip_svg_text(path.read_bytes())
+        pix = pymupdf.open(stream=svg, filetype="svg")[0].get_pixmap()
         arr = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, pix.n)
         return arr[:, :, :3].copy()
     from PIL import Image

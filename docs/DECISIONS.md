@@ -40,8 +40,9 @@ Ordre de priorité : police absente → exclusion / garantie absente (C-02) → 
 ## D-07 · Aucune décision automatique si une étape a échoué
 - Si un agent ou l'intake signale une erreur, le routage automatique devient une revue humaine (la décision est gardée comme proposition).
 
-## D-08 · Images SVG : le texte `<title>`/`<desc>` n'est jamais une entrée du modèle
-- Les SVG sont rastérisés (PyMuPDF) puis analysés comme des pixels. Le texte descriptif sert uniquement de vérité terrain pour évaluer l'agent image.
+## D-08 · Images SVG : le texte `<title>`, `<desc>` et `<text>` n'est jamais une entrée du modèle
+- Les éléments `<title>`, `<desc>` et `<text>` (avec leurs `<tspan>`) sont supprimés du SVG **avant** la rastérisation (`image_agent.strip_svg_text`), puis l'image est analysée comme des pixels (PyMuPDF). Ni les mots ni les pixels de la légende affichée n'atteignent le détecteur. Ce texte sert uniquement de vérité terrain pour évaluer l'agent image.
+- **Preuve** : `test_red_caption_is_not_seen_as_damage` (une légende rouge seule est détectée comme dommage sans la suppression, plus après) ; un SVG mal formé donne l'état `low_quality`, sans plantage. Décisions et métriques du banc inchangées.
 
 ## D-09 · Migration vers des contrats de données structurés
 - **Contexte** : l'arbitre retrouvait les preuves par préfixe d'identifiant (`ev-doc…`, `ev-img-…`), extrayait les identifiants des incohérences par expression régulière et interrogeait lui-même le moteur de recherche de clauses ; les traces étaient des dictionnaires libres.
