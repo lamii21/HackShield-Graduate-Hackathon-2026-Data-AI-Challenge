@@ -153,3 +153,13 @@ def test_auc_and_binary_metrics():
     m = bench.binary([True, True, False, False], [True, False, True, False])
     assert (m["tp"], m["fp"], m["fn"], m["tn"]) == (1, 1, 1, 1)
     assert m["precision"] == m["recall"] == m["f1"] == 0.5
+
+
+def test_figures_are_drawn_from_saved_results(tmp_path, monkeypatch):
+    pytest.importorskip("matplotlib")
+    from vericlaim.eval import plots
+
+    monkeypatch.setattr(plots, "PLOTS_DIR", tmp_path)
+    written = plots.make_all()
+    assert {p.name for p in written} >= {"errors_by_stage.png", "route_confusion_test.png"}
+    assert all(p.stat().st_size > 10_000 for p in written)
