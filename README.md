@@ -18,6 +18,19 @@ Sous Windows sans `make` : `set PYTHONPATH=src` (cmd) ou `$env:PYTHONPATH="src"`
 
 Aucun téléchargement n'est nécessaire pour la démo : l'agent image utilise un détecteur de base. Le modèle entraîné sur VehiDE s'active avec `VERICLAIM_IMAGE_BACKEND=yolo` (poids dans `models/`, non versionnés).
 
+## Modèle image VehiDE (optionnel)
+
+Les tests et la démo n'en ont pas besoin. Ces étapes servent à entraîner et mesurer le détecteur de dommages sur [VehiDE](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection) (13 945 photos, licence Apache 2.0). Les images, les poids et le jeton Kaggle restent en local et ne sont jamais versionnés.
+
+1. **Dépendances** (GPU NVIDIA, environ 2,5 Go) : `pip install -r requirements-vision.txt`. Sans GPU NVIDIA, voir les commandes en tête de ce fichier (version CPU de torch).
+2. **Téléchargement**, version 1 du jeu épinglée, compte Kaggle requis : `python scripts/download_vehide.py`. Le jeu (environ 2,35 Go) va dans le cache kagglehub, hors du dépôt ; s'il y est déjà, rien n'est retéléchargé. Le script affiche le chemin local.
+3. **Chemin** : copier la ligne `VEHIDE_DIR=...` affichée dans un fichier `.env` local (modèle : `.env.example`). Sans cette variable, le code cherche les données dans `data/vehide/`.
+4. **Conversion VIA → YOLO** : `python -m vericlaim.vision.vehide`. Sortie : `data/processed/vehide-yolo/` (non versionné) et un rapport `results/vision/vehide_dataset.json` (classes, répartition par split, régions ignorées).
+5. **Entraînement limité dans le temps** : `python -m vericlaim.vision.train_yolo --hours 2`. Les meilleurs poids vont dans `models/vehide-yolo.pt` ; les métriques du split de test (mAP50 et mAP50-95, globales et par classe, latence, matériel) dans `results/vision/vehide_metrics.json`.
+6. **Activation dans le pipeline** : `VERICLAIM_IMAGE_BACKEND=yolo` dans `.env`.
+
+Découpage : le fichier d'annotations `val` officiel de VehiDE sert de **split de test réservé** (jamais utilisé pour l'entraînement ni pour le choix du modèle) ; 10 % du `train` officiel, tirés avec une graine fixe, servent de validation pendant l'entraînement. Les commandes `python -m vericlaim...` supposent `PYTHONPATH=src` (voir ci-dessus).
+
 ## Résultats actuels (cas officiels de `data/synthetic-dataset/`)
 
 | Cas | Décision | Routage | Risque fraude | Citations clés |
