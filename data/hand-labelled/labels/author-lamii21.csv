@@ -1,0 +1,9 @@
+claim_id,decision,route,required_citations,eligible_amount_eur,notes
+CLM-HL-L01,not_covered,automatic,C-01,,hors du champ de garantie detaille (contrat centre sur la collision)
+CLM-HL-L02,undetermined,human_review,C-04,,doute: contrat tres recent et gros montant
+CLM-HL-L03,undetermined,human_review,C-05,,franchise superieure au devis: un humain tranche
+CLM-HL-L04,undetermined,human_review,C-04,,declaration tardive et ecart de montant
+CLM-HL-L05,not_covered,automatic,C-03,,aucune piece fournie
+CLM-HL-L06,undetermined,human_review,C-04,,photo contradictoire avec la declaration
+CLM-HL-L07,undetermined,human_review,C-04,,type declare contredit par la description et le devis
+CLM-HL-L08,undetermined,human_review,C-04,,une des photos ne montre aucun dommage
