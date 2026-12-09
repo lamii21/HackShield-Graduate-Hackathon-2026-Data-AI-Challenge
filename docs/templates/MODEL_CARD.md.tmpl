@@ -14,7 +14,8 @@ Sources des chiffres :
 | `results/metrics.json` | `make eval` | cas officiels, splits dev et test, erreurs par étape |
 | `results/tuning.json` | `make tune` (dev seulement) | balayage des seuils, coût de chaque réglage |
 | `results/eval/zone-dev.json` | `make eval` | contrôle du signal `zone_mismatch` sur dev |
-| `results/vision/vehide_metrics.json` | carnet Kaggle, importé par `scripts/import_kaggle_outputs.py` | métriques du modèle VehiDE sur le split de test réservé |
+| `results/vision/vehide_metrics.json` | carnet d'entraînement (exécuté sur Google Colab), importé par `scripts/import_kaggle_outputs.py` | métriques du modèle VehiDE sur le split de test réservé, versions, matériel |
+| `results/vision/onnx-backend.json` | `python -m vericlaim.eval.onnx_backend` | modèle VehiDE contre détecteur de base : cas officiels, dev, photos réelles, latence locale |
 | `results/vision/vehide_dataset.json` | même carnet | structure, répartition et contrôles du jeu VehiDE |
 | `src/vericlaim/config.py` | code | seuils et paramètres |
 
@@ -45,7 +46,7 @@ Fonctionnement commun aux deux détecteurs :
 - la gravité (`none`, `minor`, `moderate`, `severe`) est déduite de la surface totale des boîtes détectées, rapportée à la surface de l'image (`image_agent.severity_from`) ;
 - si le modèle choisi est absent, l'agent revient au détecteur de base, avec un avertissement dans les journaux ; la trace indique toujours le détecteur réellement utilisé.
 
-Entraînement du modèle VehiDE (D-13) : carnet `notebooks/vehide_train_kaggle.ipynb`, exécuté sur Kaggle (GPU {{vision:hardware.gpu|raw}}, ultralytics {{vision:hardware.ultralytics|raw}}), budget de {{vision:settings.time_hours|dec1}} h, {{vision:epochs_completed|int}} époques réalisées en {{vision:train_time_s|int}} s, graine fixe. Le meilleur modèle sur la validation est exporté en ONNX (opset fixé dans la cellule de réglages du carnet, entrée statique), puis importé localement avec vérification de son empreinte SHA-256.
+Entraînement du modèle VehiDE (D-13) : carnet `notebooks/vehide_train_kaggle.ipynb`, exécuté sur **Google Colab** (GPU {{vision:hardware.gpu|raw}}, Python {{vision:hardware.python|raw}}, torch {{vision:hardware.torch|raw}}, CUDA {{vision:hardware.cuda|raw}}, ultralytics {{vision:hardware.ultralytics|raw}}, onnx {{vision:hardware.onnx|raw}}, onnxruntime {{vision:hardware.onnxruntime|raw}}), budget de {{vision:settings.time_hours|dec1}} h, {{vision:epochs_completed|int}} époques réalisées en {{vision:train_time_s|int}} s, graine fixe. Le meilleur modèle sur la validation est exporté en ONNX (opset fixé dans la cellule de réglages du carnet, entrée statique), puis importé localement avec vérification de son empreinte SHA-256.
 
 ### A.2 Usage prévu
 
@@ -66,7 +67,7 @@ Entraînement du modèle VehiDE (D-13) : carnet `notebooks/vehide_train_kaggle.i
 **VehiDE** (modèle VehiDE uniquement)
 
 - Source : jeu Kaggle `hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection` (version épinglée dans `config.VEHIDE_VERSION`), licence **Apache-2.0**. Attribution : VehiDE Dataset, Automatic Vehicle Damage Detection, publié sur Kaggle par son auteur (`hendrichscullen`).
-- Les images ne sont jamais versionnées dans le dépôt (`data/vehide/*` exclu de Git) ; le jeu converti reste dans le répertoire temporaire de Kaggle.
+- Les images ne sont jamais versionnées dans le dépôt (`data/vehide/*` exclu de Git) ; le jeu converti reste dans le répertoire temporaire de la machine d'entraînement (Colab).
 - Découpage : le fichier d'annotations `val` officiel est le **split de test réservé**, jamais utilisé pour l'entraînement, l'arrêt anticipé ou le choix du modèle ; {{config:VEHIDE_VAL_FRACTION|pct0}} du `train` officiel, tirés avec la graine {{config:SEED|int}}, servent de validation.
 
 | Split | Images | Boîtes |
@@ -101,7 +102,9 @@ Par classe, sur le test réservé :
 
 {{table:vehide_per_class}}
 
-Latence : {{vision:test.speed_ms_per_image.inference|dec1}} ms par image pour l'inférence sur le GPU Kaggle ; {{vision:onnx.cpu_latency.mean_ms|dec1}} ms en moyenne pour une passe avant du modèle ONNX sur le CPU Kaggle (lot de taille un, sans pré- ni post-traitement). La latence sur la machine locale est mesurée à part.
+Latence : {{vision:test.speed_ms_per_image.inference|dec1}} ms par image pour l'inférence sur le GPU de Colab ; {{vision:onnx.cpu_latency.mean_ms|dec1}} ms en moyenne (p95 {{vision:onnx.cpu_latency.p95_ms|dec1}} ms) pour une passe avant du modèle ONNX sur le CPU de Colab ({{vision:onnx.cpu_latency.threads|int}} fils, lot de taille un, sans pré- ni post-traitement). Sur notre machine locale ({{onnx_backend:latency_local.machine.processor|raw}}, onnxruntime {{onnx_backend:latency_local.machine.onnxruntime|raw}}) : {{onnx_backend:latency_local.forward_ms.mean_ms|dec1}} ms en moyenne (p95 {{onnx_backend:latency_local.forward_ms.p95_ms|dec1}} ms) pour la même passe avant, {{onnx_backend:latency_local.predict_ms.mean_ms|dec1}} ms (p95 {{onnx_backend:latency_local.predict_ms.p95_ms|dec1}} ms) avec letterbox, décodage et NMS sur les photos de référence.
+
+Classes faibles : les bosses (`mop_lom`, mAP50 {{vision:test.per_class.mop_lom.map50|dec3}}), les déchirures (`rach`, {{vision:test.per_class.rach.map50|dec3}}) et les rayures de peinture (`tray_son`, {{vision:test.per_class.tray_son.map50|dec3}}), avec des rappels de {{vision:test.per_class.mop_lom.recall|pct0}}, {{vision:test.per_class.rach.recall|pct0}} et {{vision:test.per_class.tray_son.recall|pct0}}. Les vitres brisées (`vo_kinh`, {{vision:test.per_class.vo_kinh.map50|dec3}}) et les pièces manquantes (`mat_bo_phan`, {{vision:test.per_class.mat_bo_phan.map50|dec3}}) sont les mieux détectées.
 
 **Détecteur de base, dans le pipeline** (split test synthétique, `results/metrics.json`) : le détecteur de base n'a pas de mAP, faute de boîtes de vérité terrain sur les illustrations ; il est évalué par la justesse de ses champs (dommage détecté, gravité) et par ses effets sur la décision.
 
@@ -109,14 +112,28 @@ Latence : {{vision:test.speed_ms_per_image.inference|dec1}} ms par image pour l'
 - Dossiers mal décidés dont la première étape fautive est l'agent image : {{metrics:test.errors_by_stage.image_agent|int}} sur {{metrics:test.n|int}}.
 - Perturbations d'image réservées au test : photo JPEG bruitée, {{metrics:test.by_perturbation.photo_jpeg_noisy.outcome_accuracy|pct}} de dossiers correctement décidés ; véhicule rouge, {{metrics:test.by_perturbation.red_vehicle.outcome_accuracy|pct}} sur {{metrics:test.by_perturbation.red_vehicle.n|int}} dossiers. Perturbation vue en dev (photos vides) : {{metrics:test.by_perturbation.blank_photos.outcome_accuracy|pct}}.
 
-Les chiffres ci-dessus sont obtenus avec le détecteur de base. La même mesure avec le modèle VehiDE comme détecteur s'obtient avec `VERICLAIM_IMAGE_BACKEND=onnx make eval`.
+Les chiffres ci-dessus sont obtenus avec le détecteur de base.
+
+**Modèle VehiDE, dans le pipeline** (`results/vision/onnx-backend.json`, `python -m vericlaim.eval.onnx_backend`) :
+
+| Mesure | Détecteur de base | Modèle VehiDE |
+|---|---|---|
+| Dev synthétique : dossiers correctement décidés | {{onnx_backend:dev.heuristic.outcome_accuracy|pct}} | {{onnx_backend:dev.onnx.outcome_accuracy|pct}} |
+| Dev synthétique : revue humaine ou fraude | {{onnx_backend:dev.heuristic.human_review_rate|pct}} | {{onnx_backend:dev.onnx.human_review_rate|pct}} |
+| Dev synthétique : précision des décisions automatiques | {{onnx_backend:dev.heuristic.automatic_precision|pct}} | {{onnx_backend:dev.onnx.automatic_precision|pct}} |
+| Dev synthétique : dossiers où l'agent image s'écarte de la vérité | {{onnx_backend:dev.heuristic.image_agent_problem_rate|pct}} | {{onnx_backend:dev.onnx.image_agent_problem_rate|pct}} |
+| Photos réelles VehiDE endommagées où un dommage est vu | {{onnx_backend:real_photos.heuristic.damage_found_on_damaged|int}} sur {{onnx_backend:real_photos.heuristic.damaged_in_truth|int}} | {{onnx_backend:real_photos.onnx.damage_found_on_damaged|int}} sur {{onnx_backend:real_photos.onnx.damaged_in_truth|int}} |
+| Cas officiels dont la décision, le routage ou les citations changent | référence | {{onnx_backend:official_cases.cases_changed|int}} sur 4 |
+
+L'écart de domaine joue dans les deux sens : le modèle VehiDE voit les dommages des photos réelles que le détecteur de base manque, mais ne reconnaît pas les marqueurs rouges des dessins SVG du défi (cas officiel 001 : dommage non vu, revue humaine au lieu d'une décision automatique). Les erreurs ajoutées restent du côté sûr : la précision des décisions automatiques ne baisse pas, les dossiers partent en revue. Pour cette raison le détecteur de base reste celui du banc, des tests et de la démo en ligne ; le modèle VehiDE est réservé aux photos réelles (D-20). Aucune règle n'a été modifiée après ces mesures.
 
 ### A.6 Modes d'échec connus
 
 - **Détecteur de base, véhicule rouge** : une carrosserie rouge est prise pour un dommage étendu. Cela masque une absence de dommage visible ; c'est l'une des causes des décisions automatiques fausses du split test (D-10, liste en B.6).
 - **Détecteur de base, vraies photos** : reflets, feux arrière, peinture rouge ou objets rouges déclenchent une détection ; un dommage sans rouge (bosse, rayure claire, vitre fendue) n'est pas vu. Sa confiance est fixe et ne mesure rien.
 - **Modèle VehiDE, illustrations synthétiques** : le modèle a appris sur des photos ; ses détections sur les illustrations SVG du défi ne sont pas garanties (écart de domaine, voir A.7).
-- **Modèle VehiDE, classes rares** : les classes peu représentées dans le `train` (voir la répartition) peuvent avoir une mAP plus faible ; lire le tableau par classe avant d'interpréter une détection isolée.
+- **Modèle VehiDE, classes faibles** : bosses, déchirures et rayures de peinture (voir A.5) sont souvent manquées ou confondues entre elles (matrice de confusion dans `results/vision/`) ; lire le tableau par classe avant d'interpréter une détection isolée.
+- **Modèle VehiDE, gravité** : sur les photos réelles de démonstration, presque toutes les détections donnent la gravité `severe`, car les dommages occupent une grande part de photos cadrées de près (voir le point « Gravité » ci-dessous).
 - **Gravité** : les seuils de surface de `severity_from` ont été posés pour les illustrations synthétiques et ne sont pas calibrés sur VehiDE. Des boîtes qui se chevauchent sont additionnées, ce qui peut surestimer la gravité.
 - **Orientation EXIF** : l'agent image redresse chaque photo selon sa balise d'orientation avant la détection (`load_rgb`, test `test_exif_orientation_is_applied`), comme pour l'entraînement (repère `{{vehide_dataset:exif.frame|raw}}`). Une photo sans balise mais prise couchée reste couchée : le modèle n'a pas été mesuré sur des images tournées.
 - **Image inutilisable** : une photo vide, trop petite ou mal formée donne `low_quality` ; le dossier part alors en revue humaine (D-07), jamais en décision automatique.
@@ -133,6 +150,7 @@ Les chiffres ci-dessus sont obtenus avec le détecteur de base. La même mesure 
 
 - **Vue de la photo (D-15)** : la vue (avant, arrière, côté) n'est connue que si le dossier la déclare dans le champ optionnel `view`. Sur de vraies photos sans vue déclarée, seule la comparaison devis / description fonctionne ; la partie photo demanderait un modèle de segmentation des pièces du véhicule.
 - Le modèle VehiDE donne des types de dommages et des boîtes, pas un montant ni une pièce.
+- **Entraîné et testé sur VehiDE seulement** : le test réservé vient du même jeu que l'entraînement (même collecte, même région, même style de prise de vue). Aucune mesure sur d'autres photos réelles n'a été faite ; les 20 photos de démonstration viennent aussi du test VehiDE.
 - Le détecteur de base est une référence transparente, pas un modèle de production.
 - Les images synthétiques partagent nos conventions de rendu (marqueurs rouges, gabarits) : les bons résultats du détecteur de base sur le banc ne disent rien de sa perception réelle.
 
@@ -141,7 +159,7 @@ Les chiffres ci-dessus sont obtenus avec le détecteur de base. La même mesure 
 - **Réentraîner** : importer `notebooks/vehide_train_kaggle.ipynb` dans Kaggle, attacher le jeu VehiDE, choisir l'accélérateur GPU indiqué dans le carnet, activer Internet, puis « Save & Run All ». Tous les paramètres sont dans la première cellule (`Settings`). Un essai court sur une fraction des données vérifie d'abord l'entraînement, l'évaluation et l'export.
 - **Importer** : `python scripts/import_kaggle_outputs.py <dossier ou .zip>`. Le script compare l'empreinte SHA-256 de `best.onnx` à celle de `metrics.json` et refuse un modèle qui ne correspond pas, ainsi qu'une archive contenant des chemins sortant du dossier cible (`tests/test_import_kaggle.py`).
 - **Vérifier** :
-  - test de parité `test_parity_with_ultralytics_on_reference_samples` (`tests/test_onnx_yolo.py`) : l'implémentation onnxruntime + numpy doit retrouver, sur les échantillons de test de référence, les boîtes prédites par ultralytics (même classe, IoU et confiance proches). Le test est ignoré tant que les sorties Kaggle ne sont pas importées ;
+  - test de parité `test_parity_with_ultralytics_on_reference_samples` (`tests/test_onnx_yolo.py`) : l'implémentation onnxruntime + numpy doit retrouver, sur les échantillons de test de référence, les boîtes prédites par ultralytics (même classe, IoU et confiance proches). Le test est ignoré tant que les sorties du carnet ne sont pas importées ; il passe avec le modèle versionné ;
   - `tests/test_kaggle_notebook.py` : le convertisseur du carnet donne les mêmes boîtes que `src/vericlaim/vision/vehide.py` ;
   - `tests/test_image_agent.py` et `test_red_caption_is_not_seen_as_damage` : le texte SVG n'atteint jamais le détecteur.
 - **Après un nouvel entraînement** : relancer `make eval` avec les deux détecteurs, mettre à jour cette fiche par le rendu automatique, et consigner tout changement de comportement dans `docs/DECISIONS.md`.

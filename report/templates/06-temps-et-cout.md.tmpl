@@ -19,11 +19,13 @@ Les trois agents de perception s'exécutent en parallèle (threads) ; l'arbitre 
 | Mesure | Valeur |
 |---|---|
 | Taille du fichier ONNX | {{vision:onnx.size_mb|dec1}} Mo |
-| Latence d'inférence CPU, onnxruntime, par image | {{vision:onnx.cpu_latency.mean_ms|dec1}} ms |
+| Passe avant CPU, onnxruntime, CPU de Colab ({{vision:onnx.cpu_latency.threads|int}} fils) | {{vision:onnx.cpu_latency.mean_ms|dec1}} ms (p95 {{vision:onnx.cpu_latency.p95_ms|dec1}} ms) |
+| Passe avant CPU, onnxruntime, machine locale | {{onnx_backend:latency_local.forward_ms.mean_ms|dec1}} ms (p95 {{onnx_backend:latency_local.forward_ms.p95_ms|dec1}} ms) |
+| Détection complète sur photo réelle (letterbox, passe avant, NMS), machine locale | {{onnx_backend:latency_local.predict_ms.mean_ms|dec1}} ms (p95 {{onnx_backend:latency_local.predict_ms.p95_ms|dec1}} ms) |
 | Inférence GPU (ultralytics, split de test), par image | {{vision:test.speed_ms_per_image.inference|dec1}} ms ({{vision:hardware.gpu|raw}}) |
 | Durée d'entraînement | {{vision:train_time_s|int}} s pour un budget de {{vision:settings.time_hours|dec1}} h |
 
-La latence CPU est mesurée dans le carnet Kaggle ; elle reste à confirmer sur la machine de démonstration, en relançant le banc avec `VERICLAIM_IMAGE_BACKEND=onnx`.
+La latence CPU sur Colab est mesurée dans le carnet ; la latence locale par `python -m vericlaim.eval.onnx_backend` (machine : {{onnx_backend:latency_local.machine.processor|raw}}, {{onnx_backend:latency_local.machine.system|raw}}). Le modèle reste désactivé par défaut (D-20), il ne pèse donc pas sur les latences du banc.
 
 ### 6.3 Coût
 
@@ -31,7 +33,7 @@ La latence CPU est mesurée dans le carnet Kaggle ; elle reste à confirmer sur 
 |---|---|
 | Coût estimé par dossier (pipeline) | {{metrics:test.estimated_cost_eur_per_claim|dec2}} EUR |
 | Appels à une API payante | aucun |
-| Entraînement du détecteur | GPU gratuit de Kaggle, dans la limite de son quota |
+| Entraînement du détecteur | GPU T4 gratuit de Google Colab (le carnet fonctionne aussi sur Kaggle), dans la limite du quota |
 
 Le coût par dossier est nul parce que tout s'exécute localement, hors ligne : règles pour le formulaire, le devis et la décision, BM25 pour la recherche de clauses, détecteur colorimétrique ou ONNX sur CPU pour les images. Ni torch, ni GPU, ni modèle de langage ne sont nécessaires à l'exécution. Ce chiffre n'inclut pas l'infrastructure (machine, stockage), ni le temps de la revue humaine, qui est le vrai coût d'exploitation : le taux de dossiers non automatiques est de {{metrics:test.human_review_rate|pct}} sur test.
 

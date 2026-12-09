@@ -242,3 +242,24 @@ def test_arbiter_rejects_a_clause_it_was_not_given(results):
     decision, rejected, _ = arbiter.arbitrate(store, given, retriever.ids(), generator=cites_unseen)
     assert any("C-02" in e.message and "not retrieved" in e.message for e in rejected)
     assert decision.rule == "R0-citation-fallback"
+
+
+def test_empty_or_blank_value_never_supports_a_sentence():
+    assert citations.mentions("Une phrase quelconque.", "") is False
+    assert citations.mentions("Une phrase quelconque.", "   ") is False
+    blank = Evidence(
+        evidence_id="ev-form-incident-type",
+        source_type="form",
+        claim="incident type left empty",
+        confidence=0.9,
+        attributes={"field": "incident_type", "incident_type": "", "declared_zones": [" ", "front"]},
+    )
+    assert citations.precise_values(blank) == []
+    assert citations.support_values(blank) == ["front"]
+    store = EvidenceStore(claim_id="CLM-T", evidences=[blank])
+    checks = citations.check_citations(
+        _decision([Statement(text="Le sinistre est déclaré.", citations=["ev-form-incident-type"])]),
+        store,
+        set(),
+    )
+    assert checks[0].level_failed == 3

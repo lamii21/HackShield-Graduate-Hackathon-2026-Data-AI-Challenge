@@ -106,4 +106,40 @@ Généré par `python -m vericlaim.eval.data_quality` (ne pas éditer à la main
 
 ## VehiDE
 
-_En attente de l'import des sorties Kaggle (`scripts/import_kaggle_outputs.py`)._
+- Fichiers d'annotations : {'train': '0Train_via_annos.json', 'test': '0Val_via_annos.json'} ; découpage : official val = test (held out); val = 10% of official train, seed 42; train/val images byte-identical to a test image removed.
+- Classes : be_den, mat_bo_phan, mop_lom, rach, thung, tray_son, vo_kinh.
+- Régions ignorées (forme ou classe illisible) : {'official_train': 0, 'official_val': 0} ; noms de fichier présents dans les deux fichiers officiels : 0.
+- Orientation EXIF : 0 images annotées tournées de 90° ; repère des annotations : stored (votes {}).
+- Images illisibles ignorées (fichier tronqué ou corrompu, jamais chargées à moitié) : 16.
+  - `train` : `image/image/28042020_081842image605326.jpg` (OSError: image file is truncated (0 bytes not processed))
+  - `train` : `image/image/04052020_152107image748519.jpg` (OSError: image file is truncated (0 bytes not processed))
+  - `train` : `image/image/04052020_152101image628633.jpg` (OSError: broken data stream when reading image file)
+  - `train` : `image/image/02012020_082351image833616.jpg` (OSError: image file is truncated (21 bytes not processed))
+  - `train` : `image/image/13032020_144737image20659.jpg` (OSError: image file is truncated (0 bytes not processed))
+  - `train` : `image/image/13032020_144756image760735.jpg` (OSError: broken data stream when reading image file)
+  - `train` : `image/image/13032020_144753image617184.jpg` (OSError: broken data stream when reading image file)
+  - `train` : `image/image/24032020_140444image375775.jpg` (OSError: broken data stream when reading image file)
+  - `train` : `image/image/13032020_144759image376956.jpg` (OSError: broken data stream when reading image file)
+  - `train` : `image/image/24032020_091653image573732.jpg` (OSError: broken data stream when reading image file)
+  - `train` : `image/image/04052020_152057image59498.jpg` (OSError: broken data stream when reading image file)
+  - `train` : `image/image/13032020_144742image419520.jpg` (OSError: broken data stream when reading image file)
+  - `val` : `image/image/25032020_091214image992948.jpg` (OSError: broken data stream when reading image file)
+  - `val` : `image/image/25032020_091232image529852.jpg` (OSError: broken data stream when reading image file)
+  - `test` : `validation/validation/24032020_094730image64439.jpg` (OSError: image file is truncated (0 bytes not processed))
+  - `test` : `validation/validation/24032020_140438image435324.jpg` (OSError: image file is truncated (83 bytes not processed))
+
+| Split | Images | Boîtes | Sans boîte | Manquantes | Retirées (doublon du test) | Boîtes rognées |
+|---|---|---|---|---|---|---|
+| train | 10442 | 27083 | 0 | 0 | 5 | 1171 |
+| val | 1160 | 2925 | 0 | 0 | 0 | 120 |
+| test | 2322 | 6030 | 0 | 0 | 0 | 296 |
+
+| Classe | train | val | test |
+|---|---|---|---|
+| be_den | 2086 | 236 | 458 |
+| mat_bo_phan | 2134 | 236 | 448 |
+| mop_lom | 4232 | 476 | 971 |
+| rach | 4128 | 412 | 963 |
+| thung | 1799 | 202 | 416 |
+| tray_son | 11057 | 1197 | 2378 |
+| vo_kinh | 1647 | 166 | 396 |

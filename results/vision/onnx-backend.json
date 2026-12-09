@@ -1,0 +1,247 @@
+{
+  "default_backend": "heuristic",
+  "model_sha256": "592505d787bec83d4c2629b56b2435f5d67dd730fdfaae1dd92cbeb3fa1efe36",
+  "official_cases": {
+    "backends": {
+      "heuristic": {
+        "detector": "heuristic-colour-v1",
+        "cases": {
+          "CLM-SYN-001": {
+            "decision": "covered",
+            "route": "automatic",
+            "citations": [
+              "C-01",
+              "C-05",
+              "ev-form-incident-type",
+              "ev-image-damage-left-side",
+              "ev-pdf-repair-estimate-amount",
+              "ev-policy-coverage",
+              "ev-policy-deductible",
+              "ev-policy-period"
+            ],
+            "risk": "low",
+            "rule": "R7-covered",
+            "images": [
+              {
+                "evidence_id": "ev-image-damage-left-side",
+                "damage_detected": true,
+                "severity": "moderate"
+              }
+            ]
+          },
+          "CLM-SYN-002": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "citations": [
+              "C-03",
+              "ev-form-incident-type"
+            ],
+            "risk": "unknown",
+            "rule": "R4-missing-evidence",
+            "images": [
+              {
+                "evidence_id": "ev-image-damage-front-bumper",
+                "damage_detected": false,
+                "severity": "none"
+              }
+            ]
+          },
+          "CLM-SYN-003": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "citations": [
+              "C-01",
+              "C-04",
+              "ev-form-declared-amount",
+              "ev-form-description",
+              "ev-form-incident-date",
+              "ev-form-incident-type",
+              "ev-image-damage-left-side",
+              "ev-image-damage-left-side-history",
+              "ev-pdf-repair-estimate-amount",
+              "ev-pdf-repair-estimate-date"
+            ],
+            "risk": "high",
+            "rule": "R5-fraud-review",
+            "images": [
+              {
+                "evidence_id": "ev-image-damage-left-side",
+                "damage_detected": true,
+                "severity": "moderate"
+              }
+            ]
+          },
+          "CLM-SYN-004": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "citations": [
+              "C-02",
+              "ev-form-incident-type",
+              "ev-policy-coverage"
+            ],
+            "risk": "low",
+            "rule": "R2-exclusion",
+            "images": []
+          }
+        }
+      },
+      "onnx": {
+        "detector": "yolo-vehide-onnx",
+        "cases": {
+          "CLM-SYN-001": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "citations": [
+              "C-04",
+              "ev-form-incident-type"
+            ],
+            "risk": "low",
+            "rule": "R6-human-review",
+            "images": [
+              {
+                "evidence_id": "ev-image-damage-left-side",
+                "damage_detected": false,
+                "severity": "none"
+              }
+            ]
+          },
+          "CLM-SYN-002": {
+            "decision": "undetermined",
+            "route": "human_review",
+            "citations": [
+              "C-03",
+              "ev-form-incident-type"
+            ],
+            "risk": "unknown",
+            "rule": "R4-missing-evidence",
+            "images": [
+              {
+                "evidence_id": "ev-image-damage-front-bumper",
+                "damage_detected": false,
+                "severity": "none"
+              }
+            ]
+          },
+          "CLM-SYN-003": {
+            "decision": "undetermined",
+            "route": "fraud_review",
+            "citations": [
+              "C-01",
+              "C-04",
+              "ev-form-declared-amount",
+              "ev-form-description",
+              "ev-form-incident-date",
+              "ev-form-incident-type",
+              "ev-image-damage-left-side",
+              "ev-image-damage-left-side-history",
+              "ev-pdf-repair-estimate-amount",
+              "ev-pdf-repair-estimate-date"
+            ],
+            "risk": "high",
+            "rule": "R5-fraud-review",
+            "images": [
+              {
+                "evidence_id": "ev-image-damage-left-side",
+                "damage_detected": false,
+                "severity": "none"
+              }
+            ]
+          },
+          "CLM-SYN-004": {
+            "decision": "not_covered",
+            "route": "automatic",
+            "citations": [
+              "C-02",
+              "ev-form-incident-type",
+              "ev-policy-coverage"
+            ],
+            "risk": "low",
+            "rule": "R2-exclusion",
+            "images": []
+          }
+        }
+      }
+    },
+    "changed": {
+      "CLM-SYN-001": [
+        "decision",
+        "route",
+        "citations",
+        "rule"
+      ],
+      "CLM-SYN-002": [],
+      "CLM-SYN-003": [],
+      "CLM-SYN-004": []
+    },
+    "cases_changed": 1,
+    "decision_route_or_citation_changed": true
+  },
+  "real_photos": {
+    "heuristic": {
+      "backend_used": "heuristic-colour-v1",
+      "n": 20,
+      "damaged_in_truth": 20,
+      "damage_found_on_damaged": 6,
+      "routes": {
+        "automatic": 6,
+        "human_review": 14,
+        "fraud_review": 0
+      }
+    },
+    "onnx": {
+      "backend_used": "yolo-vehide-onnx",
+      "n": 20,
+      "damaged_in_truth": 20,
+      "damage_found_on_damaged": 18,
+      "routes": {
+        "automatic": 11,
+        "human_review": 9,
+        "fraud_review": 0
+      }
+    }
+  },
+  "latency_local": {
+    "forward_ms": {
+      "mean_ms": 22.8,
+      "p95_ms": 32.0,
+      "runs": 60
+    },
+    "predict_ms": {
+      "mean_ms": 52.1,
+      "p95_ms": 102.9,
+      "runs": 60
+    },
+    "machine": {
+      "processor": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+      "system": "Windows 11",
+      "python": "3.13.5",
+      "onnxruntime": "1.32.0",
+      "threads": "onnxruntime default"
+    }
+  },
+  "dev": {
+    "split": "dev",
+    "heuristic": {
+      "detector": "heuristic-colour-v1",
+      "n": 200,
+      "outcome_accuracy": 1.0,
+      "route_accuracy": 1.0,
+      "automatic_precision": 1.0,
+      "human_review_rate": 0.55,
+      "fraud_score_auc": 0.9972,
+      "image_agent_problem_rate": 0.0,
+      "errors_first_at_image_agent": 0
+    },
+    "onnx": {
+      "detector": "yolo-vehide-onnx",
+      "n": 200,
+      "outcome_accuracy": 0.67,
+      "route_accuracy": 0.685,
+      "automatic_precision": 1.0,
+      "human_review_rate": 0.865,
+      "fraud_score_auc": 0.9973,
+      "image_agent_problem_rate": 0.725,
+      "errors_first_at_image_agent": 66
+    }
+  }
+}

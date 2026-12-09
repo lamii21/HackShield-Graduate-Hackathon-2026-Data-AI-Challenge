@@ -25,7 +25,11 @@ STATUS_ICON = {"ok": "✅", "warning": "⚠️", "error": "❌", "skipped": "⏭
 
 def _pick() -> tuple[str, str]:
     claims = base_claims()
-    label = st.sidebar.selectbox("Dossier", list(claims), help="Les 4 cas officiels et le dossier exemple.")
+    label = st.sidebar.selectbox(
+        "Dossier",
+        list(claims),
+        help="Les 4 cas officiels, le dossier exemple et des photos réelles si le modèle VehiDE est importé.",
+    )
     pert = st.sidebar.selectbox(
         "Cas dégradé",
         [NO_PERTURBATION, *PERTURBATION_LABELS],

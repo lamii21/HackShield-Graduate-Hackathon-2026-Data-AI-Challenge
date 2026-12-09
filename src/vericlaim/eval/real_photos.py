@@ -22,6 +22,8 @@ import argparse
 import copy
 import json
 import logging
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -33,6 +35,29 @@ SAMPLES_DIR = config.MODELS_DIR / "vehide-samples"
 BASE_CLAIM = "CLM-SYN-001"
 OUT = config.VISION_RESULTS_DIR / "real-photo-demo.json"
 IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png"}
+
+
+@contextmanager
+def image_backend(backend: str) -> Iterator[str]:
+    """Run a block with ``config.IMAGE_BACKEND`` set to ``backend``, then restore the previous value.
+
+    The backend is a process-wide setting: the real-photo cases (demo, app) use this switch so the
+    official cases, the bench and the tests keep the default backend.
+
+    Args:
+        backend: ``heuristic``, ``onnx`` or ``yolo``.
+
+    Yields:
+        Name of the detector actually used (the heuristic when the model file is missing).
+    """
+    from ..agents import image_agent
+
+    previous = config.IMAGE_BACKEND
+    config.IMAGE_BACKEND = backend
+    try:
+        yield image_agent.get_detector().name
+    finally:
+        config.IMAGE_BACKEND = previous
 
 
 def list_samples(samples_dir: Path = SAMPLES_DIR) -> list[Path]:
@@ -54,6 +79,21 @@ def ground_truth(image: Path, class_names: list[str] | None = None) -> list[str]
             cid = int(line.split()[0])
             out.append(class_names[cid] if class_names and cid < len(class_names) else str(cid))
     return out
+
+
+def class_names(metrics_file: Path) -> list[str] | None:
+    """Detector class names recorded by the training notebook (``onnx.classes`` in its metrics).
+
+    Args:
+        metrics_file: ``results/vision/vehide_metrics.json``.
+
+    Returns:
+        Class names indexed by class id, or None when the file or the list is missing.
+    """
+    if not metrics_file.is_file():
+        return None
+    metrics = json.loads(metrics_file.read_text(encoding="utf-8"))
+    return metrics.get("classes") or (metrics.get("onnx") or {}).get("classes")
 
 
 def demo_claims(
@@ -100,20 +140,13 @@ def run(samples_dir: Path = SAMPLES_DIR, backend: str = "onnx", out: Path = OUT)
         FileNotFoundError: If no sample image is available.
     """
     from .. import pipeline
-    from ..agents import image_agent
 
     samples = list_samples(samples_dir)
     if not samples:
         raise FileNotFoundError(f"no image in {samples_dir / 'images'}: import the Kaggle outputs first")
-    names_file = config.VISION_RESULTS_DIR / "vehide_metrics.json"
-    classes = (
-        json.loads(names_file.read_text(encoding="utf-8")).get("classes") if names_file.is_file() else None
-    )
+    classes = class_names(config.VISION_RESULTS_DIR / "vehide_metrics.json")
 
-    previous = config.IMAGE_BACKEND
-    config.IMAGE_BACKEND = backend
-    try:
-        used = image_agent.get_detector().name
+    with image_backend(backend) as used:
         rows = []
         for cid, raw in demo_claims(samples).items():
             result = pipeline.process(raw)
@@ -137,8 +170,6 @@ def run(samples_dir: Path = SAMPLES_DIR, backend: str = "onnx", out: Path = OUT)
                     "fraud_signals": [s.code for s in store.fraud.details] if store and store.fraud else [],
                 }
             )
-    finally:
-        config.IMAGE_BACKEND = previous
 
     damaged = [r for r in rows if r["truth_boxes"]]
     report = {
