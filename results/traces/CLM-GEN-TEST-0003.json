@@ -1,7 +1,7 @@
 {
   "claim_id": "CLM-GEN-TEST-0003",
-  "run_id": "4671df656af4",
-  "started_at": "2026-12-09T16:49:29.323701Z",
+  "run_id": "ec60d63818d0",
+  "started_at": "2026-12-09T18:40:28.025805Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
@@ -22,7 +22,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 5.84,
+      "duration_ms": 2.83,
       "input_refs": [
         "claims.json",
         "files/CLM-GEN-TEST-0003/photo-side.svg",
@@ -38,7 +38,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.71,
+      "duration_ms": 0.33,
       "input_refs": [
         "claims.json",
         "policy:POL-GEN-TEST-0003"
@@ -63,7 +63,7 @@
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 10.38,
+      "duration_ms": 5.49,
       "input_refs": [
         "files/CLM-GEN-TEST-0003/repair-estimate.pdf"
       ],
@@ -82,7 +82,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 246.05,
+      "duration_ms": 228.84,
       "input_refs": [
         "files/CLM-GEN-TEST-0003/photo-side.svg",
         "files/CLM-GEN-TEST-0003/photo-front.svg",
@@ -160,7 +160,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 1.39,
+      "duration_ms": 1.36,
       "input_refs": [
         "evidence_store"
       ],
@@ -223,7 +223,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.3,
+      "duration_ms": 0.29,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -380,5 +380,5 @@
     },
     "review": null
   },
-  "total_ms": 257.61
+  "total_ms": 236.07
 }

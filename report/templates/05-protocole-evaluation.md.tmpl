@@ -103,7 +103,7 @@ Exemples d'erreurs du split final, avec leurs traces : `results/error_examples-f
 
 ### 5.6 Incertitude des mesures : intervalles de confiance par bootstrap
 
-Un taux mesuré sur 300 dossiers bouge d'un tirage à l'autre. Pour chaque métrique principale, `python -m vericlaim.eval.bootstrap --split <test|final>` rééchantillonne les dossiers avec remise ({{bootstrap_test:n_resamples|int}} tirages, graine fixe), recalcule la métrique avec le même code que le banc et garde les centiles 2,5 et 97,5 : un intervalle de confiance à 95 %.
+Un taux mesuré sur 300 dossiers bouge d'un tirage à l'autre. Pour chaque métrique principale, `python -m vericlaim.eval.bootstrap --split <test|final>` rééchantillonne les dossiers avec remise ({{bootstrap_test:n_resamples|int}} tirages, graine {{bootstrap_test:seed|int}}), recalcule la métrique avec le même code que le banc et garde les centiles 2,5 et 97,5 : un intervalle de confiance à 95 %.
 
 {{table:bootstrap_ci}}
 
