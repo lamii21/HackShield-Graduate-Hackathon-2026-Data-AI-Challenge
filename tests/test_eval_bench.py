@@ -139,6 +139,13 @@ def test_bench_metrics_on_small_split(small_splits):
     assert m["decisions_without_valid_citation"] == 0
     assert sum(m["errors_by_stage"].values()) == sum(not r["outcome_ok"] for r in rows)
     assert all(r["error_stage"] in bench.STAGES for r in rows if not r["outcome_ok"])
+    # RESULTS_EXPECTATIONS: exact match per extracted field, citation existence and support rates.
+    fields = m["field_exact_match"]
+    assert {"form.incident_date", "document.estimate_amount", "image.severity"} <= set(fields)
+    assert all(0.0 <= f["exact_match"] <= 1.0 and f["n"] > 0 for f in fields.values())
+    assert m["citations"]["cited"] > 0 and m["citations"]["exist_rate"] == 1.0
+    assert m["citations"]["support_rate"] == 1.0  # delivered decisions only; rejections counted apart
+    assert "arbiter" in m["stage_latency_ms_mean"]
 
 
 def test_first_wrong_stage_order():

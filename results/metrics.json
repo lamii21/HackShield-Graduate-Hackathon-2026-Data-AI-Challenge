@@ -7,8 +7,8 @@
     "required_citation_recall": 1.0,
     "human_review_rate": 0.5,
     "invalid_citation_rate": 0.0,
-    "latency_ms_mean": 103.66,
-    "latency_ms_p95": 289.12,
+    "latency_ms_mean": 58.41,
+    "latency_ms_p95": 162.71,
     "estimated_cost_eur_per_claim": 0.0
   },
   "perturbations": {
@@ -68,7 +68,7 @@
       "recall": 1.0,
       "f1": 1.0
     },
-    "fraud_score_auc": 0.9805,
+    "fraud_score_auc": 0.9972,
     "fraud_false_positives": [],
     "fraud_false_negatives": [],
     "fraud_patterns_hidden_by_missing_evidence": 5,
@@ -167,9 +167,70 @@
       }
     },
     "held_out_outcome_accuracy": null,
-    "latency_ms_mean": 249.98,
-    "latency_ms_p95": 479.37,
-    "estimated_cost_eur_per_claim": 0.0
+    "latency_ms_mean": 282.69,
+    "latency_ms_p95": 611.56,
+    "estimated_cost_eur_per_claim": 0.0,
+    "field_exact_match": {
+      "document.estimate_amount": {
+        "n": 162,
+        "exact_match": 1.0
+      },
+      "document.estimate_date": {
+        "n": 162,
+        "exact_match": 1.0
+      },
+      "form.declared_amount": {
+        "n": 191,
+        "exact_match": 1.0
+      },
+      "form.declared_severity": {
+        "n": 191,
+        "exact_match": 1.0
+      },
+      "form.incident_date": {
+        "n": 191,
+        "exact_match": 1.0
+      },
+      "form.incident_type": {
+        "n": 191,
+        "exact_match": 1.0
+      },
+      "image.damage_detected": {
+        "n": 305,
+        "exact_match": 1.0
+      },
+      "image.severity": {
+        "n": 305,
+        "exact_match": 1.0
+      }
+    },
+    "citations": {
+      "cited": 903,
+      "exist_rate": 1.0,
+      "support_rate": 1.0,
+      "failed_by_level": {
+        "l1": 0,
+        "l2": 0,
+        "l3": 0
+      },
+      "rejected_attempts": 0,
+      "regenerations": 0,
+      "schema_errors": 0,
+      "note": "checks of the decisions as delivered; rejected attempts are counted separately"
+    },
+    "stage_latency_ms_mean": {
+      "arbiter": 0.26,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 1.85,
+      "document_agent": 101.24,
+      "evidence_store": 0.05,
+      "form_agent": 0.56,
+      "fraud_aggregator": 0.29,
+      "image_agent": 178.11,
+      "intake": 28.4,
+      "letter_writer": 0.02,
+      "routing": 0.04
+    }
   },
   "test": {
     "n": 300,
@@ -228,7 +289,7 @@
       "recall": 0.8913,
       "f1": 0.9425
     },
-    "fraud_score_auc": 0.9425,
+    "fraud_score_auc": 0.9538,
     "fraud_false_positives": [],
     "fraud_false_negatives": [
       {
@@ -254,7 +315,7 @@
         "perturbation": "estimate_english",
         "expected_route": "fraud_review",
         "route": "human_review",
-        "fraud_score": 0.35,
+        "fraud_score": 0.6,
         "fraud_signals": [
           "estimate_before_incident"
         ],
@@ -298,7 +359,7 @@
         "perturbation": "estimate_english",
         "expected_route": "fraud_review",
         "route": "human_review",
-        "fraud_score": 0.35,
+        "fraud_score": 0.6,
         "fraud_signals": [
           "estimate_before_incident"
         ],
@@ -421,9 +482,70 @@
       }
     },
     "held_out_outcome_accuracy": 0.8209,
-    "latency_ms_mean": 532.31,
-    "latency_ms_p95": 966.18,
-    "estimated_cost_eur_per_claim": 0.0
+    "latency_ms_mean": 193.25,
+    "latency_ms_p95": 461.68,
+    "estimated_cost_eur_per_claim": 0.0,
+    "field_exact_match": {
+      "document.estimate_amount": {
+        "n": 248,
+        "exact_match": 0.9435
+      },
+      "document.estimate_date": {
+        "n": 248,
+        "exact_match": 1.0
+      },
+      "form.declared_amount": {
+        "n": 289,
+        "exact_match": 1.0
+      },
+      "form.declared_severity": {
+        "n": 289,
+        "exact_match": 1.0
+      },
+      "form.incident_date": {
+        "n": 289,
+        "exact_match": 1.0
+      },
+      "form.incident_type": {
+        "n": 289,
+        "exact_match": 1.0
+      },
+      "image.damage_detected": {
+        "n": 469,
+        "exact_match": 0.9574
+      },
+      "image.severity": {
+        "n": 469,
+        "exact_match": 0.9403
+      }
+    },
+    "citations": {
+      "cited": 1355,
+      "exist_rate": 1.0,
+      "support_rate": 1.0,
+      "failed_by_level": {
+        "l1": 0,
+        "l2": 0,
+        "l3": 0
+      },
+      "rejected_attempts": 0,
+      "regenerations": 0,
+      "schema_errors": 0,
+      "note": "checks of the decisions as delivered; rejected attempts are counted separately"
+    },
+    "stage_latency_ms_mean": {
+      "arbiter": 0.35,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 1.88,
+      "document_agent": 18.83,
+      "evidence_store": 0.05,
+      "form_agent": 0.57,
+      "fraud_aggregator": 0.29,
+      "image_agent": 166.22,
+      "intake": 24.19,
+      "letter_writer": 0.02,
+      "routing": 0.03
+    }
   },
   "zone_check_dev": {
     "honest_cases": {
@@ -461,6 +583,20 @@
         "seed_offset": 1000,
         "seen_rate": 0.15,
         "held_out_rate": 0.25
+      },
+      "final": {
+        "n": 300,
+        "seed_offset": 0,
+        "seen_rate": 0.15,
+        "held_out_rate": 0.25,
+        "held_out": [
+          "estimate_layout_variant",
+          "estimate_english",
+          "photo_jpeg_noisy",
+          "red_vehicle",
+          "estimate_ht_table_signed_date",
+          "estimate_letter_amount_in_words"
+        ]
       }
     },
     "held_out_perturbations": [

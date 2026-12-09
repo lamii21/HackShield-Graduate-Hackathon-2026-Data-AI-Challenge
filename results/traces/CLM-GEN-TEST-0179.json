@@ -1,12 +1,13 @@
 {
   "claim_id": "CLM-GEN-TEST-0179",
-  "run_id": "a4f4e2deb204",
-  "started_at": "2026-12-09T13:52:32.691569Z",
+  "run_id": "53f7e240d3a4",
+  "started_at": "2026-12-09T16:49:31.124975Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
     "retrieval": "bm25",
-    "fraud_method": "noisy-or-v1",
+    "explainer": "off",
+    "fraud_method": "noisy-or-v2",
     "fraud_thresholds": {
       "low_max": 0.3,
       "high_min": 0.6
@@ -21,7 +22,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.69,
+      "duration_ms": 2.02,
       "input_refs": [
         "claims.json",
         "files/CLM-GEN-TEST-0179/photo-side.svg",
@@ -35,7 +36,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.15,
+      "duration_ms": 0.39,
       "input_refs": [
         "claims.json",
         "policy:POL-GEN-TEST-0179"
@@ -60,7 +61,7 @@
     {
       "stage": "document_agent",
       "status": "error",
-      "duration_ms": 2.2,
+      "duration_ms": 6.83,
       "input_refs": [
         "files/CLM-GEN-TEST-0179/repair-estimate.pdf"
       ],
@@ -85,7 +86,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 39.03,
+      "duration_ms": 77.4,
       "input_refs": [
         "files/CLM-GEN-TEST-0179/photo-side.svg",
         "history:image-index"
@@ -103,7 +104,7 @@
     {
       "stage": "evidence_store",
       "status": "ok",
-      "duration_ms": 0.02,
+      "duration_ms": 0.04,
       "input_refs": [],
       "output_refs": [
         "ev-form-incident-date",
@@ -125,7 +126,7 @@
     {
       "stage": "fraud_aggregator",
       "status": "ok",
-      "duration_ms": 0.16,
+      "duration_ms": 0.29,
       "input_refs": [
         "evidence_store"
       ],
@@ -133,13 +134,13 @@
       "retries": 0,
       "errors": [],
       "details": {
-        "score": 0.35,
-        "method": "noisy-or-v1",
+        "score": 0.6,
+        "method": "noisy-or-v2",
         "signals": [
           {
             "code": "estimate_before_incident",
             "weight": 0.35,
-            "contribution": 0.35,
+            "contribution": 0.6,
             "material": true,
             "reason": "Le devis (2026-07-31) est anterieur a l'incident declare (2026-09-24).",
             "evidence_ids": [
@@ -153,7 +154,7 @@
     {
       "stage": "consistency_auditor",
       "status": "ok",
-      "duration_ms": 0.01,
+      "duration_ms": 0.03,
       "input_refs": [
         "evidence_store"
       ],
@@ -178,7 +179,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 0.46,
+      "duration_ms": 1.25,
       "input_refs": [
         "evidence_store"
       ],
@@ -241,7 +242,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.06,
+      "duration_ms": 0.12,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -265,7 +266,7 @@
     {
       "stage": "routing",
       "status": "ok",
-      "duration_ms": 0.0,
+      "duration_ms": 0.02,
       "input_refs": [
         "decision"
       ],
@@ -295,7 +296,7 @@
     "claim_id": "CLM-GEN-TEST-0179",
     "decision": "undetermined",
     "route": "human_review",
-    "fraud_score": 0.35,
+    "fraud_score": 0.6,
     "fraud_risk": "unknown",
     "fraud_signals": [
       "estimate_before_incident: Le devis (2026-07-31) est anterieur a l'incident declare (2026-09-24)."
@@ -348,5 +349,5 @@
     },
     "review": null
   },
-  "total_ms": 41.87
+  "total_ms": 83.8
 }

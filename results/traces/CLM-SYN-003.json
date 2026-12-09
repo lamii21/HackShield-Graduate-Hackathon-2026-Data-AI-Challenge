@@ -1,12 +1,13 @@
 {
   "claim_id": "CLM-SYN-003",
-  "run_id": "94993677193b",
-  "started_at": "2026-12-09T13:19:04.154163Z",
+  "run_id": "3bb15f27f338",
+  "started_at": "2026-12-09T16:45:00.611039Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
     "retrieval": "bm25",
-    "fraud_method": "noisy-or-v1",
+    "explainer": "off",
+    "fraud_method": "noisy-or-v2",
     "fraud_thresholds": {
       "low_max": 0.3,
       "high_min": 0.6
@@ -21,7 +22,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.88,
+      "duration_ms": 0.52,
       "input_refs": [
         "claims.json",
         "../sample-claim/damage-left-side.svg",
@@ -35,7 +36,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.37,
+      "duration_ms": 0.18,
       "input_refs": [
         "claims.json",
         "policy:POL-SYN-AUTO-003"
@@ -59,7 +60,7 @@
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 1.07,
+      "duration_ms": 5.1,
       "input_refs": [
         "../sample-claim/repair-estimate.txt"
       ],
@@ -78,7 +79,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 60.53,
+      "duration_ms": 32.7,
       "input_refs": [
         "../sample-claim/damage-left-side.svg",
         "history:image-index"
@@ -97,7 +98,7 @@
     {
       "stage": "evidence_store",
       "status": "ok",
-      "duration_ms": 0.04,
+      "duration_ms": 0.02,
       "input_refs": [],
       "output_refs": [
         "ev-form-incident-date",
@@ -120,7 +121,7 @@
     {
       "stage": "fraud_aggregator",
       "status": "ok",
-      "duration_ms": 0.18,
+      "duration_ms": 0.12,
       "input_refs": [
         "evidence_store"
       ],
@@ -129,7 +130,7 @@
       "errors": [],
       "details": {
         "score": 0.7738,
-        "method": "noisy-or-v1",
+        "method": "noisy-or-v2",
         "signals": [
           {
             "code": "estimate_before_incident",
@@ -191,7 +192,7 @@
     {
       "stage": "consistency_auditor",
       "status": "ok",
-      "duration_ms": 0.03,
+      "duration_ms": 0.02,
       "input_refs": [
         "evidence_store"
       ],
@@ -243,7 +244,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 0.73,
+      "duration_ms": 0.4,
       "input_refs": [
         "evidence_store"
       ],
@@ -306,7 +307,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.18,
+      "duration_ms": 0.15,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -482,5 +483,5 @@
     },
     "review": null
   },
-  "total_ms": 64.6
+  "total_ms": 35.07
 }

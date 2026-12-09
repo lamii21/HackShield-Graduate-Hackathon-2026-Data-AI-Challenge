@@ -128,7 +128,7 @@
         ]
       }
     ],
-    "method": "noisy-or-v1"
+    "method": "noisy-or-v2"
   },
   "consistency": {
     "status": "ambiguous",

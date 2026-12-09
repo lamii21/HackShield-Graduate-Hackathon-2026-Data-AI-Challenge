@@ -38,7 +38,7 @@ Règle de label pour un dossier incomplet (pièce listée absente, illisible ou 
 | Taux de revue humaine | 55,0 % | 55,7 % |
 | Citations requises présentes | 100,0 % | 96,2 % |
 | Citations invalides | 0,0 % | 0,0 % |
-| AUC du score de fraude | 0,98 | 0,94 |
+| AUC du score de fraude | 1,00 | 0,95 |
 
 Exactitude par scénario et par perturbation sur test :
 

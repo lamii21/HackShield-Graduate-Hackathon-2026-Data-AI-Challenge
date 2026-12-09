@@ -152,7 +152,7 @@ Les chiffres ci-dessus sont obtenus avec le détecteur de base. La même mesure 
 
 ### B.1 Description
 
-- Module : `src/vericlaim/fraud.py`, méthode `noisy-or-v1`. Il lit uniquement l'EvidenceStore validé, jamais les fichiers bruts.
+- Module : `src/vericlaim/fraud.py`, méthode `noisy-or-v2` (plancher matériel, D-19). Il lit uniquement l'EvidenceStore validé, jamais les fichiers bruts.
 - Chaque signal a un code, un poids a priori, une raison en langage clair, les `evidence_id` qui l'ont déclenché, un caractère **matériel** ou **mineur**, et sa contribution au score.
 - Combinaison : `score = 1 - Π(1 - w_i)`. Le score reste dans [0, 1], croît avec chaque signal ajouté, et la contribution de chaque signal se lit directement (contribution « leave-one-out » : baisse du score sans ce signal).
 - Niveaux de risque (`config.py`) : faible sous {{config:FRAUD_LOW_MAX|dec2}}, moyen de {{config:FRAUD_LOW_MAX|dec2}} à {{config:FRAUD_HIGH_MIN|dec2}}, élevé à partir de {{config:FRAUD_HIGH_MIN|dec2}}.

@@ -4,7 +4,9 @@ Reads only the EvidenceStore. Each signal has a weight, a plain-language reason,
 evidence ids that triggered it, a ``material`` flag (a material contradiction in the
 sense of clause C-04) and its contribution to the score. Signals are combined with a
 noisy-OR: ``score = 1 - prod(1 - w_i)``, so the score stays in [0, 1] and is monotone.
-A signal's contribution is leave-one-out: how much the score drops without it.
+A material contradiction is a high risk by definition (C-04, D-19): when one fires, the score is
+raised to at least ``config.FRAUD_HIGH_MIN``, so the risk shown always agrees with the fraud-review
+route. A signal's contribution is leave-one-out: how much the score drops without it.
 A high score is a reason for review, never proof of fraud.
 """
 
@@ -15,7 +17,7 @@ from datetime import date
 from . import config, zones
 from .schemas import Evidence, EvidenceStore, FraudBlock, FraudSignal
 
-METHOD = "noisy-or-v1"
+METHOD = "noisy-or-v2"  # v2: material floor (D-19)
 SEVERITY_ORDER = ["none", "minor", "moderate", "severe"]
 BODY_WORDS = ("aile", "portiere", "portière", "pare-chocs", "carrosserie", "door", "bumper")
 
@@ -215,11 +217,18 @@ def zone_mismatch(store: EvidenceStore, use_docs: bool = True) -> FraudSignal | 
 
 
 def score(signals: list[FraudSignal]) -> float:
-    """Noisy-OR combination of the signal weights, in [0, 1]."""
+    """Noisy-OR combination of the signal weights, in [0, 1], floored for material contradictions.
+
+    A material contradiction (C-04) routes the claim to fraud review; its risk level must say so
+    too, so the score is at least ``config.FRAUD_HIGH_MIN`` when any material signal fired (D-19).
+    """
     remaining = 1.0
     for s in signals:
         remaining *= 1 - s.weight
-    return round(1 - remaining, 4)
+    value = 1 - remaining
+    if any(s.material for s in signals):
+        value = max(value, config.FRAUD_HIGH_MIN)
+    return round(value, 4)
 
 
 def with_contributions(signals: list[FraudSignal]) -> list[FraudSignal]:

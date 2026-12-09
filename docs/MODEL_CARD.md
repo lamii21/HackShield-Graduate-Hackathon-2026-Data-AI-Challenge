@@ -154,7 +154,7 @@ Les chiffres ci-dessus sont obtenus avec le détecteur de base. La même mesure 
 
 ### B.1 Description
 
-- Module : `src/vericlaim/fraud.py`, méthode `noisy-or-v1`. Il lit uniquement l'EvidenceStore validé, jamais les fichiers bruts.
+- Module : `src/vericlaim/fraud.py`, méthode `noisy-or-v2` (plancher matériel, D-19). Il lit uniquement l'EvidenceStore validé, jamais les fichiers bruts.
 - Chaque signal a un code, un poids a priori, une raison en langage clair, les `evidence_id` qui l'ont déclenché, un caractère **matériel** ou **mineur**, et sa contribution au score.
 - Combinaison : `score = 1 - Π(1 - w_i)`. Le score reste dans [0, 1], croît avec chaque signal ajouté, et la contribution de chaque signal se lit directement (contribution « leave-one-out » : baisse du score sans ce signal).
 - Niveaux de risque (`config.py`) : faible sous 0,30, moyen de 0,30 à 0,60, élevé à partir de 0,60.
@@ -220,7 +220,7 @@ Toutes les mesures portent sur les splits synthétiques (`results/metrics.json`)
 | Revue fraude : précision | 1,00 | 1,00 |
 | Revue fraude : rappel | 1,00 | 0,89 |
 | Revue fraude : F1 | 1,00 | 0,94 |
-| AUC du score (dossiers `fraud_review` contre les autres) | 0,98 | 0,94 |
+| AUC du score (dossiers `fraud_review` contre les autres) | 1,00 | 0,95 |
 | Décisions automatiques | 90 | 133 |
 | Précision des décisions automatiques | 100,0 % | 97,7 % |
 | Taux de revue humaine ou fraude | 55,0 % | 55,7 % |

@@ -12,7 +12,7 @@
       ]
     },
     "ok": true,
-    "latency_ms": 84.08
+    "latency_ms": 34.23
   },
   {
     "perturbation": "corrupt_estimate",
@@ -29,7 +29,7 @@
       ]
     },
     "ok": true,
-    "latency_ms": 66.45
+    "latency_ms": 35.74
   },
   {
     "perturbation": "estimate_before_incident",
@@ -44,7 +44,7 @@
       ]
     },
     "ok": true,
-    "latency_ms": 71.76
+    "latency_ms": 39.15
   },
   {
     "perturbation": "missing_file_on_disk",
@@ -59,7 +59,7 @@
       "error_state": "invalid_input"
     },
     "ok": true,
-    "latency_ms": 77.96
+    "latency_ms": 36.14
   },
   {
     "perturbation": "malformed_claim",
@@ -74,6 +74,6 @@
       "error_state": "invalid_input"
     },
     "ok": true,
-    "latency_ms": 1.67
+    "latency_ms": 0.63
   }
 ]

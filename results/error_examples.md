@@ -22,7 +22,7 @@ Décision et routage conformes aux labels ; quelques dossiers par routage attend
 
 ### CLM-GEN-TEST-0001
 
-- Trace : `ae11a2b450b7` ([results/traces/CLM-GEN-TEST-0001.json](traces/CLM-GEN-TEST-0001.json))
+- Trace : `fb15b2044881` ([results/traces/CLM-GEN-TEST-0001.json](traces/CLM-GEN-TEST-0001.json))
 - Scénario : `covered_clean` ; perturbation : malformed_date
 - Attendu : undetermined / human_review ; obtenu : undetermined / human_review (règle `R0-invalid-input`)
 - Score de fraude : 0.0 (unknown) ; signaux : aucun
@@ -31,38 +31,38 @@ Décision et routage conformes aux labels ; quelques dossiers par routage attend
 
 ### CLM-GEN-TEST-0002
 
-- Trace : `33a54ea2faf7` ([results/traces/CLM-GEN-TEST-0002.json](traces/CLM-GEN-TEST-0002.json))
+- Trace : `b8e38666dbf6` ([results/traces/CLM-GEN-TEST-0002.json](traces/CLM-GEN-TEST-0002.json))
 - Scénario : `excluded_mechanical` ; perturbation : aucune
 - Attendu : not_covered / automatic ; obtenu : not_covered / automatic (règle `R2-exclusion`)
 - Score de fraude : 0.0 (low) ; signaux : aucun
 
 ### CLM-GEN-TEST-0003
 
-- Trace : `dc152f01b1d6` ([results/traces/CLM-GEN-TEST-0003.json](traces/CLM-GEN-TEST-0003.json))
+- Trace : `4671df656af4` ([results/traces/CLM-GEN-TEST-0003.json](traces/CLM-GEN-TEST-0003.json))
 - Scénario : `covered_clean` ; perturbation : aucune
 - Attendu : covered / automatic ; obtenu : covered / automatic (règle `R7-covered`)
 - Score de fraude : 0.0 (low) ; signaux : aucun
 
 ### CLM-GEN-TEST-0005
 
-- Trace : `088cdf07d600` ([results/traces/CLM-GEN-TEST-0005.json](traces/CLM-GEN-TEST-0005.json))
+- Trace : `c1dfd55d3d76` ([results/traces/CLM-GEN-TEST-0005.json](traces/CLM-GEN-TEST-0005.json))
 - Scénario : `ambiguous_no_visible_damage` ; perturbation : estimate_layout_variant (réservée au test)
 - Attendu : undetermined / human_review ; obtenu : undetermined / human_review (règle `R6-human-review`)
 - Score de fraude : 0.2775 (low) ; signaux : `severity_mismatch`, `declared_damage_not_visible`
 
 ### CLM-GEN-TEST-0007
 
-- Trace : `f5d8fc1908b1` ([results/traces/CLM-GEN-TEST-0007.json](traces/CLM-GEN-TEST-0007.json))
+- Trace : `44401e7f0840` ([results/traces/CLM-GEN-TEST-0007.json](traces/CLM-GEN-TEST-0007.json))
 - Scénario : `fraud_amount_inflated` ; perturbation : aucune
 - Attendu : undetermined / fraud_review ; obtenu : undetermined / fraud_review (règle `R5-fraud-review`)
-- Score de fraude : 0.3 (medium) ; signaux : `amount_mismatch`
+- Score de fraude : 0.6 (high) ; signaux : `amount_mismatch`
 
 ### CLM-GEN-TEST-0019
 
-- Trace : `e3f8a1b18deb` ([results/traces/CLM-GEN-TEST-0019.json](traces/CLM-GEN-TEST-0019.json))
+- Trace : `7123567c5a12` ([results/traces/CLM-GEN-TEST-0019.json](traces/CLM-GEN-TEST-0019.json))
 - Scénario : `fraud_estimate_before_incident` ; perturbation : aucune
 - Attendu : undetermined / fraud_review ; obtenu : undetermined / fraud_review (règle `R5-fraud-review`)
-- Score de fraude : 0.35 (medium) ; signaux : `estimate_before_incident`
+- Score de fraude : 0.6 (high) ; signaux : `estimate_before_incident`
 
 
 ## Décisions automatiques fausses
@@ -71,7 +71,7 @@ Décidées sans intervention humaine alors que le résultat attendu est différe
 
 ### CLM-GEN-TEST-0158
 
-- Trace : `17c1ebe6b568` ([results/traces/CLM-GEN-TEST-0158.json](traces/CLM-GEN-TEST-0158.json))
+- Trace : `9917ac262e93` ([results/traces/CLM-GEN-TEST-0158.json](traces/CLM-GEN-TEST-0158.json))
 - Scénario : `fraud_amount_inflated` ; perturbation : aucune
 - Attendu : undetermined / fraud_review ; obtenu : covered / automatic (règle `R7-covered`)
 - Score de fraude : 0.0 (low) ; signaux : aucun
@@ -80,7 +80,7 @@ Décidées sans intervention humaine alors que le résultat attendu est différe
 
 ### CLM-GEN-TEST-0178
 
-- Trace : `600a35299f82` ([results/traces/CLM-GEN-TEST-0178.json](traces/CLM-GEN-TEST-0178.json))
+- Trace : `6bb04fab5398` ([results/traces/CLM-GEN-TEST-0178.json](traces/CLM-GEN-TEST-0178.json))
 - Scénario : `fraud_amount_inflated` ; perturbation : aucune
 - Attendu : undetermined / fraud_review ; obtenu : covered / automatic (règle `R7-covered`)
 - Score de fraude : 0.0 (low) ; signaux : aucun
@@ -89,7 +89,7 @@ Décidées sans intervention humaine alors que le résultat attendu est différe
 
 ### CLM-GEN-TEST-0261
 
-- Trace : `3a8a5184ba85` ([results/traces/CLM-GEN-TEST-0261.json](traces/CLM-GEN-TEST-0261.json))
+- Trace : `62a7323ee029` ([results/traces/CLM-GEN-TEST-0261.json](traces/CLM-GEN-TEST-0261.json))
 - Scénario : `ambiguous_no_visible_damage` ; perturbation : red_vehicle (réservée au test)
 - Attendu : undetermined / human_review ; obtenu : covered / automatic (règle `R7-covered`)
 - Score de fraude : 0.0 (low) ; signaux : aucun
@@ -110,7 +110,7 @@ Attendus en revue fraude, envoyés ailleurs.
 
 ### CLM-GEN-TEST-0063
 
-- Trace : `a06fc71967bc` ([results/traces/CLM-GEN-TEST-0063.json](traces/CLM-GEN-TEST-0063.json))
+- Trace : `2e4c4eca5059` ([results/traces/CLM-GEN-TEST-0063.json](traces/CLM-GEN-TEST-0063.json))
 - Scénario : `fraud_amount_inflated` ; perturbation : estimate_english (réservée au test)
 - Attendu : undetermined / fraud_review ; obtenu : undetermined / human_review (règle `R4-missing-evidence`)
 - Score de fraude : 0.0 (unknown) ; signaux : aucun
@@ -122,10 +122,10 @@ Attendus en revue fraude, envoyés ailleurs.
 
 ### CLM-GEN-TEST-0124
 
-- Trace : `8f1ae8cf8320` ([results/traces/CLM-GEN-TEST-0124.json](traces/CLM-GEN-TEST-0124.json))
+- Trace : `89b5e18c3114` ([results/traces/CLM-GEN-TEST-0124.json](traces/CLM-GEN-TEST-0124.json))
 - Scénario : `fraud_estimate_before_incident` ; perturbation : estimate_english (réservée au test)
 - Attendu : undetermined / fraud_review ; obtenu : undetermined / human_review (règle `R4-missing-evidence`)
-- Score de fraude : 0.35 (unknown) ; signaux : `estimate_before_incident`
+- Score de fraude : 0.6 (unknown) ; signaux : `estimate_before_incident`
 - États nommés : extraction_failed
 - Première étape fautive : `document_agent`
 - Écart `document_agent` : estimate_amount: got None, expected 5234.0
@@ -133,7 +133,7 @@ Attendus en revue fraude, envoyés ailleurs.
 
 ### CLM-GEN-TEST-0158
 
-- Trace : `17c1ebe6b568` ([results/traces/CLM-GEN-TEST-0158.json](traces/CLM-GEN-TEST-0158.json))
+- Trace : `9917ac262e93` ([results/traces/CLM-GEN-TEST-0158.json](traces/CLM-GEN-TEST-0158.json))
 - Scénario : `fraud_amount_inflated` ; perturbation : aucune
 - Attendu : undetermined / fraud_review ; obtenu : covered / automatic (règle `R7-covered`)
 - Score de fraude : 0.0 (low) ; signaux : aucun
@@ -142,7 +142,7 @@ Attendus en revue fraude, envoyés ailleurs.
 
 ### CLM-GEN-TEST-0178
 
-- Trace : `600a35299f82` ([results/traces/CLM-GEN-TEST-0178.json](traces/CLM-GEN-TEST-0178.json))
+- Trace : `6bb04fab5398` ([results/traces/CLM-GEN-TEST-0178.json](traces/CLM-GEN-TEST-0178.json))
 - Scénario : `fraud_amount_inflated` ; perturbation : aucune
 - Attendu : undetermined / fraud_review ; obtenu : covered / automatic (règle `R7-covered`)
 - Score de fraude : 0.0 (low) ; signaux : aucun
@@ -151,10 +151,10 @@ Attendus en revue fraude, envoyés ailleurs.
 
 ### CLM-GEN-TEST-0179
 
-- Trace : `c68e380e169f` ([results/traces/CLM-GEN-TEST-0179.json](traces/CLM-GEN-TEST-0179.json))
+- Trace : `53f7e240d3a4` ([results/traces/CLM-GEN-TEST-0179.json](traces/CLM-GEN-TEST-0179.json))
 - Scénario : `fraud_estimate_before_incident` ; perturbation : estimate_english (réservée au test)
 - Attendu : undetermined / fraud_review ; obtenu : undetermined / human_review (règle `R4-missing-evidence`)
-- Score de fraude : 0.35 (unknown) ; signaux : `estimate_before_incident`
+- Score de fraude : 0.6 (unknown) ; signaux : `estimate_before_incident`
 - États nommés : extraction_failed
 - Première étape fautive : `document_agent`
 - Écart `document_agent` : estimate_amount: got None, expected 5739.0
@@ -167,7 +167,7 @@ Mal décidés, mais routés vers une revue humaine au lieu d'une décision autom
 
 ### CLM-GEN-TEST-0004
 
-- Trace : `996fd92d055b` ([results/traces/CLM-GEN-TEST-0004.json](traces/CLM-GEN-TEST-0004.json))
+- Trace : `6d26219d8a8b` ([results/traces/CLM-GEN-TEST-0004.json](traces/CLM-GEN-TEST-0004.json))
 - Scénario : `excluded_mechanical` ; perturbation : estimate_english (réservée au test)
 - Attendu : not_covered / automatic ; obtenu : not_covered / human_review (règle `R2-exclusion`)
 - Score de fraude : 0.0 (low) ; signaux : aucun
@@ -178,7 +178,7 @@ Mal décidés, mais routés vers une revue humaine au lieu d'une décision autom
 
 ### CLM-GEN-TEST-0063
 
-- Trace : `a06fc71967bc` ([results/traces/CLM-GEN-TEST-0063.json](traces/CLM-GEN-TEST-0063.json))
+- Trace : `2e4c4eca5059` ([results/traces/CLM-GEN-TEST-0063.json](traces/CLM-GEN-TEST-0063.json))
 - Scénario : `fraud_amount_inflated` ; perturbation : estimate_english (réservée au test)
 - Attendu : undetermined / fraud_review ; obtenu : undetermined / human_review (règle `R4-missing-evidence`)
 - Score de fraude : 0.0 (unknown) ; signaux : aucun
@@ -190,10 +190,10 @@ Mal décidés, mais routés vers une revue humaine au lieu d'une décision autom
 
 ### CLM-GEN-TEST-0124
 
-- Trace : `8f1ae8cf8320` ([results/traces/CLM-GEN-TEST-0124.json](traces/CLM-GEN-TEST-0124.json))
+- Trace : `89b5e18c3114` ([results/traces/CLM-GEN-TEST-0124.json](traces/CLM-GEN-TEST-0124.json))
 - Scénario : `fraud_estimate_before_incident` ; perturbation : estimate_english (réservée au test)
 - Attendu : undetermined / fraud_review ; obtenu : undetermined / human_review (règle `R4-missing-evidence`)
-- Score de fraude : 0.35 (unknown) ; signaux : `estimate_before_incident`
+- Score de fraude : 0.6 (unknown) ; signaux : `estimate_before_incident`
 - États nommés : extraction_failed
 - Première étape fautive : `document_agent`
 - Écart `document_agent` : estimate_amount: got None, expected 5234.0
@@ -201,7 +201,7 @@ Mal décidés, mais routés vers une revue humaine au lieu d'une décision autom
 
 ### CLM-GEN-TEST-0132
 
-- Trace : `cd590aed28f0` ([results/traces/CLM-GEN-TEST-0132.json](traces/CLM-GEN-TEST-0132.json))
+- Trace : `9535b2b179c9` ([results/traces/CLM-GEN-TEST-0132.json](traces/CLM-GEN-TEST-0132.json))
 - Scénario : `covered_weak_signals` ; perturbation : estimate_english (réservée au test)
 - Attendu : covered / automatic ; obtenu : undetermined / human_review (règle `R4-missing-evidence`)
 - Score de fraude : 0.1 (unknown) ; signaux : `recent_policy`
@@ -212,7 +212,7 @@ Mal décidés, mais routés vers une revue humaine au lieu d'une décision autom
 
 ### CLM-GEN-TEST-0153
 
-- Trace : `016cc38e4c4a` ([results/traces/CLM-GEN-TEST-0153.json](traces/CLM-GEN-TEST-0153.json))
+- Trace : `1bd57f384961` ([results/traces/CLM-GEN-TEST-0153.json](traces/CLM-GEN-TEST-0153.json))
 - Scénario : `covered_clean` ; perturbation : estimate_english (réservée au test)
 - Attendu : covered / automatic ; obtenu : undetermined / human_review (règle `R4-missing-evidence`)
 - Score de fraude : 0.0 (unknown) ; signaux : aucun
@@ -223,10 +223,10 @@ Mal décidés, mais routés vers une revue humaine au lieu d'une décision autom
 
 ### CLM-GEN-TEST-0179
 
-- Trace : `c68e380e169f` ([results/traces/CLM-GEN-TEST-0179.json](traces/CLM-GEN-TEST-0179.json))
+- Trace : `53f7e240d3a4` ([results/traces/CLM-GEN-TEST-0179.json](traces/CLM-GEN-TEST-0179.json))
 - Scénario : `fraud_estimate_before_incident` ; perturbation : estimate_english (réservée au test)
 - Attendu : undetermined / fraud_review ; obtenu : undetermined / human_review (règle `R4-missing-evidence`)
-- Score de fraude : 0.35 (unknown) ; signaux : `estimate_before_incident`
+- Score de fraude : 0.6 (unknown) ; signaux : `estimate_before_incident`
 - États nommés : extraction_failed
 - Première étape fautive : `document_agent`
 - Écart `document_agent` : estimate_amount: got None, expected 5739.0
@@ -234,7 +234,7 @@ Mal décidés, mais routés vers une revue humaine au lieu d'une décision autom
 
 ### CLM-GEN-TEST-0201
 
-- Trace : `7ffdf2577722` ([results/traces/CLM-GEN-TEST-0201.json](traces/CLM-GEN-TEST-0201.json))
+- Trace : `8eb46acb46c4` ([results/traces/CLM-GEN-TEST-0201.json](traces/CLM-GEN-TEST-0201.json))
 - Scénario : `covered_clean` ; perturbation : estimate_english (réservée au test)
 - Attendu : covered / automatic ; obtenu : undetermined / human_review (règle `R4-missing-evidence`)
 - Score de fraude : 0.0 (unknown) ; signaux : aucun
@@ -245,7 +245,7 @@ Mal décidés, mais routés vers une revue humaine au lieu d'une décision autom
 
 ### CLM-GEN-TEST-0231
 
-- Trace : `0e1f964f9731` ([results/traces/CLM-GEN-TEST-0231.json](traces/CLM-GEN-TEST-0231.json))
+- Trace : `a0aa846c7fca` ([results/traces/CLM-GEN-TEST-0231.json](traces/CLM-GEN-TEST-0231.json))
 - Scénario : `excluded_mechanical` ; perturbation : estimate_english (réservée au test)
 - Attendu : not_covered / automatic ; obtenu : not_covered / human_review (règle `R2-exclusion`)
 - Score de fraude : 0.0 (low) ; signaux : aucun
@@ -256,7 +256,7 @@ Mal décidés, mais routés vers une revue humaine au lieu d'une décision autom
 
 ### CLM-GEN-TEST-0267
 
-- Trace : `012085817a7f` ([results/traces/CLM-GEN-TEST-0267.json](traces/CLM-GEN-TEST-0267.json))
+- Trace : `d73616aab48b` ([results/traces/CLM-GEN-TEST-0267.json](traces/CLM-GEN-TEST-0267.json))
 - Scénario : `excluded_mechanical` ; perturbation : estimate_english (réservée au test)
 - Attendu : not_covered / automatic ; obtenu : not_covered / human_review (règle `R2-exclusion`)
 - Score de fraude : 0.0 (low) ; signaux : aucun
@@ -267,7 +267,7 @@ Mal décidés, mais routés vers une revue humaine au lieu d'une décision autom
 
 ### CLM-GEN-TEST-0285
 
-- Trace : `686f662372ad` ([results/traces/CLM-GEN-TEST-0285.json](traces/CLM-GEN-TEST-0285.json))
+- Trace : `047f67bbb655` ([results/traces/CLM-GEN-TEST-0285.json](traces/CLM-GEN-TEST-0285.json))
 - Scénario : `covered_clean` ; perturbation : estimate_english (réservée au test)
 - Attendu : covered / automatic ; obtenu : undetermined / human_review (règle `R4-missing-evidence`)
 - Score de fraude : 0.0 (unknown) ; signaux : aucun
@@ -278,7 +278,7 @@ Mal décidés, mais routés vers une revue humaine au lieu d'une décision autom
 
 ### CLM-GEN-TEST-0299
 
-- Trace : `2a3f2b6f6f14` ([results/traces/CLM-GEN-TEST-0299.json](traces/CLM-GEN-TEST-0299.json))
+- Trace : `d92725136fe2` ([results/traces/CLM-GEN-TEST-0299.json](traces/CLM-GEN-TEST-0299.json))
 - Scénario : `covered_clean` ; perturbation : estimate_english (réservée au test)
 - Attendu : covered / automatic ; obtenu : undetermined / human_review (règle `R4-missing-evidence`)
 - Score de fraude : 0.0 (unknown) ; signaux : aucun
