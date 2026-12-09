@@ -40,6 +40,7 @@ SOURCES: dict[str, Path] = {
     "vision": config.VISION_RESULTS_DIR / "vehide_metrics.json",
     "vehide_dataset": config.VISION_RESULTS_DIR / "vehide_dataset.json",
     "final": config.RESULTS_DIR / "metrics-final.json",
+    "agreement": config.RESULTS_DIR / "hand-labelled-agreement.json",
 }
 PENDING = "_(à compléter après l'import Kaggle)_"
 PENDING_SOURCES = {
@@ -153,6 +154,39 @@ def fraud_signal_weights() -> list[dict[str, Any]]:
     return sorted(out, key=lambda s: (not s["material"], -s["weight"], s["code"]))
 
 
+def _kappa(field: dict[str, Any]) -> str:
+    return "-" if field.get("kappa") is None else fmt(field["kappa"], "dec2")
+
+
+def _hand_labelled_table(agree: dict[str, Any], name: str) -> str:
+    """Agreement between the labellers and with the pipeline, or the labels case by case."""
+    if name == "hand_labelled_agreement":
+        pairs = [("auteur / aveugle", agree["overall"])]
+        pairs += [(f"pipeline / {k}", v) for k, v in agree.get("pipeline_vs", {}).items()]
+        rows = []
+        for label, a in pairs:
+            f = a["fields"]
+            rows.append(
+                [label, a["n"], fmt(f["decision"]["agreement"], "pct"), _kappa(f["decision"]),
+                 fmt(f["route"]["agreement"], "pct"), _kappa(f["route"]),
+                 fmt(f["required_citations"]["agreement"], "pct"),
+                 fmt(f["required_citations"]["jaccard_mean"], "dec2")]
+            )  # fmt: skip
+        head = ["Comparaison", "Dossiers", "Décision", "κ décision", "Routage", "κ routage",
+                "Citations identiques", "Jaccard citations"]  # fmt: skip
+        return _md(head, rows)
+    sets = {**agree.get("labels", {}), "pipeline": agree.get("pipeline", {})}
+
+    def cell(row: dict[str, Any] | None) -> str:
+        if not row:
+            return "-"
+        return f"{row['decision']} / {row['route']} / {' '.join(row['required_citations']) or '-'}"
+
+    cases = sorted(agree.get("pipeline", {}))
+    rows = [[f"`{c}`", *(cell(sets[k].get(c)) for k in sets)] for c in cases]
+    return _md(["Dossier", *sets], rows)
+
+
 def table(data: dict[str, Any], name: str) -> str:
     """Build the named table, or the pending mark for VehiDE tables before the import."""
     if name in ("vehide_per_class", "vehide_class_distribution"):
@@ -171,6 +205,9 @@ def table(data: dict[str, Any], name: str) -> str:
         classes = data["vehide_dataset"]["classes"]
         rows = [[c, *(s["per_class"].get(c, 0) for s in splits.values())] for c in classes]
         return _md(["Classe", *(f"Boîtes {s}" for s in splits)], rows)
+    if name in ("hand_labelled_agreement", "hand_labelled_cases"):
+        lookup(data, "agreement", "overall")
+        return _hand_labelled_table(data["agreement"], name)
     m = lookup(data, "metrics", "test")
     if name == "test_by_scenario":
         return _accuracy_table(m["by_scenario"], "Scénario")

@@ -78,7 +78,7 @@ Exemples d'erreurs du split test, chacun avec sa trace : [results/error_examples
 
 Sections du rapport (données, modèles, image, fraude, protocole, temps et coût, limites) : [report/sections/](report/sections/), rendues depuis `results/` par `make docs`.
 
-Des dossiers écrits à la main par l'équipe et étiquetés à l'aveugle complètent le banc (`data/hand-labelled/`, protocole avec pré-enregistrement des labels : [D-11](docs/DECISIONS.md)).
+Des dossiers écrits à la main et étiquetés à l'aveugle complètent le banc (`data/hand-labelled/`, protocole : [D-11](docs/DECISIONS.md)). Croisement incomplet : seuls les 8 dossiers de lamii21 ont été étiquetés par les deux membres, les désaccords n'ont pas été arbitrés, et l'empreinte des labels d'auteur a été versionnée après la feuille à l'aveugle. Accord entre nous sur la décision : 12,5 % (κ −0,12) ; le pipeline est d'accord avec Saadblkk sur 75 % des décisions, avec lamii21 sur 12,5 % ; un dossier (`CLM-HL-L06`, photo du mauvais côté) est décidé automatiquement alors que nous l'envoyons tous deux en revue. Chiffres : `results/hand-labelled-agreement.json`, section 5.4 du rapport.
 
 ## Démonstration
 
@@ -138,7 +138,7 @@ Choix techniques : [docs/DECISIONS.md](docs/DECISIONS.md) · Journal : [docs/JOU
 ## Limites connues (à ce stade)
 
 - Agent image : par défaut, un détecteur de base par couleur, conçu pour les illustrations synthétiques du défi ; sa confiance est une valeur fixe (0,75), pas une probabilité mesurée. Le modèle VehiDE (YOLO11n exporté en ONNX) s'active avec `VERICLAIM_IMAGE_BACKEND=onnx` ; ses résultats sur photos réelles et ses limites sont dans [docs/MODEL_CARD.md](docs/MODEL_CARD.md). Les chiffres du banc synthétique sont obtenus avec le détecteur de base.
-- Labels des cas générés dérivés des règles du contrat et splits rendus avec nos propres gabarits : le banc mesure la logique de décision et la robustesse, pas la perception réelle. À compléter par des cas étiquetés à la main.
+- Labels des cas générés dérivés des règles du contrat et splits rendus avec nos propres gabarits : le banc mesure la logique de décision et la robustesse, pas la perception réelle. Le contrôle par des cas étiquetés à la main n'a été mené que sur 8 dossiers, avec un accord très faible entre nous (D-11).
 - Cohérence de zone ([D-15](docs/DECISIONS.md)) : la vue d'une photo (avant, arrière, côté) n'est connue que si le dossier la déclare, dans le champ optionnel `view` d'une pièce jointe image (`{"type": "image", "path": ..., "view": "rear"}`), comme le ferait une application de déclaration qui guide la prise de vue. Elle n'est jamais déduite des pixels ni du nom du fichier. Sans vue déclarée, seule la zone du devis est comparée à la déclaration. Sur de vraies photos sans vue déclarée, il faudrait un modèle de segmentation des pièces du véhicule (le modèle VehiDE détecte des types de dommages, pas des pièces).
 - Agent document : règles guidées par les libellés (français et anglais, montants européens et anglo-saxons, dates numériques et en toutes lettres) ; un libellé inconnu fait échouer l'extraction, et le dossier part en revue humaine.
 - Pas de LLM dans la boucle de décision (choix délibéré de traçabilité). Un LLM local peut, en option, reformuler les phrases de la décision : chaque reformulation repasse le validateur de citations, sinon la phrase du gabarit est conservée ([D-18](docs/DECISIONS.md)). Mesuré avec Ollama (llama3.2 3B) sur les 4 cas officiels : `results/explainer.json`.

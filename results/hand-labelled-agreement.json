@@ -1,0 +1,783 @@
+{
+  "pairs": {
+    "lamii21->Saadblkk": {
+      "n": 8,
+      "fields": {
+        "decision": {
+          "agreement": 0.125,
+          "kappa": -0.12
+        },
+        "route": {
+          "agreement": 0.125,
+          "kappa": -0.2174
+        },
+        "required_citations": {
+          "agreement": 0.25,
+          "kappa": null,
+          "jaccard_mean": 0.3125
+        }
+      },
+      "disagreements": [
+        {
+          "claim_id": "CLM-HL-L01",
+          "author_vs_blind": {
+            "decision": [
+              "not_covered",
+              "covered"
+            ],
+            "required_citations": [
+              [
+                "C-01"
+              ],
+              [
+                "C-05"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L02",
+          "author_vs_blind": {
+            "decision": [
+              "undetermined",
+              "covered"
+            ],
+            "route": [
+              "human_review",
+              "automatic"
+            ],
+            "required_citations": [
+              [
+                "C-04"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L03",
+          "author_vs_blind": {
+            "decision": [
+              "undetermined",
+              "covered"
+            ],
+            "route": [
+              "human_review",
+              "automatic"
+            ],
+            "required_citations": [
+              [
+                "C-05"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L04",
+          "author_vs_blind": {
+            "decision": [
+              "undetermined",
+              "covered"
+            ],
+            "route": [
+              "human_review",
+              "automatic"
+            ],
+            "required_citations": [
+              [
+                "C-04"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L05",
+          "author_vs_blind": {
+            "decision": [
+              "not_covered",
+              "undetermined"
+            ],
+            "route": [
+              "automatic",
+              "human_review"
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L06",
+          "author_vs_blind": {
+            "route": [
+              "human_review",
+              "fraud_review"
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L07",
+          "author_vs_blind": {
+            "decision": [
+              "undetermined",
+              "not_covered"
+            ],
+            "route": [
+              "human_review",
+              "automatic"
+            ],
+            "required_citations": [
+              [
+                "C-04"
+              ],
+              [
+                "C-02"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L08",
+          "author_vs_blind": {
+            "decision": [
+              "undetermined",
+              "covered"
+            ],
+            "route": [
+              "human_review",
+              "automatic"
+            ],
+            "required_citations": [
+              [
+                "C-04"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "preregistration": {
+    "lamii21": true
+  },
+  "overall": {
+    "n": 8,
+    "fields": {
+      "decision": {
+        "agreement": 0.125,
+        "kappa": -0.12
+      },
+      "route": {
+        "agreement": 0.125,
+        "kappa": -0.2174
+      },
+      "required_citations": {
+        "agreement": 0.25,
+        "kappa": null,
+        "jaccard_mean": 0.3125
+      }
+    },
+    "disagreements": [
+      {
+        "claim_id": "CLM-HL-L01",
+        "author_vs_blind": {
+          "decision": [
+            "not_covered",
+            "covered"
+          ],
+          "required_citations": [
+            [
+              "C-01"
+            ],
+            [
+              "C-05"
+            ]
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-HL-L02",
+        "author_vs_blind": {
+          "decision": [
+            "undetermined",
+            "covered"
+          ],
+          "route": [
+            "human_review",
+            "automatic"
+          ],
+          "required_citations": [
+            [
+              "C-04"
+            ],
+            [
+              "C-01",
+              "C-05"
+            ]
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-HL-L03",
+        "author_vs_blind": {
+          "decision": [
+            "undetermined",
+            "covered"
+          ],
+          "route": [
+            "human_review",
+            "automatic"
+          ],
+          "required_citations": [
+            [
+              "C-05"
+            ],
+            [
+              "C-01",
+              "C-05"
+            ]
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-HL-L04",
+        "author_vs_blind": {
+          "decision": [
+            "undetermined",
+            "covered"
+          ],
+          "route": [
+            "human_review",
+            "automatic"
+          ],
+          "required_citations": [
+            [
+              "C-04"
+            ],
+            [
+              "C-01",
+              "C-05"
+            ]
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-HL-L05",
+        "author_vs_blind": {
+          "decision": [
+            "not_covered",
+            "undetermined"
+          ],
+          "route": [
+            "automatic",
+            "human_review"
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-HL-L06",
+        "author_vs_blind": {
+          "route": [
+            "human_review",
+            "fraud_review"
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-HL-L07",
+        "author_vs_blind": {
+          "decision": [
+            "undetermined",
+            "not_covered"
+          ],
+          "route": [
+            "human_review",
+            "automatic"
+          ],
+          "required_citations": [
+            [
+              "C-04"
+            ],
+            [
+              "C-02"
+            ]
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-HL-L08",
+        "author_vs_blind": {
+          "decision": [
+            "undetermined",
+            "covered"
+          ],
+          "route": [
+            "human_review",
+            "automatic"
+          ],
+          "required_citations": [
+            [
+              "C-04"
+            ],
+            [
+              "C-01",
+              "C-05"
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "pipeline": {
+    "CLM-HL-L01": {
+      "decision": "covered",
+      "route": "automatic",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ],
+      "rule": "R7-covered"
+    },
+    "CLM-HL-L02": {
+      "decision": "covered",
+      "route": "automatic",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ],
+      "rule": "R7-covered"
+    },
+    "CLM-HL-L03": {
+      "decision": "covered",
+      "route": "automatic",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ],
+      "rule": "R7-covered"
+    },
+    "CLM-HL-L04": {
+      "decision": "covered",
+      "route": "automatic",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ],
+      "rule": "R7-covered"
+    },
+    "CLM-HL-L05": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "required_citations": [
+        "C-03"
+      ],
+      "rule": "R4-missing-evidence"
+    },
+    "CLM-HL-L06": {
+      "decision": "covered",
+      "route": "automatic",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ],
+      "rule": "R7-covered"
+    },
+    "CLM-HL-L07": {
+      "decision": "undetermined",
+      "route": "human_review",
+      "required_citations": [
+        "C-04"
+      ],
+      "rule": "R6-human-review"
+    },
+    "CLM-HL-L08": {
+      "decision": "covered",
+      "route": "automatic",
+      "required_citations": [
+        "C-01",
+        "C-05"
+      ],
+      "rule": "R7-covered"
+    }
+  },
+  "pipeline_vs": {
+    "author-lamii21": {
+      "n": 8,
+      "fields": {
+        "decision": {
+          "agreement": 0.125,
+          "kappa": -0.0769
+        },
+        "route": {
+          "agreement": 0.25,
+          "kappa": -0.2
+        },
+        "required_citations": {
+          "agreement": 0.25,
+          "kappa": null,
+          "jaccard_mean": 0.375
+        }
+      },
+      "disagreements": [
+        {
+          "claim_id": "CLM-HL-L01",
+          "author_vs_blind": {
+            "decision": [
+              "not_covered",
+              "covered"
+            ],
+            "required_citations": [
+              [
+                "C-01"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L02",
+          "author_vs_blind": {
+            "decision": [
+              "undetermined",
+              "covered"
+            ],
+            "route": [
+              "human_review",
+              "automatic"
+            ],
+            "required_citations": [
+              [
+                "C-04"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L03",
+          "author_vs_blind": {
+            "decision": [
+              "undetermined",
+              "covered"
+            ],
+            "route": [
+              "human_review",
+              "automatic"
+            ],
+            "required_citations": [
+              [
+                "C-05"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L04",
+          "author_vs_blind": {
+            "decision": [
+              "undetermined",
+              "covered"
+            ],
+            "route": [
+              "human_review",
+              "automatic"
+            ],
+            "required_citations": [
+              [
+                "C-04"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L05",
+          "author_vs_blind": {
+            "decision": [
+              "not_covered",
+              "undetermined"
+            ],
+            "route": [
+              "automatic",
+              "human_review"
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L06",
+          "author_vs_blind": {
+            "decision": [
+              "undetermined",
+              "covered"
+            ],
+            "route": [
+              "human_review",
+              "automatic"
+            ],
+            "required_citations": [
+              [
+                "C-04"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L08",
+          "author_vs_blind": {
+            "decision": [
+              "undetermined",
+              "covered"
+            ],
+            "route": [
+              "human_review",
+              "automatic"
+            ],
+            "required_citations": [
+              [
+                "C-04"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        }
+      ],
+      "required_citations_included": 0.5
+    },
+    "blind-Saadblkk": {
+      "n": 8,
+      "fields": {
+        "decision": {
+          "agreement": 0.75,
+          "kappa": 0.4667
+        },
+        "route": {
+          "agreement": 0.75,
+          "kappa": 0.3846
+        },
+        "required_citations": {
+          "agreement": 0.625,
+          "kappa": null,
+          "jaccard_mean": 0.6875
+        }
+      },
+      "disagreements": [
+        {
+          "claim_id": "CLM-HL-L01",
+          "author_vs_blind": {
+            "required_citations": [
+              [
+                "C-05"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L06",
+          "author_vs_blind": {
+            "decision": [
+              "undetermined",
+              "covered"
+            ],
+            "route": [
+              "fraud_review",
+              "automatic"
+            ],
+            "required_citations": [
+              [
+                "C-04"
+              ],
+              [
+                "C-01",
+                "C-05"
+              ]
+            ]
+          }
+        },
+        {
+          "claim_id": "CLM-HL-L07",
+          "author_vs_blind": {
+            "decision": [
+              "not_covered",
+              "undetermined"
+            ],
+            "route": [
+              "automatic",
+              "human_review"
+            ],
+            "required_citations": [
+              [
+                "C-02"
+              ],
+              [
+                "C-04"
+              ]
+            ]
+          }
+        }
+      ],
+      "required_citations_included": 0.75
+    }
+  },
+  "labels": {
+    "author-lamii21": {
+      "CLM-HL-L01": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "required_citations": [
+          "C-01"
+        ]
+      },
+      "CLM-HL-L02": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "required_citations": [
+          "C-04"
+        ]
+      },
+      "CLM-HL-L03": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "required_citations": [
+          "C-05"
+        ]
+      },
+      "CLM-HL-L04": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "required_citations": [
+          "C-04"
+        ]
+      },
+      "CLM-HL-L05": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "CLM-HL-L06": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "required_citations": [
+          "C-04"
+        ]
+      },
+      "CLM-HL-L07": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "required_citations": [
+          "C-04"
+        ]
+      },
+      "CLM-HL-L08": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "required_citations": [
+          "C-04"
+        ]
+      }
+    },
+    "blind-Saadblkk": {
+      "CLM-HL-L01": {
+        "decision": "covered",
+        "route": "automatic",
+        "required_citations": [
+          "C-05"
+        ]
+      },
+      "CLM-HL-L02": {
+        "decision": "covered",
+        "route": "automatic",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "CLM-HL-L03": {
+        "decision": "covered",
+        "route": "automatic",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "CLM-HL-L04": {
+        "decision": "covered",
+        "route": "automatic",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      },
+      "CLM-HL-L05": {
+        "decision": "undetermined",
+        "route": "human_review",
+        "required_citations": [
+          "C-03"
+        ]
+      },
+      "CLM-HL-L06": {
+        "decision": "undetermined",
+        "route": "fraud_review",
+        "required_citations": [
+          "C-04"
+        ]
+      },
+      "CLM-HL-L07": {
+        "decision": "not_covered",
+        "route": "automatic",
+        "required_citations": [
+          "C-02"
+        ]
+      },
+      "CLM-HL-L08": {
+        "decision": "covered",
+        "route": "automatic",
+        "required_citations": [
+          "C-01",
+          "C-05"
+        ]
+      }
+    }
+  },
+  "automatic_disputed_by_every_labeller": [
+    "CLM-HL-L06"
+  ],
+  "final_labels_present": false
+}

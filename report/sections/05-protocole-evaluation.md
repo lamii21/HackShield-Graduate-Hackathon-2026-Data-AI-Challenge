@@ -100,6 +100,36 @@ Objectif : des labels posés par des personnes, sur des situations que nos gabar
 
 Biais connu : le dossier `CLM-HL-L06` a inspiré la règle de cohérence de zone (D-15) ; il ne compte pas comme preuve indépendante de son efficacité.
 
+**Ce qui a réellement été fait** (`python -m vericlaim.eval.handlabel agree --no-final-draft`, résultat dans `results/hand-labelled-agreement.json`) :
+
+- Seuls les **8 dossiers écrits par lamii21** (`CLM-HL-L01` à `L08`) ont été étiquetés par les deux membres. Les dossiers de Saadblkk (`CLM-HL-S..`) n'ont pas été écrits, faute de temps : le croisement va dans un seul sens.
+- Ordre réel des commits : la feuille à l'aveugle de Saadblkk a été versionnée **avant** l'empreinte des labels de lamii21, puis le fichier de labels lui-même. L'empreinte ne prouve donc pas que les labels d'auteur précèdent la feuille à l'aveugle ; lamii21 déclare ne pas l'avoir ouverte. L'outil vérifie seulement que le fichier publié correspond à l'empreinte versionnée.
+- Les désaccords **n'ont pas été arbitrés** (pas de `labels/final.csv`) : le pipeline est comparé à chaque annotateur séparément, et `make eval` ne contient aucune mesure sur ces dossiers.
+
+| Comparaison | Dossiers | Décision | κ décision | Routage | κ routage | Citations identiques | Jaccard citations |
+|---|---|---|---|---|---|---|---|
+| auteur / aveugle | 8 | 12,5 % | -0,12 | 12,5 % | -0,22 | 25,0 % | 0,31 |
+| pipeline / author-lamii21 | 8 | 12,5 % | -0,08 | 25,0 % | -0,20 | 25,0 % | 0,38 |
+| pipeline / blind-Saadblkk | 8 | 75,0 % | 0,47 | 75,0 % | 0,38 | 62,5 % | 0,69 |
+
+| Dossier | author-lamii21 | blind-Saadblkk | pipeline |
+|---|---|---|---|
+| `CLM-HL-L01` | not_covered / automatic / C-01 | covered / automatic / C-05 | covered / automatic / C-01 C-05 |
+| `CLM-HL-L02` | undetermined / human_review / C-04 | covered / automatic / C-01 C-05 | covered / automatic / C-01 C-05 |
+| `CLM-HL-L03` | undetermined / human_review / C-05 | covered / automatic / C-01 C-05 | covered / automatic / C-01 C-05 |
+| `CLM-HL-L04` | undetermined / human_review / C-04 | covered / automatic / C-01 C-05 | covered / automatic / C-01 C-05 |
+| `CLM-HL-L05` | not_covered / automatic / C-03 | undetermined / human_review / C-03 | undetermined / human_review / C-03 |
+| `CLM-HL-L06` | undetermined / human_review / C-04 | undetermined / fraud_review / C-04 | covered / automatic / C-01 C-05 |
+| `CLM-HL-L07` | undetermined / human_review / C-04 | not_covered / automatic / C-02 | undetermined / human_review / C-04 |
+| `CLM-HL-L08` | undetermined / human_review / C-04 | covered / automatic / C-01 C-05 | covered / automatic / C-01 C-05 |
+
+Lecture :
+
+- L'accord entre les deux annotateurs est très faible (κ décision -0,12, κ routage -0,22 : pas mieux que le hasard). Le désaccord porte surtout sur une question : un doute faible (police récente, déclaration tardive, écart de montant, franchise supérieure au devis) justifie-t-il une revue humaine ? lamii21 envoie ces dossiers en revue ; Saadblkk applique la lettre des clauses : couvert, sauf contradiction matérielle (C-04) ou pièce manquante (C-03).
+- Le pipeline applique les mêmes règles de priorité que la lecture de Saadblkk : il est d'accord avec lui sur 75,0 % des décisions, avec lamii21 sur 12,5 %.
+- Décision automatique du pipeline rejetée par les deux annotateurs : `CLM-HL-L06` (photo de l'avant pour un choc déclaré à l'arrière). Le côté photographié n'est pas déclaré dans le dossier et le système ne le déduit jamais du nom du fichier ; le devis porte sur la zone déclarée. Aucun signal ne se déclenche (D-15) : c'est un vrai manque.
+- Avec 8 dossiers d'un seul auteur et un accord négatif, ces labels ne peuvent pas servir de vérité terrain sans arbitrage. Ils montrent deux lectures du contrat, pas une performance. Aucune règle ni aucun seuil n'a été modifié à la suite de cette mesure.
+
 ### 5.5 Limite assumée : le test actuel a été vu, nouveau test au gel du code
 
 Le split test actuel a été examiné pendant la construction du banc, et l'agent document a été réécrit en connaissant l'existence de ses gabarits (sans ouvrir les dossiers en échec, D-14). Les chiffres de test ci-dessus sont donc optimistes.
