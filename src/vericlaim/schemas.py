@@ -85,6 +85,10 @@ class Attachment(_Strict):
     kind: Literal["image", "document", "audio", "unknown"]
     path: Path
     ref: str = Field(description="Path as written in the claim file, used in source_ref.")
+    view: Literal["front", "rear", "side"] | None = Field(
+        default=None,
+        description="Optional view of a photo as declared by the claimant or a claims app; never inferred.",
+    )
 
     @property
     def exists(self) -> bool:
