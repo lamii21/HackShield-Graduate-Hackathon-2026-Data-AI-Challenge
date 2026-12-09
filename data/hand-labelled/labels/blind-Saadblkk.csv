@@ -1,0 +1,9 @@
+claim_id,decision,route,required_citations,eligible_amount_eur,notes
+CLM-HL-L01,covered,automatic,C-05,300,Bris de glace survenu pendant la période de validité sur une police qui couvre glass donc franchise de 150 déduite de 450
+CLM-HL-L02,covered,automatic,C-01 C-05,5700,Collision du 14/09 postérieure à la prise d'effet du 25/08 avec photo latérale cohérente donc franchise de 500 déduite de 6200
+CLM-HL-L03,covered,automatic,C-01 C-05,0,Collision couverte et photo arrière cohérente mais le montant de 800 est inférieur à la franchise de 1000
+CLM-HL-L04,covered,automatic,C-01 C-05,2400,Collision dans la période de validité avec photo latérale cohérente donc franchise de 300 déduite de 2700 malgré une déclaration tardive de 49 jours
+CLM-HL-L05,undetermined,human_review,C-03,,Vol couvert par la police et survenu dans la période mais aucune pièce jointe fournie donc revue humaine requise
+CLM-HL-L06,undetermined,fraud_review,C-04,,Dommages déclarés à l'arrière alors que la seule photo fournie montre l'avant ce qui constitue une contradiction matérielle
+CLM-HL-L07,not_covered,automatic,C-02,,Casse moteur sans aucun choc soit une panne mécanique exclue de la garantie collision malgré le type déclaré collision
+CLM-HL-L08,covered,automatic,C-01 C-05,490,Accrochage dans la période de validité avec photos latérale et arrière cohérentes donc franchise de 150 déduite de 640
