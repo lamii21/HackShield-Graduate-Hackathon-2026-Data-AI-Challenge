@@ -1,0 +1,383 @@
+{
+  "claim_id": "CLM-GEN-TEST-0158",
+  "run_id": "c4ff26377786",
+  "started_at": "2026-12-09T13:52:32.550548Z",
+  "config": {
+    "version": "0.1.0",
+    "image_backend": "heuristic",
+    "retrieval": "bm25",
+    "fraud_method": "noisy-or-v1",
+    "fraud_thresholds": {
+      "low_max": 0.3,
+      "high_min": 0.6
+    },
+    "amount_mismatch_ratio": 1.5,
+    "new_policy_days": 180,
+    "late_report_days": 30,
+    "min_key_evidence_confidence": 0.6,
+    "seed": 42
+  },
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "ok",
+      "duration_ms": 1.32,
+      "input_refs": [
+        "claims.json",
+        "files/CLM-GEN-TEST-0158/photo-front.svg",
+        "files/CLM-GEN-TEST-0158/photo-rear.svg",
+        "files/CLM-GEN-TEST-0158/photo-side.svg",
+        "files/CLM-GEN-TEST-0158/repair-estimate.pdf"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    },
+    {
+      "stage": "form_agent",
+      "status": "ok",
+      "duration_ms": 0.34,
+      "input_refs": [
+        "claims.json",
+        "policy:POL-GEN-TEST-0158"
+      ],
+      "output_refs": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-form-declared-at",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "rules-v1",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "document_agent",
+      "status": "ok",
+      "duration_ms": 3.78,
+      "input_refs": [
+        "files/CLM-GEN-TEST-0158/repair-estimate.pdf"
+      ],
+      "output_refs": [
+        "ev-pdf-repair-estimate-amount",
+        "ev-pdf-repair-estimate-date",
+        "ev-pdf-repair-estimate-zone"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "rules-v2",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "image_agent",
+      "status": "ok",
+      "duration_ms": 99.17,
+      "input_refs": [
+        "files/CLM-GEN-TEST-0158/photo-front.svg",
+        "files/CLM-GEN-TEST-0158/photo-rear.svg",
+        "files/CLM-GEN-TEST-0158/photo-side.svg",
+        "history:image-index"
+      ],
+      "output_refs": [
+        "ev-image-photo-front",
+        "ev-image-photo-rear",
+        "ev-image-photo-side"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "heuristic-colour-v1",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "evidence_store",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "input_refs": [],
+      "output_refs": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-form-declared-at",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period",
+        "ev-pdf-repair-estimate-amount",
+        "ev-pdf-repair-estimate-date",
+        "ev-pdf-repair-estimate-zone",
+        "ev-image-photo-front",
+        "ev-image-photo-rear",
+        "ev-image-photo-side"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    },
+    {
+      "stage": "fraud_aggregator",
+      "status": "ok",
+      "duration_ms": 0.11,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "score": 0.0,
+        "method": "noisy-or-v1",
+        "signals": []
+      }
+    },
+    {
+      "stage": "consistency_auditor",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "status": "consistent",
+        "issues": []
+      }
+    },
+    {
+      "stage": "contract_reasoner",
+      "status": "ok",
+      "duration_ms": 0.4,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "hits": [
+          {
+            "tag": "collision",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 4.6311
+          },
+          {
+            "tag": "exclusion",
+            "clause_id": "C-02",
+            "rank": 1,
+            "score": 5.0251
+          },
+          {
+            "tag": "evidence",
+            "clause_id": "C-03",
+            "rank": 1,
+            "score": 4.6185
+          },
+          {
+            "tag": "fraud",
+            "clause_id": "C-04",
+            "rank": 1,
+            "score": 2.9147
+          },
+          {
+            "tag": "deductible",
+            "clause_id": "C-05",
+            "rank": 1,
+            "score": 5.5149
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 0.469
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-02",
+            "rank": 2,
+            "score": 0.4195
+          }
+        ]
+      }
+    },
+    {
+      "stage": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.11,
+      "input_refs": [
+        "evidence_store",
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "output_refs": [
+        "C-01",
+        "C-05",
+        "ev-form-incident-type",
+        "ev-image-photo-front",
+        "ev-pdf-repair-estimate-amount",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "rule": "R7-covered",
+        "decision": "covered",
+        "route": "automatic"
+      }
+    },
+    {
+      "stage": "routing",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "route_before": "automatic",
+        "route": "automatic",
+        "state": "ok"
+      }
+    },
+    {
+      "stage": "letter_writer",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    }
+  ],
+  "decision": {
+    "claim_id": "CLM-GEN-TEST-0158",
+    "decision": "covered",
+    "route": "automatic",
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "eligible_amount_eur": 660.0,
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "confidence": 0.75,
+    "needs_human_review": false,
+    "explanation": "Le sinistre collision est couvert par la garantie collision_damage, dans la periode de la police (2025-08-09 - 2026-08-08) ; dommage observe de gravite minor. Montant eligible : devis de 810 EUR moins la franchise de 150 EUR = 660 EUR.",
+    "statements": [
+      {
+        "text": "Le sinistre collision est couvert par la garantie collision_damage, dans la periode de la police (2025-08-09 - 2026-08-08) ; dommage observe de gravite minor.",
+        "citations": [
+          "ev-form-incident-type",
+          "ev-policy-coverage",
+          "ev-image-photo-front",
+          "ev-policy-period",
+          "C-01"
+        ]
+      },
+      {
+        "text": "Montant eligible : devis de 810 EUR moins la franchise de 150 EUR = 660 EUR.",
+        "citations": [
+          "ev-pdf-repair-estimate-amount",
+          "ev-policy-deductible",
+          "C-05"
+        ]
+      }
+    ],
+    "errors": [],
+    "letter": "Objet : votre dossier CLM-GEN-TEST-0158\n\nMadame, Monsieur,\n\nApres examen, votre sinistre est pris en charge. Le montant eligible est de 660 EUR, franchise deduite.\n\nMotif : Le sinistre collision est couvert par la garantie collision_damage, dans la periode de la police (2025-08-09 - 2026-08-08) ; dommage observe de gravite minor. Montant eligible : devis de 810 EUR moins la franchise de 150 EUR = 660 EUR.\n\nReferences : C-01, C-05, ev-form-incident-type, ev-image-photo-front, ev-pdf-repair-estimate-amount, ev-policy-coverage, ev-policy-deductible, ev-policy-period\n\nCordialement,\nService sinistres (projet de lettre)",
+    "state": "ok",
+    "rule": "R7-covered",
+    "citation_report": {
+      "checks": [
+        {
+          "statement_index": 0,
+          "citation": "ev-form-incident-type",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "ev-policy-coverage",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "ev-image-photo-front",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "ev-policy-period",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "C-01",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 1,
+          "citation": "ev-pdf-repair-estimate-amount",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 1,
+          "citation": "ev-policy-deductible",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 1,
+          "citation": "C-05",
+          "level_failed": null,
+          "message": ""
+        }
+      ],
+      "attempts": 1,
+      "rejected_attempts": 0
+    },
+    "review": null
+  },
+  "total_ms": 103.1
+}

@@ -1,0 +1,81 @@
+{
+  "claim_id": "CLM-GEN-TEST-0001",
+  "run_id": "ad6b0222d68e",
+  "started_at": "2026-12-09T13:52:31.985735Z",
+  "config": {
+    "version": "0.1.0",
+    "image_backend": "heuristic",
+    "retrieval": "bm25",
+    "fraud_method": "noisy-or-v1",
+    "fraud_thresholds": {
+      "low_max": 0.3,
+      "high_min": 0.6
+    },
+    "amount_mismatch_ratio": 1.5,
+    "new_policy_days": 180,
+    "late_report_days": 30,
+    "min_key_evidence_confidence": 0.6,
+    "seed": 42
+  },
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "error",
+      "duration_ms": 0.77,
+      "input_refs": [
+        "claims.json"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [
+        {
+          "stage": "intake",
+          "state": "invalid_input",
+          "message": "Claim does not match the expected structure: Input should be a valid date or datetime, invalid character in year at incident/date",
+          "source_ref": "claims.json"
+        }
+      ],
+      "details": {}
+    },
+    {
+      "stage": "letter_writer",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    }
+  ],
+  "decision": {
+    "claim_id": "CLM-GEN-TEST-0001",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "eligible_amount_eur": null,
+    "citations": [],
+    "confidence": 0.0,
+    "needs_human_review": true,
+    "explanation": "Dossier invalide ou inexploitable : revue humaine. Claim does not match the expected structure: Input should be a valid date or datetime, invalid character in year at incident/date",
+    "statements": [],
+    "errors": [
+      {
+        "stage": "intake",
+        "state": "invalid_input",
+        "message": "Claim does not match the expected structure: Input should be a valid date or datetime, invalid character in year at incident/date",
+        "source_ref": "claims.json"
+      }
+    ],
+    "letter": "Objet : votre dossier CLM-GEN-TEST-0001\n\nMadame, Monsieur,\n\nVotre dossier est en cours d'examen par un gestionnaire. Nous reviendrons vers vous rapidement ; merci de nous transmettre les pieces manquantes si besoin.\n\nCordialement,\nService sinistres (projet de lettre)",
+    "state": "invalid_input",
+    "rule": "R0-invalid-input",
+    "citation_report": null,
+    "review": null
+  },
+  "total_ms": 0.91
+}

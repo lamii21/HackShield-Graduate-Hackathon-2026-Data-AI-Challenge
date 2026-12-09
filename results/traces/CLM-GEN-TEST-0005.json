@@ -1,0 +1,359 @@
+{
+  "claim_id": "CLM-GEN-TEST-0005",
+  "run_id": "2682cc4d8132",
+  "started_at": "2026-12-09T13:52:32.099584Z",
+  "config": {
+    "version": "0.1.0",
+    "image_backend": "heuristic",
+    "retrieval": "bm25",
+    "fraud_method": "noisy-or-v1",
+    "fraud_thresholds": {
+      "low_max": 0.3,
+      "high_min": 0.6
+    },
+    "amount_mismatch_ratio": 1.5,
+    "new_policy_days": 180,
+    "late_report_days": 30,
+    "min_key_evidence_confidence": 0.6,
+    "seed": 42
+  },
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "ok",
+      "duration_ms": 0.54,
+      "input_refs": [
+        "claims.json",
+        "files/CLM-GEN-TEST-0005/photo-front.svg",
+        "files/CLM-GEN-TEST-0005/repair-estimate.txt"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    },
+    {
+      "stage": "form_agent",
+      "status": "ok",
+      "duration_ms": 0.16,
+      "input_refs": [
+        "claims.json",
+        "policy:POL-GEN-TEST-0005"
+      ],
+      "output_refs": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-form-declared-at",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "rules-v1",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "document_agent",
+      "status": "ok",
+      "duration_ms": 0.67,
+      "input_refs": [
+        "files/CLM-GEN-TEST-0005/repair-estimate.txt"
+      ],
+      "output_refs": [
+        "ev-pdf-repair-estimate-amount",
+        "ev-pdf-repair-estimate-date"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "rules-v2",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "image_agent",
+      "status": "ok",
+      "duration_ms": 31.69,
+      "input_refs": [
+        "files/CLM-GEN-TEST-0005/photo-front.svg",
+        "history:image-index"
+      ],
+      "output_refs": [
+        "ev-image-photo-front"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "heuristic-colour-v1",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "evidence_store",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "input_refs": [],
+      "output_refs": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-form-declared-at",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period",
+        "ev-pdf-repair-estimate-amount",
+        "ev-pdf-repair-estimate-date",
+        "ev-image-photo-front"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    },
+    {
+      "stage": "fraud_aggregator",
+      "status": "ok",
+      "duration_ms": 0.08,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "score": 0.2775,
+        "method": "noisy-or-v1",
+        "signals": [
+          {
+            "code": "severity_mismatch",
+            "weight": 0.15,
+            "contribution": 0.1275,
+            "material": false,
+            "reason": "Gravite declaree 'severe', gravite observee 'none'.",
+            "evidence_ids": [
+              "ev-form-description",
+              "ev-image-photo-front"
+            ]
+          },
+          {
+            "code": "declared_damage_not_visible",
+            "weight": 0.15,
+            "contribution": 0.1275,
+            "material": false,
+            "reason": "Collision declaree mais aucun dommage visible sur les images fournies.",
+            "evidence_ids": [
+              "ev-form-incident-type",
+              "ev-image-photo-front"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "consistency_auditor",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "status": "ambiguous",
+        "issues": [
+          {
+            "code": "severity_mismatch",
+            "severity": "minor",
+            "description": "Gravite declaree 'severe', gravite observee 'none'.",
+            "evidence_ids": [
+              "ev-form-description",
+              "ev-image-photo-front"
+            ]
+          },
+          {
+            "code": "declared_damage_not_visible",
+            "severity": "minor",
+            "description": "Collision declaree mais aucun dommage visible sur les images fournies.",
+            "evidence_ids": [
+              "ev-form-incident-type",
+              "ev-image-photo-front"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "contract_reasoner",
+      "status": "ok",
+      "duration_ms": 0.42,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "hits": [
+          {
+            "tag": "collision",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 4.6311
+          },
+          {
+            "tag": "exclusion",
+            "clause_id": "C-02",
+            "rank": 1,
+            "score": 5.0251
+          },
+          {
+            "tag": "evidence",
+            "clause_id": "C-03",
+            "rank": 1,
+            "score": 4.6185
+          },
+          {
+            "tag": "fraud",
+            "clause_id": "C-04",
+            "rank": 1,
+            "score": 2.9147
+          },
+          {
+            "tag": "deductible",
+            "clause_id": "C-05",
+            "rank": 1,
+            "score": 5.5149
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 1.9817
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-04",
+            "rank": 2,
+            "score": 1.0474
+          }
+        ]
+      }
+    },
+    {
+      "stage": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.07,
+      "input_refs": [
+        "evidence_store",
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "output_refs": [
+        "C-04",
+        "ev-form-incident-type"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "rule": "R6-human-review",
+        "decision": "undetermined",
+        "route": "human_review"
+      }
+    },
+    {
+      "stage": "routing",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "route_before": "human_review",
+        "route": "human_review",
+        "state": "needs_human_review"
+      }
+    },
+    {
+      "stage": "letter_writer",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    }
+  ],
+  "decision": {
+    "claim_id": "CLM-GEN-TEST-0005",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.2775,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch: Gravite declaree 'severe', gravite observee 'none'.",
+      "declared_damage_not_visible: Collision declaree mais aucun dommage visible sur les images fournies."
+    ],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "confidence": 0.6,
+    "needs_human_review": true,
+    "explanation": "Dossier collision ambigu (statut ambiguous, risque low) : revue humaine.",
+    "statements": [
+      {
+        "text": "Dossier collision ambigu (statut ambiguous, risque low) : revue humaine.",
+        "citations": [
+          "ev-form-incident-type",
+          "C-04"
+        ]
+      }
+    ],
+    "errors": [],
+    "letter": "Objet : votre dossier CLM-GEN-TEST-0005\n\nMadame, Monsieur,\n\nVotre dossier est en cours d'examen par un gestionnaire. Nous reviendrons vers vous rapidement.\n\nCordialement,\nService sinistres (projet de lettre)",
+    "state": "needs_human_review",
+    "rule": "R6-human-review",
+    "citation_report": {
+      "checks": [
+        {
+          "statement_index": 0,
+          "citation": "ev-form-incident-type",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "C-04",
+          "level_failed": null,
+          "message": ""
+        }
+      ],
+      "attempts": 1,
+      "rejected_attempts": 0
+    },
+    "review": null
+  },
+  "total_ms": 34.07
+}
