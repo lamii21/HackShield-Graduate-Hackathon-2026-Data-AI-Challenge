@@ -1,0 +1,405 @@
+{
+  "base_claim": "CLM-SYN-001",
+  "backend_requested": "onnx",
+  "backend_used": "yolo-vehide-onnx",
+  "fell_back_to_heuristic": false,
+  "n": 20,
+  "damaged_in_truth": 20,
+  "damage_found_on_damaged": 18,
+  "routes": {
+    "automatic": 11,
+    "human_review": 9,
+    "fraud_review": 0
+  },
+  "note": "Demonstration on 20 VehiDE test images, not a measurement (see vehide_metrics.json).",
+  "cases": [
+    {
+      "claim_id": "CLM-REAL-01",
+      "image": "02012020_135457image672565_1cb67f.jpg",
+      "truth_boxes": 2,
+      "truth_classes": [
+        "mop_lom",
+        "vo_kinh"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 2,
+      "detected_classes": [
+        "mop_lom",
+        "rach"
+      ],
+      "decision": "covered",
+      "route": "automatic",
+      "rule": "R7-covered",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-02",
+      "image": "02012020_142514image528320_12a4d8.jpg",
+      "truth_boxes": 1,
+      "truth_classes": [
+        "mop_lom"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 2,
+      "detected_classes": [
+        "mop_lom",
+        "tray_son"
+      ],
+      "decision": "covered",
+      "route": "automatic",
+      "rule": "R7-covered",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-03",
+      "image": "02012020_160544image101053_4d7313.jpg",
+      "truth_boxes": 1,
+      "truth_classes": [
+        "tray_son"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 2,
+      "detected_classes": [
+        "rach"
+      ],
+      "decision": "undetermined",
+      "route": "human_review",
+      "rule": "R6-human-review",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-04",
+      "image": "02022020_093105image439020_0a0129.jpg",
+      "truth_boxes": 1,
+      "truth_classes": [
+        "mat_bo_phan"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 1,
+      "detected_classes": [
+        "mat_bo_phan"
+      ],
+      "decision": "covered",
+      "route": "automatic",
+      "rule": "R7-covered",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-05",
+      "image": "06012020_082727image935223_cd78dd.jpg",
+      "truth_boxes": 1,
+      "truth_classes": [
+        "tray_son"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 1,
+      "detected_classes": [
+        "tray_son"
+      ],
+      "decision": "covered",
+      "route": "automatic",
+      "rule": "R7-covered",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-06",
+      "image": "06012020_093948image294163_6a87cb.jpg",
+      "truth_boxes": 2,
+      "truth_classes": [
+        "be_den",
+        "mop_lom"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 2,
+      "detected_classes": [
+        "be_den",
+        "mop_lom"
+      ],
+      "decision": "undetermined",
+      "route": "human_review",
+      "rule": "R6-human-review",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-07",
+      "image": "06012020_104210image889351_5062cc.jpg",
+      "truth_boxes": 4,
+      "truth_classes": [
+        "mop_lom",
+        "rach",
+        "vo_kinh"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 2,
+      "detected_classes": [
+        "mop_lom",
+        "vo_kinh"
+      ],
+      "decision": "covered",
+      "route": "automatic",
+      "rule": "R7-covered",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-08",
+      "image": "06012020_120407image955810_4e9993.jpg",
+      "truth_boxes": 2,
+      "truth_classes": [
+        "mat_bo_phan",
+        "mop_lom"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 1,
+      "detected_classes": [
+        "mat_bo_phan"
+      ],
+      "decision": "covered",
+      "route": "automatic",
+      "rule": "R7-covered",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-09",
+      "image": "06012020_150010image838245_2ebdd8.jpg",
+      "truth_boxes": 1,
+      "truth_classes": [
+        "vo_kinh"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 1,
+      "detected_classes": [
+        "vo_kinh"
+      ],
+      "decision": "covered",
+      "route": "automatic",
+      "rule": "R7-covered",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-10",
+      "image": "09012020_112547image16260_a49b0c.jpg",
+      "truth_boxes": 5,
+      "truth_classes": [
+        "mop_lom",
+        "rach",
+        "tray_son"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 4,
+      "detected_classes": [
+        "rach",
+        "tray_son"
+      ],
+      "decision": "covered",
+      "route": "automatic",
+      "rule": "R7-covered",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-11",
+      "image": "09012020_133013image159307_dacdee.jpg",
+      "truth_boxes": 1,
+      "truth_classes": [
+        "tray_son"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 2,
+      "detected_classes": [
+        "mop_lom",
+        "tray_son"
+      ],
+      "decision": "undetermined",
+      "route": "human_review",
+      "rule": "R6-human-review",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-12",
+      "image": "10012020_095325image522131_894b56.jpg",
+      "truth_boxes": 1,
+      "truth_classes": [
+        "tray_son"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 2,
+      "detected_classes": [
+        "tray_son"
+      ],
+      "decision": "covered",
+      "route": "automatic",
+      "rule": "R7-covered",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-13",
+      "image": "10102020_090018image195907_5f2e96.jpg",
+      "truth_boxes": 3,
+      "truth_classes": [
+        "mop_lom",
+        "thung"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 2,
+      "detected_classes": [
+        "mop_lom",
+        "thung"
+      ],
+      "decision": "undetermined",
+      "route": "human_review",
+      "rule": "R6-human-review",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-14",
+      "image": "13012020_151447image839349_3eca31.jpg",
+      "truth_boxes": 2,
+      "truth_classes": [
+        "rach",
+        "tray_son"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 1,
+      "detected_classes": [
+        "tray_son"
+      ],
+      "decision": "undetermined",
+      "route": "human_review",
+      "rule": "R6-human-review",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-15",
+      "image": "14012020_084021image323676_d984f3.jpg",
+      "truth_boxes": 11,
+      "truth_classes": [
+        "be_den",
+        "mat_bo_phan",
+        "mop_lom",
+        "rach",
+        "thung",
+        "tray_son"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 3,
+      "detected_classes": [
+        "mat_bo_phan",
+        "rach",
+        "tray_son"
+      ],
+      "decision": "undetermined",
+      "route": "human_review",
+      "rule": "R6-human-review",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-16",
+      "image": "21102020_133447image708774_627b19.jpg",
+      "truth_boxes": 1,
+      "truth_classes": [
+        "vo_kinh"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 2,
+      "detected_classes": [
+        "vo_kinh"
+      ],
+      "decision": "covered",
+      "route": "automatic",
+      "rule": "R7-covered",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-17",
+      "image": "30012020_103844image216270_21ed91.jpg",
+      "truth_boxes": 7,
+      "truth_classes": [
+        "be_den",
+        "rach",
+        "tray_son"
+      ],
+      "damage_detected": true,
+      "severity": "severe",
+      "detections": 5,
+      "detected_classes": [
+        "be_den",
+        "mop_lom",
+        "rach",
+        "tray_son"
+      ],
+      "decision": "covered",
+      "route": "automatic",
+      "rule": "R7-covered",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-18",
+      "image": "31012020_101103image986020_765a2b.jpg",
+      "truth_boxes": 3,
+      "truth_classes": [
+        "be_den",
+        "mop_lom"
+      ],
+      "damage_detected": false,
+      "severity": "none",
+      "detections": 0,
+      "detected_classes": [],
+      "decision": "undetermined",
+      "route": "human_review",
+      "rule": "R6-human-review",
+      "fraud_signals": [
+        "declared_damage_not_visible"
+      ]
+    },
+    {
+      "claim_id": "CLM-REAL-19",
+      "image": "Thumbnailz2113674790598_9985d9a38c99b7d9af2a4ea2f62b1107_296d45.jpg",
+      "truth_boxes": 1,
+      "truth_classes": [
+        "mat_bo_phan"
+      ],
+      "damage_detected": null,
+      "severity": null,
+      "detections": 0,
+      "detected_classes": [],
+      "decision": "undetermined",
+      "route": "human_review",
+      "rule": "R4-missing-evidence",
+      "fraud_signals": []
+    },
+    {
+      "claim_id": "CLM-REAL-20",
+      "image": "z2125104294941_395d20d65072f466332a37cc9390365a_57f689.jpg",
+      "truth_boxes": 5,
+      "truth_classes": [
+        "mop_lom",
+        "thung"
+      ],
+      "damage_detected": true,
+      "severity": "minor",
+      "detections": 1,
+      "detected_classes": [
+        "thung"
+      ],
+      "decision": "undetermined",
+      "route": "human_review",
+      "rule": "R6-human-review",
+      "fraud_signals": []
+    }
+  ]
+}

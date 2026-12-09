@@ -1,0 +1,234 @@
+{
+  "source": {
+    "kaggle": "hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection",
+    "license": "Apache-2.0"
+  },
+  "annotation_files": {
+    "train": "0Train_via_annos.json",
+    "test": "0Val_via_annos.json"
+  },
+  "split_policy": "official val = test (held out); val = 10% of official train, seed 42; train/val images byte-identical to a test image removed",
+  "classes": [
+    "be_den",
+    "mat_bo_phan",
+    "mop_lom",
+    "rach",
+    "thung",
+    "tray_son",
+    "vo_kinh"
+  ],
+  "official_distribution": {
+    "train": {
+      "images": 11621,
+      "images_without_boxes": 0,
+      "boxes": 30046,
+      "boxes_per_image_mean": 2.59,
+      "boxes_per_image_max": 20,
+      "boxes_per_class": {
+        "be_den": 2324,
+        "mat_bo_phan": 2370,
+        "mop_lom": 4709,
+        "rach": 4546,
+        "thung": 2006,
+        "tray_son": 12267,
+        "vo_kinh": 1824
+      },
+      "images_per_class": {
+        "be_den": 1990,
+        "mat_bo_phan": 2081,
+        "mop_lom": 3676,
+        "rach": 3190,
+        "thung": 1570,
+        "tray_son": 5804,
+        "vo_kinh": 1753
+      }
+    },
+    "val": {
+      "images": 2324,
+      "images_without_boxes": 0,
+      "boxes": 6035,
+      "boxes_per_image_mean": 2.6,
+      "boxes_per_image_max": 20,
+      "boxes_per_class": {
+        "be_den": 458,
+        "mat_bo_phan": 448,
+        "mop_lom": 972,
+        "rach": 963,
+        "thung": 417,
+        "tray_son": 2380,
+        "vo_kinh": 397
+      },
+      "images_per_class": {
+        "be_den": 406,
+        "mat_bo_phan": 402,
+        "mop_lom": 750,
+        "rach": 659,
+        "thung": 318,
+        "tray_son": 1142,
+        "vo_kinh": 380
+      }
+    }
+  },
+  "regions_skipped": {
+    "official_train": 0,
+    "official_val": 0
+  },
+  "filenames_in_both_official_splits": 0,
+  "exif": {
+    "rotated_annotated_images": 0,
+    "box_fit_votes": {},
+    "frame": "stored"
+  },
+  "unreadable_images": {
+    "count": 16,
+    "policy": "skipped and listed; truncated images are never loaded partially",
+    "files": [
+      {
+        "split": "train",
+        "source": "image/image/28042020_081842image605326.jpg",
+        "reason": "OSError: image file is truncated (0 bytes not processed)"
+      },
+      {
+        "split": "train",
+        "source": "image/image/04052020_152107image748519.jpg",
+        "reason": "OSError: image file is truncated (0 bytes not processed)"
+      },
+      {
+        "split": "train",
+        "source": "image/image/04052020_152101image628633.jpg",
+        "reason": "OSError: broken data stream when reading image file"
+      },
+      {
+        "split": "train",
+        "source": "image/image/02012020_082351image833616.jpg",
+        "reason": "OSError: image file is truncated (21 bytes not processed)"
+      },
+      {
+        "split": "train",
+        "source": "image/image/13032020_144737image20659.jpg",
+        "reason": "OSError: image file is truncated (0 bytes not processed)"
+      },
+      {
+        "split": "train",
+        "source": "image/image/13032020_144756image760735.jpg",
+        "reason": "OSError: broken data stream when reading image file"
+      },
+      {
+        "split": "train",
+        "source": "image/image/13032020_144753image617184.jpg",
+        "reason": "OSError: broken data stream when reading image file"
+      },
+      {
+        "split": "train",
+        "source": "image/image/24032020_140444image375775.jpg",
+        "reason": "OSError: broken data stream when reading image file"
+      },
+      {
+        "split": "train",
+        "source": "image/image/13032020_144759image376956.jpg",
+        "reason": "OSError: broken data stream when reading image file"
+      },
+      {
+        "split": "train",
+        "source": "image/image/24032020_091653image573732.jpg",
+        "reason": "OSError: broken data stream when reading image file"
+      },
+      {
+        "split": "train",
+        "source": "image/image/04052020_152057image59498.jpg",
+        "reason": "OSError: broken data stream when reading image file"
+      },
+      {
+        "split": "train",
+        "source": "image/image/13032020_144742image419520.jpg",
+        "reason": "OSError: broken data stream when reading image file"
+      },
+      {
+        "split": "val",
+        "source": "image/image/25032020_091214image992948.jpg",
+        "reason": "OSError: broken data stream when reading image file"
+      },
+      {
+        "split": "val",
+        "source": "image/image/25032020_091232image529852.jpg",
+        "reason": "OSError: broken data stream when reading image file"
+      },
+      {
+        "split": "test",
+        "source": "validation/validation/24032020_094730image64439.jpg",
+        "reason": "OSError: image file is truncated (0 bytes not processed)"
+      },
+      {
+        "split": "test",
+        "source": "validation/validation/24032020_140438image435324.jpg",
+        "reason": "OSError: image file is truncated (83 bytes not processed)"
+      }
+    ]
+  },
+  "preprocessing": "downscaled to at most 1024 px per side, re-encoded JPEG q92, no EXIF tag",
+  "splits": {
+    "train": {
+      "images": 10442,
+      "images_missing": 0,
+      "images_unreadable": 12,
+      "images_removed_as_test_duplicates": 5,
+      "images_without_boxes": 0,
+      "images_exif_rotated": 0,
+      "images_exif_any_orientation": 6,
+      "boxes": 27083,
+      "boxes_clipped": 1171,
+      "boxes_degenerate": 2,
+      "per_class": {
+        "be_den": 2086,
+        "mat_bo_phan": 2134,
+        "mop_lom": 4232,
+        "rach": 4128,
+        "thung": 1799,
+        "tray_son": 11057,
+        "vo_kinh": 1647
+      }
+    },
+    "val": {
+      "images": 1160,
+      "images_missing": 0,
+      "images_unreadable": 2,
+      "images_removed_as_test_duplicates": 0,
+      "images_without_boxes": 0,
+      "images_exif_rotated": 0,
+      "images_exif_any_orientation": 1,
+      "boxes": 2925,
+      "boxes_clipped": 120,
+      "boxes_degenerate": 0,
+      "per_class": {
+        "be_den": 236,
+        "mat_bo_phan": 236,
+        "mop_lom": 476,
+        "rach": 412,
+        "thung": 202,
+        "tray_son": 1197,
+        "vo_kinh": 166
+      }
+    },
+    "test": {
+      "images": 2322,
+      "images_missing": 0,
+      "images_unreadable": 2,
+      "images_removed_as_test_duplicates": 0,
+      "images_without_boxes": 0,
+      "images_exif_rotated": 0,
+      "images_exif_any_orientation": 0,
+      "boxes": 6030,
+      "boxes_clipped": 296,
+      "boxes_degenerate": 0,
+      "per_class": {
+        "be_den": 458,
+        "mat_bo_phan": 448,
+        "mop_lom": 971,
+        "rach": 963,
+        "thung": 416,
+        "tray_son": 2378,
+        "vo_kinh": 396
+      }
+    }
+  }
+}
