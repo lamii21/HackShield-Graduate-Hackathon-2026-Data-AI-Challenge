@@ -136,3 +136,15 @@ Ordre de priorité : police absente → exclusion / garantie absente (C-02) → 
 - **Preuve** : `tests/test_zone_consistency.py`.
 - **Auteur** : lamii21.
 
+
+## D-16 · Split test final tiré au gel du code
+- **Contexte** : le split test actuel a été examiné pendant la construction du banc (D-10, D-14, analyse d'erreurs) ; ses chiffres sont optimistes. Une mesure honnête demande un split jamais vu, évalué sur du code qui ne bouge plus.
+- **Décision** : `make freeze SEED=<nouvelle graine>` (`src/vericlaim/eval/freeze.py`) tire une seule fois un split `final` de 300 dossiers, évalue le code gelé et écrit `results/metrics-final.json`, `results/eval/final-*.json` et `results/error_examples-final.md`. La commande refuse de s'exécuter :
+  - avant `config.FREEZE_NOT_BEFORE` (jeudi 10 décembre, 14:00, heure marocaine) ;
+  - tant que les deux perturbations de devis réservées (`src/vericlaim/eval/freeze_slots.py`) ne sont pas écrites ;
+  - avec la graine de dev ou de test ;
+  - si `src/` contient des modifications non commitées ; le commit évalué est enregistré.
+- **Nouvelles perturbations** : deux mises en page de devis écrites par Saadblkk, qui n'a pas travaillé sur l'agent document, sans exécuter le pipeline dessus. Elles sont rendues à partir des vraies valeurs du devis (montant, date, zone), donc les labels ne changent pas. Elles n'apparaissent ni en dev ni dans le test actuel (`tests/test_freeze.py`). Le split final garde aussi les quatre perturbations réservées actuelles, désormais connues de l'équipe : le tableau par perturbation les distingue.
+- **Après le tirage** : aucune règle, aucun seuil ni aucun code ne change ; le résultat est rapporté tel quel, à côté des chiffres du test actuel. Les sections du rapport lisent `metrics-final.json` (valeurs marquées « à compléter après le gel du code » d'ici là).
+- **Vérification** : l'ajout des emplacements ne modifie pas les splits dev et test (empreintes SHA-256 des manifestes identiques).
+- **Auteur** : lamii21 (commande) ; Saadblkk (les deux perturbations).

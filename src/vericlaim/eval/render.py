@@ -8,9 +8,10 @@ Placeholders:
     {{SOURCE:dotted.path|FORMAT}}  a value from a results file or from ``config``;
     {{table:NAME}}                 a Markdown table built from the results (see ``table``).
 
-SOURCE: metrics, tuning, zone, quality, vision, vehide_dataset, config. FORMAT: pct, pct0, dec1,
+SOURCE: metrics, tuning, zone, quality, vision, vehide_dataset, final, config. FORMAT: pct, pct0, dec1,
 dec2, dec3, int, raw (a list renders as backticked items, or "aucun"). VehiDE values (vision,
-vehide_dataset) render as a visible "to be completed" mark until the Kaggle outputs are imported;
+vehide_dataset) and final-split values (final) render as a visible "to be completed" mark until the
+Kaggle outputs are imported or the final split is drawn;
 any other missing value is an error, so a typo in a template can never produce a silent blank.
 
 Usage:
@@ -38,9 +39,14 @@ SOURCES: dict[str, Path] = {
     "quality": config.RESULTS_DIR / "data_quality.json",
     "vision": config.VISION_RESULTS_DIR / "vehide_metrics.json",
     "vehide_dataset": config.VISION_RESULTS_DIR / "vehide_dataset.json",
+    "final": config.RESULTS_DIR / "metrics-final.json",
 }
-PENDING_SOURCES = {"vision", "vehide_dataset"}
 PENDING = "_(à compléter après l'import Kaggle)_"
+PENDING_SOURCES = {
+    "vision": PENDING,
+    "vehide_dataset": PENDING,
+    "final": "_(à compléter après le gel du code)_",
+}
 PLACEHOLDER = re.compile(r"\{\{\s*([a-z_]+):([A-Za-z0-9_.\-]+)(?:\|([a-z0-9]+))?\s*\}\}")
 TEMPLATE_DIRS = {
     config.ROOT / "docs" / "templates": config.ROOT / "docs",
@@ -50,6 +56,10 @@ TEMPLATE_DIRS = {
 
 class RenderError(ValueError):
     """A placeholder points to a value that does not exist."""
+
+
+class Pending(str):
+    """A value whose source file does not exist yet (rendered as a visible mark)."""
 
 
 def _fr(value: float, digits: int) -> str:
@@ -77,12 +87,12 @@ def load_sources() -> dict[str, Any]:
 
 
 def lookup(data: dict[str, Any], source: str, path: str) -> Any:
-    """The value at ``path`` in ``source``; None if a pending VehiDE source is absent."""
+    """The value at ``path`` in ``source``; the pending mark if a pending source is absent."""
     if source not in SOURCES and source != "config":
         raise RenderError(f"unknown source {source!r}")
     if source not in data:
         if source in PENDING_SOURCES:
-            return None
+            return Pending(PENDING_SOURCES[source])
         raise RenderError(f"{SOURCES[source]} is missing: run `make eval` first")
     if source == "config":
         if not hasattr(config, path):
@@ -98,6 +108,8 @@ def lookup(data: dict[str, Any], source: str, path: str) -> Any:
 
 def fmt(value: Any, style: str | None) -> str:
     """Format one value in French."""
+    if isinstance(value, Pending):
+        return str(value)
     if value is None:
         return PENDING
     style = style or "raw"

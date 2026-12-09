@@ -34,6 +34,7 @@ from pathlib import Path
 from typing import Any
 
 from .. import config
+from . import freeze_slots
 
 log = logging.getLogger(__name__)
 
@@ -75,6 +76,15 @@ HELD_OUT_PERTURBATIONS = ("estimate_layout_variant", "estimate_english", "photo_
 SPLITS = {
     "dev": {"n": 200, "seed_offset": 0, "seen_rate": 0.25, "held_out_rate": 0.0},
     "test": {"n": 300, "seed_offset": 1000, "seen_rate": 0.15, "held_out_rate": 0.25},
+    # Final test split, drawn once at code freeze with a new seed (``make freeze``, D-16). Its held-out
+    # pool adds the estimate layouts written by Saadblkk (``freeze_slots``), unseen by the team.
+    "final": {
+        "n": 300,
+        "seed_offset": 0,
+        "seen_rate": 0.15,
+        "held_out_rate": 0.25,
+        "held_out": HELD_OUT_PERTURBATIONS + tuple(freeze_slots.SLOTS),
+    },
 }
 
 # Synthetic image convention: damage is a red marker covering this share of the frame.
@@ -166,7 +176,7 @@ class Estimate:
     date: date
     zone: str
     fmt: str = "txt"  # txt | pdf
-    layout: str = "standard"  # standard | variant | english
+    layout: str = "standard"  # standard | variant | english | a freeze_slots name
     readable: bool = True
 
 
@@ -331,7 +341,7 @@ def sample_case(rng: random.Random, claim_id: str, policy_id: str, scenario: str
 
 
 def _applicable(case: Case, name: str) -> bool:
-    if name in ("corrupt_estimate", "estimate_layout_variant", "estimate_english"):
+    if name in ("corrupt_estimate", "estimate_layout_variant", "estimate_english", *freeze_slots.SLOTS):
         return case.estimate is not None
     if name in ("blank_photos", "photo_jpeg_noisy", "red_vehicle"):
         return bool(case.photos)
@@ -354,6 +364,8 @@ def perturb(rng: random.Random, case: Case, name: str, held_out: bool) -> None:
         case.estimate.layout, case.estimate.fmt = "variant", "txt"
     elif name == "estimate_english":
         case.estimate.layout = "english"
+    elif name in freeze_slots.SLOTS:
+        case.estimate.layout = name
     elif name == "photo_jpeg_noisy":
         for p in case.photos:
             p.raster, p.name = True, p.name.replace(".svg", ".jpg")
@@ -592,6 +604,9 @@ def estimate_lines(case: Case) -> list[str]:
     parts = round(est.amount * 0.45)
     labour = round(est.amount * 0.35)
     paint = est.amount - parts - labour
+    if est.layout in freeze_slots.SLOTS:
+        facts = {"ref": ref, "amount": est.amount, "date": est.date, "zone": est.zone}
+        return freeze_slots.SLOTS[est.layout](facts | {"parts": parts, "labour": labour, "paint": paint})
     if est.layout == "variant":
         return [
             f"Garage fictif - DEVIS N° {ref}",
@@ -678,10 +693,11 @@ def generate_split(
     """Generate one split into ``out_dir`` (wiped first). Returns its manifest.
 
     Args:
-        split: ``dev`` or ``test``.
+        split: ``dev``, ``test`` or ``final`` (code freeze only, through ``freeze.py``).
         out_dir: Target folder (``claims.json``, ``policies.json``, ``labels.json``, files/).
         n: Number of cases (default from ``SPLITS``).
-        seed: Base seed; the split's offset is added so dev and test never share draws.
+        seed: Base seed; the split's offset is added so dev and test never share draws (the final
+            split has offset 0: ``freeze.py`` passes its new seed and refuses the dev/test seeds).
     """
     spec = SPLITS[split]
     n = n or spec["n"]
@@ -699,7 +715,7 @@ def generate_split(
         pool: tuple[str, ...] = ()
         held_out = False
         if u < spec["held_out_rate"]:
-            pool, held_out = HELD_OUT_PERTURBATIONS, True
+            pool, held_out = spec.get("held_out", HELD_OUT_PERTURBATIONS), True
         elif u < spec["held_out_rate"] + spec["seen_rate"]:
             pool = SEEN_PERTURBATIONS
         options = [p for p in pool if _applicable(case, p)]

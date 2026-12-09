@@ -1,7 +1,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: setup run sample generate eval tune plots quality errors docs test demo lint all
+.PHONY: setup run sample generate eval tune plots quality errors docs freeze test demo lint all
 
 setup:            ## install dependencies
 	$(PY) -m pip install -r requirements.txt
@@ -32,6 +32,9 @@ errors:           ## error examples of the test split, with traces -> results/er
 
 docs:             ## render docs/ and report/sections/ from results/ (also run by make eval)
 	$(PY) -m vericlaim.eval.render
+
+freeze:           ## final test split at code freeze, once: make freeze SEED=<new seed> (D-16)
+	$(PY) -m vericlaim.eval.freeze --seed $(SEED)
 
 test:             ## automated tests
 	$(PY) -m pytest -q
