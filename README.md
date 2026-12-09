@@ -67,6 +67,8 @@ Prudence sur ces chiffres : le split test a été examiné pendant la constructi
 
 Qualité des données (champs manquants, doublons, équilibre des routages, fuites entre dev et test, VehiDE) : [results/data_quality.md](results/data_quality.md), regénéré par `make eval` ou `make quality`.
 
+Fiche modèle (détecteur de dommages et score de fraude) : [docs/MODEL_CARD.md](docs/MODEL_CARD.md), rendue depuis `results/` par `make docs` ; aucun chiffre saisi à la main.
+
 Des dossiers écrits à la main par l'équipe et étiquetés à l'aveugle complètent le banc (`data/hand-labelled/`, protocole avec pré-enregistrement des labels : [D-11](docs/DECISIONS.md)).
 
 ## Architecture
