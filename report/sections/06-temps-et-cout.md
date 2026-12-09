@@ -8,9 +8,9 @@ Latence de bout en bout mesurée par le pipeline (durée totale `total_ms` enreg
 
 | Jeu | Dossiers | Moyenne (ms) | p95 (ms) |
 |---|---|---|---|
-| Cas officiels | 4 | 58,4 | 162,7 |
-| dev | 200 | 282,7 | 611,6 |
-| test | 300 | 193,2 | 461,7 |
+| Cas officiels | 4 | 67,5 | 181,7 |
+| dev | 200 | 252,8 | 128,0 |
+| test | 300 | 235,8 | 643,0 |
 
 Ces mesures sont prises sur la machine de développement de l'équipe, sur CPU, pendant l'exécution du banc. L'écart entre dev et test n'a pas été analysé (composition des pièces, charge de la machine) ; il ne doit pas être lu comme une propriété du système. Les chiffres de latence donnent un ordre de grandeur, pas une mesure de performance sous charge.
 
