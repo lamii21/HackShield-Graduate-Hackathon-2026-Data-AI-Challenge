@@ -229,3 +229,9 @@ Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une
 **Fait** : le même carnet détecte son environnement. Sur Colab, il télécharge VehiDE (version 1) avec `kagglehub` dans `/content` (identifiants Kaggle éventuels lus dans les secrets de Colab, jamais écrits dans le carnet), écrit ses sorties dans `/content/vehide_outputs` et les archive en `/content/vehide_outputs.zip`, lisible directement par `scripts/import_kaggle_outputs.py`. Conversion, essai rapide, entraînement de 2 h, évaluation sur le test réservé et export ONNX sont identiques ; le chemin Kaggle ne change pas (exécution à blanc et tests).
 
 **Bloquants** : aucun.
+
+## Mer. 9 déc., 18:30 — gel avancé à ce soir 21:00 (lamii21)
+
+**Décision** : le gel du code passe de jeudi 14:00 à mercredi 21:00 (heure marocaine), parce qu'un membre de l'équipe a un examen jeudi. Garde-fou de `make freeze` et D-16 mis à jour ; les règles du gel ne changent pas.
+
+**Prochaine étape** : fin des corrections de documentation, intégration continue, import du modèle VehiDE, puis tirage du split final à 21:00.
