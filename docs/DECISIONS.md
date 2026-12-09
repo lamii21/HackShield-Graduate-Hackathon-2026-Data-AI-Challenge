@@ -165,3 +165,11 @@ Ordre de priorité : police absente → exclusion / garantie absente (C-02) → 
 - **Preuve** : `tests/test_explain.py` (faux client, hors ligne) : reformulation valide acceptée et décision identique ; nombre inventé rejeté puis régénéré ; phrase non appuyée remplacée par le gabarit ; JSON mal formé compté comme erreur de schéma ; serveur injoignable → gabarits, un seul appel. Mesure réelle : `python -m vericlaim.explain` → `results/explainer.json` (appels, acceptées, erreurs de schéma, rejets, régénérations, replis). **Pas encore mesurée** : Ollama n'est pas installé sur la machine de développement.
 - **Limite** : le contrôle porte sur les nombres et l'ancrage lexical des citations, pas sur le sens complet ; une négation ajoutée sans nombre passerait. Un modèle NLI serait le complément naturel.
 - **Auteur** : Saadblkk.
+
+## D-19 · Une contradiction matérielle est un risque élevé (plancher du score)
+- **Contexte** : la revue fraude vient d'une contradiction matérielle (C-04, règle R5), mais le score noisy-OR de ces dossiers restait souvent dans la bande « moyen » : sur le test, 38 des 41 revues fraude affichaient `fraud_risk: medium` à côté de `route: fraud_review`, une incohérence pour un gestionnaire (relevée par une revue interne du dépôt).
+- **Options** : (1) afficher le motif de la revue sans toucher au score ; (2) recalibrer les poids par régression logistique sur dev, avec des labels issus de notre générateur (circulaire) ; (3) plancher : dès qu'un signal matériel se déclenche, le score vaut au moins `FRAUD_HIGH_MIN`.
+- **Décision** : (3), méthode `noisy-or-v2` (`fraud.score`). Le classement reste celui du noisy-OR au-dessus du plancher, les signaux mineurs ne changent pas, et les contributions « leave-one-out » sont calculées avec le même score.
+- **Vérification** (`make eval`, `make tune`) : aucun routage ni aucune décision ne change sur dev, test et cas officiels ; toutes les revues fraude affichent désormais un risque élevé (30 dossiers dev et 38 test passent de « moyen » à « élevé ») ; AUC du score dev 0,98 → 0,997, test 0,94 → 0,95 ; le réglage sur dev garde les mêmes valeurs.
+- **Limite** : les poids restent des a priori, non calibrés en probabilité ; le score classe et explique, il ne mesure pas une probabilité de fraude.
+- **Auteur** : lamii21.

@@ -1,12 +1,13 @@
 {
   "claim_id": "CLM-GEN-TEST-0003",
-  "run_id": "a304fb8413da",
-  "started_at": "2026-12-09T13:52:31.990955Z",
+  "run_id": "4671df656af4",
+  "started_at": "2026-12-09T16:49:29.323701Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
     "retrieval": "bm25",
-    "fraud_method": "noisy-or-v1",
+    "explainer": "off",
+    "fraud_method": "noisy-or-v2",
     "fraud_thresholds": {
       "low_max": 0.3,
       "high_min": 0.6
@@ -21,7 +22,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.9,
+      "duration_ms": 5.84,
       "input_refs": [
         "claims.json",
         "files/CLM-GEN-TEST-0003/photo-side.svg",
@@ -37,7 +38,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.16,
+      "duration_ms": 0.71,
       "input_refs": [
         "claims.json",
         "policy:POL-GEN-TEST-0003"
@@ -62,7 +63,7 @@
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 2.78,
+      "duration_ms": 10.38,
       "input_refs": [
         "files/CLM-GEN-TEST-0003/repair-estimate.pdf"
       ],
@@ -81,7 +82,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 101.16,
+      "duration_ms": 246.05,
       "input_refs": [
         "files/CLM-GEN-TEST-0003/photo-side.svg",
         "files/CLM-GEN-TEST-0003/photo-front.svg",
@@ -103,7 +104,7 @@
     {
       "stage": "evidence_store",
       "status": "ok",
-      "duration_ms": 0.02,
+      "duration_ms": 0.04,
       "input_refs": [],
       "output_refs": [
         "ev-form-incident-date",
@@ -128,7 +129,7 @@
     {
       "stage": "fraud_aggregator",
       "status": "ok",
-      "duration_ms": 0.17,
+      "duration_ms": 0.28,
       "input_refs": [
         "evidence_store"
       ],
@@ -137,7 +138,7 @@
       "errors": [],
       "details": {
         "score": 0.0,
-        "method": "noisy-or-v1",
+        "method": "noisy-or-v2",
         "signals": []
       }
     },
@@ -159,7 +160,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 0.52,
+      "duration_ms": 1.39,
       "input_refs": [
         "evidence_store"
       ],
@@ -222,7 +223,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.12,
+      "duration_ms": 0.3,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -252,7 +253,7 @@
     {
       "stage": "routing",
       "status": "ok",
-      "duration_ms": 0.0,
+      "duration_ms": 0.02,
       "input_refs": [
         "decision"
       ],
@@ -268,7 +269,7 @@
     {
       "stage": "letter_writer",
       "status": "ok",
-      "duration_ms": 0.01,
+      "duration_ms": 0.02,
       "input_refs": [
         "decision"
       ],
@@ -379,5 +380,5 @@
     },
     "review": null
   },
-  "total_ms": 104.07
+  "total_ms": 257.61
 }

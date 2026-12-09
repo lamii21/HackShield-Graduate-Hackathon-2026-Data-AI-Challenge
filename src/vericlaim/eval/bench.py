@@ -138,6 +138,44 @@ def check_retrieval(retrieved: list[str], expected: dict[str, Any]) -> list[str]
     return [f"clauses not retrieved: {missing}"] if missing else []
 
 
+def field_matches(store: EvidenceStore | None, truth: dict[str, Any]) -> dict[str, list[bool]]:
+    """Exact match of every extracted field against the ground truth (one entry per field instance).
+
+    A field is scored only when the truth says it can be read: no estimate fields for a missing or
+    unreadable estimate, no image fields for an unusable photo. A missing evidence counts as a miss.
+    """
+    out: dict[str, list[bool]] = {}
+    if store is None:
+        return out
+
+    def attr(field: str, name: str) -> Any:
+        ev = store.first(field)
+        return ev.attributes.get(name) if ev else None
+
+    out["form.incident_date"] = [attr("incident_date", "incident_date") == truth["incident_date"]]
+    out["form.incident_type"] = [attr("incident_type", "incident_type") == truth["incident_type"]]
+    out["form.declared_amount"] = [attr("declared_amount", "amount_eur") == truth["declared_amount"]]
+    out["form.declared_severity"] = [
+        attr("incident_description", "declared_severity") == truth["declared_severity"]
+    ]
+    est = truth["estimate"]
+    if est is not None and est["readable"]:
+        amount = attr("estimate_amount", "amount_eur")
+        out["document.estimate_amount"] = [amount is not None and abs(amount - est["amount_eur"]) <= 0.5]
+        out["document.estimate_date"] = [attr("estimate_date", "estimate_date") == est["date"]]
+    by_file = {Path(e.source_ref).name: e for e in store.find("damage", "image")}
+    for photo in truth["photos"]:
+        if not photo["usable"]:
+            continue
+        ev = by_file.get(photo["file"])
+        got = ev.attributes if ev else {}
+        out.setdefault("image.damage_detected", []).append(
+            got.get("damage_detected") == (photo["damage"] != "none")
+        )
+        out.setdefault("image.severity", []).append(got.get("severity") == photo["damage"])
+    return out
+
+
 def first_wrong_stage(stage_problems: dict[str, list[str]]) -> str:
     """First stage (pipeline order) with a problem; the arbiter if every input was right."""
     return next((s for s in STAGES[:-1] if stage_problems.get(s)), "arbiter")
@@ -167,6 +205,7 @@ def evaluate_case(raw: dict[str, Any], lab: dict[str, Any]) -> dict[str, Any]:
             fraud_consistency=check_fraud(store, exp),
             contract_reasoner=check_retrieval(retrieved, exp),
         )
+    report = d.citation_report
     outcome_ok = d.decision == exp["decision"] and d.route == exp["route"]
     citations_ok = set(exp["required_citations"]) <= set(d.citations)
     amount_ok = exp["eligible_amount_eur"] is None or d.eligible_amount_eur == exp["eligible_amount_eur"]
@@ -199,6 +238,13 @@ def evaluate_case(raw: dict[str, Any], lab: dict[str, Any]) -> dict[str, Any]:
         "stage_errors": {
             s.stage: sorted({e.state.value for e in s.errors}) for s in trace.stages if s.errors
         },
+        "field_matches": field_matches(store, truth),
+        "citation_levels_failed": [c.level_failed for c in report.checks] if report else [],
+        "citation_attempts": report.attempts if report else 0,
+        "schema_errors": sum(
+            int(s.details.get("schema_errors", 0)) for s in trace.stages if s.stage == "explainer"
+        ),
+        "stage_ms": {s.stage: s.duration_ms for s in trace.stages},
         "latency_ms": trace.total_ms,
     }
 
@@ -284,6 +330,15 @@ def split_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
 
     lat = [r["latency_ms"] for r in rows]
     held = [r for r in rows if r["held_out"]]
+    fields: dict[str, list[bool]] = {}
+    for r in rows:
+        for name, hits in r.get("field_matches", {}).items():
+            fields.setdefault(name, []).extend(hits)
+    levels = [lv for r in rows for lv in r.get("citation_levels_failed", [])]
+    stage_ms: dict[str, list[float]] = {}
+    for r in rows:
+        for stage, ms in r.get("stage_ms", {}).items():
+            stage_ms.setdefault(stage, []).append(ms)
     return {
         "n": n,
         "outcome_accuracy": _rate(sum(r["outcome_ok"] for r in rows), n),
@@ -319,4 +374,21 @@ def split_metrics(rows: list[dict[str, Any]]) -> dict[str, Any]:
         "latency_ms_mean": round(statistics.mean(lat), 2) if lat else 0.0,
         "latency_ms_p95": _p95(lat),
         "estimated_cost_eur_per_claim": 0.0,
+        "field_exact_match": {
+            name: {"n": len(hits), "exact_match": _rate(sum(hits), len(hits))}
+            for name, hits in sorted(fields.items())
+        },
+        "citations": {
+            "cited": len(levels),
+            "exist_rate": _rate(sum(lv != 1 for lv in levels), len(levels)),
+            "support_rate": _rate(sum(lv is None for lv in levels), len(levels)),
+            "failed_by_level": {f"l{k}": sum(lv == k for lv in levels) for k in (1, 2, 3)},
+            "rejected_attempts": sum(r["invalid_citations"] for r in rows),
+            "regenerations": sum(max(r.get("citation_attempts", 1) - 1, 0) for r in rows),
+            "schema_errors": sum(r.get("schema_errors", 0) for r in rows),
+            "note": "checks of the decisions as delivered; rejected attempts are counted separately",
+        },
+        "stage_latency_ms_mean": {
+            stage: round(statistics.mean(v), 2) for stage, v in sorted(stage_ms.items()) if v
+        },
     }

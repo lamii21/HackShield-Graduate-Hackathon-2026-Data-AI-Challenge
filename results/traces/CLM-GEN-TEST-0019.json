@@ -1,12 +1,13 @@
 {
   "claim_id": "CLM-GEN-TEST-0019",
-  "run_id": "d0393b63520f",
-  "started_at": "2026-12-09T13:52:32.235060Z",
+  "run_id": "7123567c5a12",
+  "started_at": "2026-12-09T16:49:29.975684Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
     "retrieval": "bm25",
-    "fraud_method": "noisy-or-v1",
+    "explainer": "off",
+    "fraud_method": "noisy-or-v2",
     "fraud_thresholds": {
       "low_max": 0.3,
       "high_min": 0.6
@@ -21,7 +22,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.89,
+      "duration_ms": 3.36,
       "input_refs": [
         "claims.json",
         "files/CLM-GEN-TEST-0019/photo-front.svg",
@@ -37,7 +38,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.16,
+      "duration_ms": 0.45,
       "input_refs": [
         "claims.json",
         "policy:POL-GEN-TEST-0019"
@@ -62,7 +63,7 @@
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 0.54,
+      "duration_ms": 2.53,
       "input_refs": [
         "files/CLM-GEN-TEST-0019/repair-estimate.txt"
       ],
@@ -81,7 +82,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 95.35,
+      "duration_ms": 243.99,
       "input_refs": [
         "files/CLM-GEN-TEST-0019/photo-front.svg",
         "files/CLM-GEN-TEST-0019/photo-side.svg",
@@ -103,7 +104,7 @@
     {
       "stage": "evidence_store",
       "status": "ok",
-      "duration_ms": 0.02,
+      "duration_ms": 0.04,
       "input_refs": [],
       "output_refs": [
         "ev-form-incident-date",
@@ -128,7 +129,7 @@
     {
       "stage": "fraud_aggregator",
       "status": "ok",
-      "duration_ms": 0.14,
+      "duration_ms": 0.3,
       "input_refs": [
         "evidence_store"
       ],
@@ -136,13 +137,13 @@
       "retries": 0,
       "errors": [],
       "details": {
-        "score": 0.35,
-        "method": "noisy-or-v1",
+        "score": 0.6,
+        "method": "noisy-or-v2",
         "signals": [
           {
             "code": "estimate_before_incident",
             "weight": 0.35,
-            "contribution": 0.35,
+            "contribution": 0.6,
             "material": true,
             "reason": "Le devis (2026-04-05) est anterieur a l'incident declare (2026-05-22).",
             "evidence_ids": [
@@ -156,7 +157,7 @@
     {
       "stage": "consistency_auditor",
       "status": "ok",
-      "duration_ms": 0.01,
+      "duration_ms": 0.03,
       "input_refs": [
         "evidence_store"
       ],
@@ -181,7 +182,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 0.44,
+      "duration_ms": 1.34,
       "input_refs": [
         "evidence_store"
       ],
@@ -244,7 +245,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.08,
+      "duration_ms": 0.18,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -271,7 +272,7 @@
     {
       "stage": "routing",
       "status": "ok",
-      "duration_ms": 0.01,
+      "duration_ms": 0.02,
       "input_refs": [
         "decision"
       ],
@@ -301,8 +302,8 @@
     "claim_id": "CLM-GEN-TEST-0019",
     "decision": "undetermined",
     "route": "fraud_review",
-    "fraud_score": 0.35,
-    "fraud_risk": "medium",
+    "fraud_score": 0.6,
+    "fraud_risk": "high",
     "fraud_signals": [
       "estimate_before_incident: Le devis (2026-04-05) est anterieur a l'incident declare (2026-05-22)."
     ],
@@ -316,10 +317,10 @@
     ],
     "confidence": 0.8,
     "needs_human_review": true,
-    "explanation": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.35) : estimate_before_incident: Le devis (2026-04-05) est anterieur a l'incident declare (2026-05-22). Un signal n'est pas une preuve de fraude : revue fraude requise.",
+    "explanation": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.6) : estimate_before_incident: Le devis (2026-04-05) est anterieur a l'incident declare (2026-05-22). Un signal n'est pas une preuve de fraude : revue fraude requise.",
     "statements": [
       {
-        "text": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.35) : estimate_before_incident: Le devis (2026-04-05) est anterieur a l'incident declare (2026-05-22). Un signal n'est pas une preuve de fraude : revue fraude requise.",
+        "text": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.6) : estimate_before_incident: Le devis (2026-04-05) est anterieur a l'incident declare (2026-05-22). Un signal n'est pas une preuve de fraude : revue fraude requise.",
         "citations": [
           "ev-form-incident-type",
           "C-01",
@@ -371,5 +372,5 @@
     },
     "review": null
   },
-  "total_ms": 98.14
+  "total_ms": 251.66
 }

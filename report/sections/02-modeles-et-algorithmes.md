@@ -46,7 +46,7 @@ La conversion boîtes → gravité (part de l'image couverte) est la même pour 
 
 ### 2.4 Signaux de fraude et score noisy-OR (D-05)
 
-L'agrégateur (`fraud.py`, méthode `noisy-or-v1`) détecte des signaux explicables. Chacun porte un poids a priori, une raison en clair, les preuves qui l'ont déclenché, un indicateur `material` (contradiction matérielle au sens de la clause C-04) et sa contribution au score.
+L'agrégateur (`fraud.py`, méthode `noisy-or-v2` (plancher matériel, D-19)) détecte des signaux explicables. Chacun porte un poids a priori, une raison en clair, les preuves qui l'ont déclenché, un indicateur `material` (contradiction matérielle au sens de la clause C-04) et sa contribution au score.
 
 | Signal | Poids a priori | Nature |
 |---|---|---|

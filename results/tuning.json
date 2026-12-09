@@ -258,7 +258,7 @@
         "recall": 1.0,
         "f1": 1.0
       },
-      "official_cases_pass": false
+      "official_cases_pass": true
     },
     {
       "params": {
@@ -318,7 +318,7 @@
         "recall": 1.0,
         "f1": 1.0
       },
-      "official_cases_pass": false
+      "official_cases_pass": true
     },
     {
       "params": {
@@ -378,7 +378,7 @@
         "recall": 1.0,
         "f1": 1.0
       },
-      "official_cases_pass": false
+      "official_cases_pass": true
     }
   ],
   "note": "Tuned on dev only. Ties keep the documented prior. The test split was not read."

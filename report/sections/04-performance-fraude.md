@@ -17,7 +17,7 @@ Une « fraude » dans le banc est une contradiction injectée par le générateu
 | Précision revue fraude | 1,00 | 1,00 |
 | Rappel revue fraude | 1,00 | 0,89 |
 | F1 | 1,00 | 0,94 |
-| AUC du score de fraude | 0,98 | 0,94 |
+| AUC du score de fraude | 1,00 | 0,95 |
 | Décisions automatiques | 90 | 133 |
 | Précision des décisions automatiques | 100,0 % | 97,7 % |
 
