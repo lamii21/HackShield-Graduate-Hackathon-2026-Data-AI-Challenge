@@ -1,0 +1,75 @@
+{
+  "backend": "ollama:llama3.2:latest",
+  "total": {
+    "statements": 5,
+    "llm_calls": 7,
+    "accepted": 4,
+    "schema_errors": 0,
+    "rejected": 3,
+    "regenerations": 2,
+    "fallbacks": 1
+  },
+  "claims": [
+    {
+      "claim_id": "CLM-SYN-001",
+      "backend": "ollama:llama3.2:latest",
+      "statements": 2,
+      "llm_calls": 3,
+      "accepted": 2,
+      "schema_errors": 0,
+      "rejected": 1,
+      "regenerations": 1,
+      "fallbacks": 0,
+      "unavailable": false,
+      "duration_ms": 38814.27,
+      "rejections": [
+        "numbers added: ['320']"
+      ]
+    },
+    {
+      "claim_id": "CLM-SYN-002",
+      "backend": "ollama:llama3.2:latest",
+      "statements": 1,
+      "llm_calls": 1,
+      "accepted": 1,
+      "schema_errors": 0,
+      "rejected": 0,
+      "regenerations": 0,
+      "fallbacks": 0,
+      "unavailable": false,
+      "duration_ms": 6803.83,
+      "rejections": []
+    },
+    {
+      "claim_id": "CLM-SYN-003",
+      "backend": "ollama:llama3.2:latest",
+      "statements": 1,
+      "llm_calls": 2,
+      "accepted": 0,
+      "schema_errors": 0,
+      "rejected": 2,
+      "regenerations": 1,
+      "fallbacks": 1,
+      "unavailable": false,
+      "duration_ms": 35888.45,
+      "rejections": [
+        "numbers added: ['39']",
+        "numbers added: ['39']"
+      ]
+    },
+    {
+      "claim_id": "CLM-SYN-004",
+      "backend": "ollama:llama3.2:latest",
+      "statements": 1,
+      "llm_calls": 1,
+      "accepted": 1,
+      "schema_errors": 0,
+      "rejected": 0,
+      "regenerations": 0,
+      "fallbacks": 0,
+      "unavailable": false,
+      "duration_ms": 5035.87,
+      "rejections": []
+    }
+  ]
+}
