@@ -36,3 +36,4 @@ mlruns/
 results/reviews/
 # Team contact details for the PDF report stay local
 report/team.local.json
+report/slides.pdf
