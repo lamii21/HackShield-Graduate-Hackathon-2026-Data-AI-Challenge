@@ -638,18 +638,22 @@ def write_pdf(lines: list[str], path: Path) -> None:
     doc.save(str(path), no_new_id=True, garbage=3, deflate=True)
 
 
-def render_case(rng: random.Random, case: Case, out_dir: Path, seed: int) -> list[str]:
-    """Write the attachments of a case; return their refs relative to ``out_dir``."""
+def render_case(rng: random.Random, case: Case, out_dir: Path, seed: int) -> list[str | dict[str, str]]:
+    """Write the attachments of a case; return their refs relative to ``out_dir``.
+
+    Photos are listed with the view a guided-capture claims app would tag (optional ``view``
+    field, D-15); documents and the never-written listed file stay plain paths.
+    """
     folder = out_dir / "files" / case.claim_id
     folder.mkdir(parents=True, exist_ok=True)
-    refs = []
+    refs: list[str | dict[str, str]] = []
     for i, p in enumerate(case.photos):
         svg = render_svg(rng, p)
         if p.raster:
             write_jpeg(svg, folder / p.name, seed + i)
         else:
             (folder / p.name).write_text(svg, encoding="utf-8")
-        refs.append(f"files/{case.claim_id}/{p.name}")
+        refs.append({"type": "image", "path": f"files/{case.claim_id}/{p.name}", "view": p.view})
     if case.estimate is not None:
         name = f"repair-estimate.{case.estimate.fmt}"
         path = folder / name

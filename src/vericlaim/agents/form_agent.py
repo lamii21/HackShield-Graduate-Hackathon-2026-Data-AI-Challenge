@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import re
 
+from .. import zones
 from ..schemas import AgentResult, ClaimFile, Evidence
 
 BACKEND = "rules-v1"
@@ -17,12 +18,6 @@ BACKEND = "rules-v1"
 SEVERITY_WORDS = {
     "severe": ["major", "severe", "important", "majeur", "grave", "lourd"],
     "minor": ["minor", "light", "low speed", "leger", "léger", "rayure", "scratch"],
-}
-ZONE_WORDS = {
-    "front": ["front", "avant", "pare-chocs", "bumper", "capot"],
-    "side": ["lateral", "latéral", "side", "portiere", "portière", "door", "aile"],
-    "rear": ["rear", "arriere", "arrière", "coffre", "trunk"],
-    "engine": ["engine", "moteur", "mechanical", "mécanique"],
 }
 
 
@@ -65,7 +60,7 @@ def run(claim: ClaimFile) -> AgentResult:
     ]
     if inc.description:
         severity = _match(inc.description, SEVERITY_WORDS)
-        zone = _match(inc.description, ZONE_WORDS)
+        declared_zones = sorted(zones.zones_in(inc.description))
         ev.append(
             Evidence(
                 evidence_id="ev-form-description",
@@ -77,7 +72,8 @@ def run(claim: ClaimFile) -> AgentResult:
                     "field": "incident_description",
                     "description": inc.description,
                     "declared_severity": severity or "unspecified",
-                    "declared_zone": zone or "unspecified",
+                    "declared_zone": " + ".join(declared_zones) or "unspecified",
+                    "declared_zones": declared_zones,
                 },
             )
         )

@@ -249,6 +249,8 @@ def _analyse(att: Attachment, img_slug: str, detector) -> AgentResult:
                 "backend": detector.name,
                 "pixel_sha": fingerprint,
                 "dhash": photo_hash,
+                # Declared with the claim (optional), never inferred from pixels or file names.
+                "declared_view": att.view,
             },
         )
     )
