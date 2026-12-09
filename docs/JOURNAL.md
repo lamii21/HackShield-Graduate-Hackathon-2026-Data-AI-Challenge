@@ -254,3 +254,14 @@ Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une
 - résultats rapportés tels quels (D-11, rapport 5.4, README) : accord entre nous très faible (décision 12,5 %, κ −0,12) ; pipeline d'accord avec Saadblkk sur 75 % des décisions ; `CLM-HL-L06` décidé automatiquement à tort selon nous deux. Aucune règle modifiée.
 
 **Bloquants** : aucun. En attente du zip Colab.
+
+## Mer. 9 déc., 19:25 — finitions avant le gel (lamii21)
+
+**Fait** :
+- carnet VehiDE : Colab détecté en premier (`COLAB_RELEASE_TAG` ou `google.colab`), Kaggle par `KAGGLE_KERNEL_RUN_TYPE` ; test des deux environnements ;
+- `vericlaim.eval.bootstrap` : intervalles de confiance à 95 % par bootstrap sur les dossiers (2 000 tirages, graine fixe, métriques recalculées par le banc), borne de la règle de trois quand une précision n'a aucune erreur. Test de développement : 95,3 % correctement décidés, IC 93,0 % à 97,7 % ; à relancer sur le split final après le gel ;
+- `vericlaim.eval.real_photos` : les 20 images VehiDE de référence passent dans tout le pipeline, à la place de la photo du cas 001 ; à lancer après l'import du modèle ;
+- README : badge d'intégration continue, encadré « Résultats en 30 secondes » regénéré depuis `results/` (split final dès le gel), emplacements des captures d'écran, réglages Streamlit Community Cloud ;
+- rapport : section 5.6 (incertitude), règle de trois pour les faux positifs (4.3), formulation du split de développement « vu pendant le développement ».
+
+**Bloquants** : aucun. En attente du zip Colab ; gel à 21:00.

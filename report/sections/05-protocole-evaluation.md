@@ -130,11 +130,11 @@ Lecture :
 - Décision automatique du pipeline rejetée par les deux annotateurs : `CLM-HL-L06` (photo de l'avant pour un choc déclaré à l'arrière). Le côté photographié n'est pas déclaré dans le dossier et le système ne le déduit jamais du nom du fichier ; le devis porte sur la zone déclarée. Aucun signal ne se déclenche (D-15) : c'est un vrai manque.
 - Avec 8 dossiers d'un seul auteur et un accord négatif, ces labels ne peuvent pas servir de vérité terrain sans arbitrage. Ils montrent deux lectures du contrat, pas une performance. Aucune règle ni aucun seuil n'a été modifié à la suite de cette mesure.
 
-### 5.5 Limite assumée : le test actuel a été vu, nouveau test au gel du code
+### 5.5 Limite assumée : le test de développement a été vu, nouveau test au gel du code
 
-Le split test actuel a été examiné pendant la construction du banc, et l'agent document a été réécrit en connaissant l'existence de ses gabarits (sans ouvrir les dossiers en échec, D-14). Les chiffres de test ci-dessus sont donc optimistes.
+Le split test de développement a été examiné pendant la construction du banc, et l'agent document a été réécrit en connaissant l'existence de ses gabarits (sans ouvrir les dossiers en échec, D-14). Ses chiffres, ci-dessus, sont donc optimistes : ils sont présentés comme « vus pendant le développement ».
 
-La mesure finale se fera au gel du code sur un **nouveau split test** :
+Les chiffres de référence viennent d'un **nouveau split test**, tiré une seule fois au gel du code (mercredi 9 décembre, 21:00, heure marocaine) :
 
 - nouvelle graine, jamais utilisée pendant le développement ;
 - au moins deux nouveaux types de perturbations de devis réservés, écrits par Saadblkk, qui n'a pas travaillé sur l'agent document ;
@@ -154,3 +154,24 @@ Commande : `make freeze SEED=<nouvelle graine>` (D-16). Elle refuse de s'exécut
 | Citations invalides | _(à compléter après le gel du code)_ |
 
 Exemples d'erreurs du split final, avec leurs traces : `results/error_examples-final.md`.
+
+### 5.6 Incertitude des mesures : intervalles de confiance par bootstrap
+
+Un taux mesuré sur 300 dossiers bouge d'un tirage à l'autre. Pour chaque métrique principale, `python -m vericlaim.eval.bootstrap --split <test|final>` rééchantillonne les dossiers avec remise (2 000 tirages, graine fixe), recalcule la métrique avec le même code que le banc et garde les centiles 2,5 et 97,5 : un intervalle de confiance à 95 %.
+
+| Métrique | Test (vu pendant le développement) | Test final (gel) |
+|---|---|---|
+| Correctement décidés | 95,3 % [93,0 % ; 97,7 %] | _(à compléter après le gel du code)_ |
+| Routage correct | 95,3 % [93,0 % ; 97,7 %] | _(à compléter après le gel du code)_ |
+| Précision des décisions automatiques | 97,7 % [95,0 % ; 100,0 %] | _(à compléter après le gel du code)_ |
+| Taux de revue humaine | 55,7 % [50,0 % ; 61,0 %] | _(à compléter après le gel du code)_ |
+| Citations requises présentes | 96,2 % [93,7 % ; 98,4 %] | _(à compléter après le gel du code)_ |
+| Précision de la revue fraude | 100,0 % [100,0 % ; 100,0 %], au moins 92,7 % (règle de trois, n = 41) | _(à compléter après le gel du code)_ |
+| Rappel de la revue fraude | 89,1 % [79,3 % ; 97,7 %] | _(à compléter après le gel du code)_ |
+| AUC du score de fraude | 0,95 [0,90 ; 0,99] | _(à compléter après le gel du code)_ |
+
+Lecture :
+
+- L'intervalle ne mesure que l'aléa du tirage des dossiers dans **notre** générateur. Il ne dit pas comment le système se comporterait sur de vrais dossiers, dont la distribution est différente.
+- Quand une précision n'a aucune erreur, le bootstrap donne un intervalle réduit à 100 %, ce qui ne prouve pas l'absence d'erreur. La **règle de trois** donne alors une borne basse à 95 % de 1 − 3/n, où n est le nombre de décisions concernées.
+- Les perturbations réservées comptent peu de dossiers chacune : leurs taux, au tableau 5.2, sont beaucoup plus incertains que les taux globaux.

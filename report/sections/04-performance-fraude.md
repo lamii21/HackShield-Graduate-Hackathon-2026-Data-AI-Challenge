@@ -35,6 +35,8 @@ Lecture : la précision et le rappel portent sur la décision d'envoyer en revue
 
 Faux positifs de revue fraude : 0 en dev, 0 en test. Un nombre aussi faible tient à la construction du banc plus qu'à une qualité intrinsèque : les dossiers honnêtes du générateur ont un ratio montant déclaré / devis borné et des devis datés après l'incident. Le réglage sur dev montre où les faux positifs apparaissent : abaisser le ratio `AMOUNT_MISMATCH_RATIO` sous la valeur retenue fait partir en revue fraude des dossiers honnêtes (`results/tuning.json`, figure `results/plots/tuning_amount_ratio_dev.png`). En production, des écarts honnêtes plus larges (devis complémentaire, erreur de saisie) produiraient des faux positifs ; c'est la raison pour laquelle une revue fraude est une revue par une personne, jamais un refus.
 
+Zéro faux positif observé ne veut pas dire zéro faux positif. Sur le test de développement, la règle de trois borne la précision de la revue fraude à au moins 92,7 % (à 95 %, sur 41 envois en revue fraude) ; le rappel est de 89,1 %, avec un intervalle à 95 % de 79,3 % à 97,7 % (section 5.6).
+
 ### 4.4 Faux négatifs
 
 Les faux négatifs du split test actuel (5, liste dans `metrics.json`, clé `test.fraud_false_negatives`, exemples et traces dans `results/error_examples.md`) se répartissent en deux familles :
