@@ -41,12 +41,17 @@ SOURCES: dict[str, Path] = {
     "vehide_dataset": config.VISION_RESULTS_DIR / "vehide_dataset.json",
     "final": config.RESULTS_DIR / "metrics-final.json",
     "agreement": config.RESULTS_DIR / "hand-labelled-agreement.json",
+    "bootstrap_test": config.RESULTS_DIR / "bootstrap-test.json",
+    "bootstrap_final": config.RESULTS_DIR / "bootstrap-final.json",
+    "real_photos": config.VISION_RESULTS_DIR / "real-photo-demo.json",
 }
 PENDING = "_(à compléter après l'import Kaggle)_"
 PENDING_SOURCES = {
     "vision": PENDING,
     "vehide_dataset": PENDING,
     "final": "_(à compléter après le gel du code)_",
+    "bootstrap_final": "_(à compléter après le gel du code)_",
+    "real_photos": PENDING,
 }
 PLACEHOLDER = re.compile(r"\{\{\s*([a-z_]+):([A-Za-z0-9_.\-]+)(?:\|([a-z0-9]+))?\s*\}\}")
 TEMPLATE_DIRS = {
@@ -154,6 +159,40 @@ def fraud_signal_weights() -> list[dict[str, Any]]:
     return sorted(out, key=lambda s: (not s["material"], -s["weight"], s["code"]))
 
 
+BOOTSTRAP_LABELS = {
+    "outcome_accuracy": "Correctement décidés",
+    "route_accuracy": "Routage correct",
+    "automatic_precision": "Précision des décisions automatiques",
+    "human_review_rate": "Taux de revue humaine",
+    "required_citation_recall": "Citations requises présentes",
+    "fraud_review_precision": "Précision de la revue fraude",
+    "fraud_review_recall": "Rappel de la revue fraude",
+    "fraud_score_auc": "AUC du score de fraude",
+}
+
+
+def _interval(m: dict[str, Any] | None, style: str) -> str:
+    if not m or m.get("estimate") is None:
+        return "-"
+    text = f"{fmt(m['estimate'], style)} [{fmt(m['low'], style)} ; {fmt(m['high'], style)}]"
+    if "rule_of_three_low" in m:
+        text += f", au moins {fmt(m['rule_of_three_low'], style)} (règle de trois, n = {m['denominator']})"
+    return text
+
+
+def _bootstrap_table(data: dict[str, Any]) -> str:
+    """Estimate and 95 % bootstrap interval of each headline metric, current test and final test."""
+    lookup(data, "bootstrap_test", "metrics")
+    test = data["bootstrap_test"]["metrics"]
+    final = data.get("bootstrap_final", {}).get("metrics")
+    rows = []
+    for key, label in BOOTSTRAP_LABELS.items():
+        style = "dec2" if key == "fraud_score_auc" else "pct"
+        rows.append([label, _interval(test.get(key), style), _interval(final.get(key), style) if final
+                     else PENDING_SOURCES["bootstrap_final"]])  # fmt: skip
+    return _md(["Métrique", "Test (vu pendant le développement)", "Test final (gel)"], rows)
+
+
 def _kappa(field: dict[str, Any]) -> str:
     return "-" if field.get("kappa") is None else fmt(field["kappa"], "dec2")
 
@@ -205,6 +244,8 @@ def table(data: dict[str, Any], name: str) -> str:
         classes = data["vehide_dataset"]["classes"]
         rows = [[c, *(s["per_class"].get(c, 0) for s in splits.values())] for c in classes]
         return _md(["Classe", *(f"Boîtes {s}" for s in splits)], rows)
+    if name == "bootstrap_ci":
+        return _bootstrap_table(data)
     if name in ("hand_labelled_agreement", "hand_labelled_cases"):
         lookup(data, "agreement", "overall")
         return _hand_labelled_table(data["agreement"], name)

@@ -71,3 +71,10 @@ def test_hand_labelled_tables():
     assert "| pipeline / blind-bob | 2 | 50,0 % | -0,10 |" in summary
     cases = render.table(data, "hand_labelled_cases")
     assert "| `X` | covered / automatic / C-01 C-05 | covered / automatic / C-01 C-05 |" in cases
+
+
+def test_bootstrap_table_marks_the_final_split_pending():
+    m = {"estimate": 0.95, "low": 0.93, "high": 0.97, "undefined_resamples": 0}
+    data = {"bootstrap_test": {"metrics": {"outcome_accuracy": m}}}
+    out = render.table(data, "bootstrap_ci")
+    assert "| Correctement décidés | 95,0 % [93,0 % ; 97,0 %] | _(à compléter après le gel du code)_ |" in out
