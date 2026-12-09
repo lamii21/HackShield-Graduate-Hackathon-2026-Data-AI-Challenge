@@ -98,3 +98,18 @@
 
 **Bloquants** : aucun.
 
+
+## Mer. 9 déc., 13:25 — raisonnement et produit (Saadblkk)
+
+**Fait** :
+- `tasks.py` : lanceur de tâches multiplateforme (`python tasks.py help`), utilisable sous Windows sans `make` ; le `Makefile` lui transmet ses cibles.
+- Recherche de clauses hybride BM25 + dense (fastembed bge-small) en option, BM25 par défaut, repli automatique (D-15). Sur 15 requêtes paraphrasées : hit@1 0,267 (BM25), 0,400 (hybride), 0,600 (dense seul).
+- `citations.py` (validateur à 3 niveaux, extrait de l'arbitre ; le niveau 3 rejette désormais une preuve sans valeur) et `router.py` (table règle → décision et routage, règle de sécurité). Métriques dev / test inchangées.
+- Démonstration : cas dégradés, portail de revue (la décision du gestionnaire est ajoutée à la trace), tableau de bord d'évaluation ; tests de fumée Streamlit sur chaque page.
+- `docs/ARCHITECTURE.md` (architecture réellement implémentée) et `python tasks.py report` → `report/report.pdf`, généré depuis `results/`.
+
+**Ce qui a échoué et pourquoi** : le premier test du portail utilisait `switch_page`, qui ne change pas de page quand les pages sont des fonctions : le test passait sans rien vérifier. Chaque page est maintenant testée directement.
+
+**Prochaine étape** : étiquetage à l'aveugle des cas L01 à L08, puis mes propres cas S01 et suivants ; règle de cohérence de zone une fois l'interface de l'agent image convenue.
+
+**Bloquants** : aucun.
