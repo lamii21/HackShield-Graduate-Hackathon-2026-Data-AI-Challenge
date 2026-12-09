@@ -71,6 +71,8 @@ class SplitStats:
     images_missing: int = 0
     images_without_boxes: int = 0
     images_exif_rotated: int = 0
+    images_unreadable: int = 0
+    unreadable: list[dict[str, str]] = field(default_factory=list)
     boxes: int = 0
     boxes_clipped: int = 0
     boxes_degenerate: int = 0
@@ -246,10 +248,16 @@ def split_train_val(
 # Writing
 # --------------------------------------------------------------------------- #
 def image_size(path: Path) -> tuple[int, int, bool]:
-    """Stored width and height of an image, and whether EXIF says it is displayed rotated."""
+    """Stored width and height of an image, and whether EXIF says it is displayed rotated.
+
+    The image is fully decoded, so a truncated or corrupt file raises here (``OSError`` and other
+    decoding errors) instead of reaching the training data. Truncated images are never loaded
+    partially (``LOAD_TRUNCATED_IMAGES`` stays off).
+    """
     with Image.open(path) as img:
         width, height = img.size
         orientation = img.getexif().get(EXIF_ORIENTATION_TAG, 1)
+        img.load()
     return width, height, orientation in ROTATED_ORIENTATIONS
 
 
@@ -301,7 +309,13 @@ def write_split(
         if src is None:
             stats.images_missing += 1
             continue
-        width, height, rotated = image_size(src)
+        try:
+            width, height, rotated = image_size(src)
+        except Exception as exc:  # truncated or corrupt file: skipped and reported, never fatal
+            stats.images_unreadable += 1
+            stats.unreadable.append({"file": src.name, "reason": f"{type(exc).__name__}: {exc}"})
+            logger.warning("Skipping unreadable image %s: %s", src.name, exc)
+            continue
         stats.images_exif_rotated += rotated
         lines = []
         for box in record.boxes:
@@ -384,10 +398,16 @@ def convert(
         "classes": classes,
         "regions_skipped": {"official_train": skipped_train, "official_val": skipped_test},
         "filenames_in_both_official_splits": len(shared),
+        "unreadable_images": {
+            "count": sum(s.images_unreadable for s in stats.values()),
+            "policy": "skipped and listed; truncated images are never loaded partially",
+            "files": [{"split": name, **u} for name, s in stats.items() for u in s.unreadable],
+        },
         "splits": {
             name: {
                 "images": s.images,
                 "images_missing": s.images_missing,
+                "images_unreadable": s.images_unreadable,
                 "images_without_boxes": s.images_without_boxes,
                 "images_exif_rotated": s.images_exif_rotated,
                 "boxes": s.boxes,

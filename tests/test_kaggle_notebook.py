@@ -92,3 +92,16 @@ def test_frame_vote(helpers):
     assert helpers["frame_vote"]([box("d", 10, 900, 790, 1190)], 1200, 800) == "displayed"
     assert helpers["frame_vote"]([box("d", 900, 10, 1190, 790)], 1200, 800) == "stored"
     assert helpers["frame_vote"]([box("d", 10, 10, 50, 50)], 1200, 800) == "both"
+
+
+def test_notebook_survives_corrupt_images_and_fails_fast(notebook):
+    """Lessons from the first Kaggle run: one truncated image stopped everything after 25 minutes."""
+    cells = ["".join(c["source"]) for c in notebook["cells"] if c["cell_type"] == "code"]
+    text = "\n".join(cells)
+    assert "LOAD_TRUNCATED_IMAGES" not in text  # a half-decoded image never reaches training
+    assert '"status": "unreadable"' in text and '"unreadable_images"' in text
+    assert "pool.imap(convert_one" in text and "PROGRESS_EVERY" in text
+    assert "EXIF orientation:" not in text  # no separate sequential EXIF scan: one read per image
+    smoke = next(i for i, c in enumerate(cells) if c.startswith("# GPU smoke run"))
+    full = next(i for i, c in enumerate(cells) if "run_conversion(split_jobs, DATA_DIR)" in c)
+    assert smoke < full and "run_conversion(smoke_jobs" in cells[smoke]  # smoke run before the full pass
