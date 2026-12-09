@@ -34,7 +34,10 @@
         "field": "incident_description",
         "description": "Engine failure without a collision.",
         "declared_severity": "unspecified",
-        "declared_zone": "engine"
+        "declared_zone": "engine",
+        "declared_zones": [
+          "engine"
+        ]
       }
     },
     {

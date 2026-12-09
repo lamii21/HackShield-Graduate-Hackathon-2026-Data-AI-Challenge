@@ -34,7 +34,10 @@
         "field": "incident_description",
         "description": "Front impact at low speed.",
         "declared_severity": "minor",
-        "declared_zone": "front"
+        "declared_zone": "front",
+        "declared_zones": [
+          "front"
+        ]
       }
     },
     {
@@ -102,7 +105,8 @@
         "detections": [],
         "backend": "heuristic-colour-v1",
         "pixel_sha": "4cba7284ab34a79e",
-        "dhash": "708e960f33330e70"
+        "dhash": "708e960f33330e70",
+        "declared_view": null
       }
     }
   ],

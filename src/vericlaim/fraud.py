@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from datetime import date
 
-from . import config
+from . import config, zones
 from .schemas import Evidence, EvidenceStore, FraudBlock, FraudSignal
 
 METHOD = "noisy-or-v1"
@@ -162,7 +162,56 @@ def compute_signals(store: EvidenceStore) -> list[FraudSignal]:
                 ],
             )
         )
+
+    # 8. Damage outside the declared impact zone (minor by default, D-15).
+    zone_signal = zone_mismatch(store, use_docs)
+    if zone_signal is not None:
+        signals.append(zone_signal)
     return signals
+
+
+def zone_mismatch(store: EvidenceStore, use_docs: bool = True) -> FraudSignal | None:
+    """Damage seen or repaired only outside the impact zone declared in the description.
+
+    Two sources, each compared with the zones named in the declared description:
+
+    - photos with a declared ``view`` (optional claim field, never inferred) on which damage was
+      detected: the signal needs damage on some view and none on a declared-zone view;
+    - the repair estimate's zone line, when the estimate is relevant to the claim.
+
+    Collision claims only; a description that names no zone gives no signal. Minor by default:
+    a photo of the wrong side is often an honest mistake (D-15).
+    """
+    if _incident_type(store) != "collision":
+        return None
+    desc = store.first("incident_description")
+    declared = set(desc.attributes.get("declared_zones") or []) - {"engine"} if desc else set()
+    if not declared:
+        return None
+    reasons, evidence_ids = [], []
+
+    damaged = [e for e in store.find("damage", "image") if e.attributes.get("damage_detected")]
+    viewed = [e for e in damaged if e.attributes.get("declared_view")]
+    damaged_views = {e.attributes["declared_view"] for e in viewed}
+    if damaged_views and not damaged_views & declared:
+        reasons.append(f"dommage visible seulement sur la vue {'/'.join(sorted(damaged_views))}")
+        evidence_ids += [e.evidence_id for e in viewed]
+
+    if use_docs:
+        for ev in store.find("estimate_zone"):
+            est = zones.zones_in(ev.attributes.get("zone", "")) - {"engine"}
+            if est and not est & declared:
+                reasons.append(f"devis portant sur la zone {'/'.join(sorted(est))}")
+                evidence_ids.append(ev.evidence_id)
+
+    if not reasons:
+        return None
+    return FraudSignal(
+        code="zone_mismatch",
+        weight=0.30,
+        reason=f"Choc declare sur la zone {'/'.join(sorted(declared))}, mais {' et '.join(reasons)}.",
+        evidence_ids=[desc.evidence_id, *evidence_ids],
+    )
 
 
 def score(signals: list[FraudSignal]) -> float:

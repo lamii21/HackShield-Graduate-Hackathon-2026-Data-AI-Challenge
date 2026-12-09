@@ -23,7 +23,7 @@ import tempfile
 from pathlib import Path
 
 from .. import config, intake, pipeline
-from . import bench, generator, handlabel, plots
+from . import bench, generator, handlabel, plots, zone_check
 from .perturbations import PERTURBATIONS
 
 RESULTS = config.RESULTS_DIR
@@ -183,6 +183,10 @@ def main(argv: list[str] | None = None) -> None:
     perturbed = evaluate_perturbations()
     splits = evaluate_splits(regenerate=not args.skip_generate)
     hand = handlabel.evaluate_final()
+    zone = zone_check.measure(config.GENERATED_DIR / "dev")
+    (RESULTS / "eval" / "zone-dev.json").write_text(
+        json.dumps(zone, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
     n = len(official)
     lat = [r["latency_ms"] for r in official]
     metrics = {
@@ -204,6 +208,13 @@ def main(argv: list[str] | None = None) -> None:
         },
         **splits,
         **({"hand_labelled": {k: v for k, v in hand.items() if k != "cases"}} if hand else {}),
+        "zone_check_dev": {
+            "honest_cases": {k: v for k, v in zone["honest_cases"].items() if k != "claim_ids"},
+            "variants": {
+                f: {k: v for k, v in s.items() if k != "misses"} for f, s in zone["variants"].items()
+            },
+            "note": zone["note"],
+        },
         "protocol": {
             "generator": generator.GENERATOR_VERSION,
             "seed": config.SEED,
