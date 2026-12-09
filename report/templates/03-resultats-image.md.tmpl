@@ -58,7 +58,7 @@ Perturbations qui touchent les photos (exactitude décision + routage) :
 | `photo_jpeg_noisy` (réservée au test) | test | {{metrics:test.by_perturbation.photo_jpeg_noisy.n|int}} | {{metrics:test.by_perturbation.photo_jpeg_noisy.outcome_accuracy|pct}} |
 | `red_vehicle` (réservée au test) | test | {{metrics:test.by_perturbation.red_vehicle.n|int}} | {{metrics:test.by_perturbation.red_vehicle.outcome_accuracy|pct}} |
 
-Sur le split test actuel, l'erreur attribuée à l'agent image est un véhicule rouge que le détecteur colorimétrique prend pour un dommage grave, ce qui masque l'absence de dommage visible et produit une décision automatique fausse (exemple et trace dans `results/error_examples.md`, chapitre 7).
+Sur le test final, aucune erreur de décision n'a pour première étape fautive l'agent image ({{final:final_test.errors_by_stage.image_agent|int}}) et la perturbation `red_vehicle` est correctement décidée dans {{final:final_test.by_perturbation.red_vehicle.outcome_accuracy|pct}} des {{final:final_test.by_perturbation.red_vehicle.n|int}} dossiers. Sur le test vu pendant le développement, l'erreur attribuée à l'agent image est un véhicule rouge que le détecteur colorimétrique prend pour un dommage grave, ce qui masque l'absence de dommage visible et produit une décision automatique fausse (exemple et trace dans `results/error_examples.md`, chapitre 7).
 
 ### 3.3 Écart de domaine
 

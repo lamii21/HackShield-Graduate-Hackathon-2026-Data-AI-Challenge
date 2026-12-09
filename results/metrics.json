@@ -7,8 +7,8 @@
     "required_citation_recall": 1.0,
     "human_review_rate": 0.5,
     "invalid_citation_rate": 0.0,
-    "latency_ms_mean": 67.45,
-    "latency_ms_p95": 181.66,
+    "latency_ms_mean": 60.86,
+    "latency_ms_p95": 169.07,
     "estimated_cost_eur_per_claim": 0.0
   },
   "perturbations": {
@@ -172,8 +172,8 @@
       }
     },
     "held_out_outcome_accuracy": null,
-    "latency_ms_mean": 252.75,
-    "latency_ms_p95": 128.02,
+    "latency_ms_mean": 409.97,
+    "latency_ms_p95": 582.82,
     "estimated_cost_eur_per_claim": 0.0,
     "field_exact_match": {
       "document.estimate_amount": {
@@ -224,15 +224,15 @@
       "note": "checks of the decisions as delivered; rejected attempts are counted separately"
     },
     "stage_latency_ms_mean": {
-      "arbiter": 0.1,
+      "arbiter": 0.26,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.49,
-      "document_agent": 202.54,
-      "evidence_store": 0.02,
-      "form_agent": 0.19,
-      "fraud_aggregator": 0.13,
-      "image_agent": 68.17,
-      "intake": 2.52,
+      "contract_reasoner": 0.63,
+      "document_agent": 284.36,
+      "evidence_store": 0.03,
+      "form_agent": 0.24,
+      "fraud_aggregator": 0.16,
+      "image_agent": 100.59,
+      "intake": 57.71,
       "letter_writer": 0.01,
       "routing": 0.01
     }
@@ -492,8 +492,8 @@
       }
     },
     "held_out_outcome_accuracy": 0.8209,
-    "latency_ms_mean": 235.85,
-    "latency_ms_p95": 643.04,
+    "latency_ms_mean": 376.49,
+    "latency_ms_p95": 727.09,
     "estimated_cost_eur_per_claim": 0.0,
     "field_exact_match": {
       "document.estimate_amount": {
@@ -544,17 +544,17 @@
       "note": "checks of the decisions as delivered; rejected attempts are counted separately"
     },
     "stage_latency_ms_mean": {
-      "arbiter": 0.12,
+      "arbiter": 0.3,
       "consistency_auditor": 0.02,
-      "contract_reasoner": 0.66,
-      "document_agent": 35.1,
-      "evidence_store": 0.03,
-      "form_agent": 0.29,
-      "fraud_aggregator": 0.16,
-      "image_agent": 130.08,
-      "intake": 103.8,
+      "contract_reasoner": 0.91,
+      "document_agent": 51.96,
+      "evidence_store": 0.04,
+      "form_agent": 0.31,
+      "fraud_aggregator": 0.2,
+      "image_agent": 172.64,
+      "intake": 200.18,
       "letter_writer": 0.01,
-      "routing": 0.01
+      "routing": 0.02
     }
   },
   "zone_check_dev": {

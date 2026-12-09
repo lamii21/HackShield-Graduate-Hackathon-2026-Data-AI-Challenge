@@ -1,7 +1,7 @@
 {
   "claim_id": "CLM-SYN-004",
-  "run_id": "a2382950130a",
-  "started_at": "2026-12-09T18:36:50.278820Z",
+  "run_id": "941b0e0ddff4",
+  "started_at": "2026-12-09T21:48:33.016294Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
@@ -22,7 +22,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.31,
+      "duration_ms": 0.39,
       "input_refs": [
         "claims.json",
         "../sample-claim/repair-estimate.txt"
@@ -35,7 +35,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.18,
+      "duration_ms": 0.19,
       "input_refs": [
         "claims.json",
         "policy:POL-SYN-AUTO-004"
@@ -59,7 +59,7 @@
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 0.71,
+      "duration_ms": 0.61,
       "input_refs": [
         "../sample-claim/repair-estimate.txt"
       ],
@@ -128,7 +128,7 @@
     {
       "stage": "consistency_auditor",
       "status": "ok",
-      "duration_ms": 0.02,
+      "duration_ms": 0.01,
       "input_refs": [
         "evidence_store"
       ],
@@ -153,7 +153,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 0.39,
+      "duration_ms": 0.4,
       "input_refs": [
         "evidence_store"
       ],
@@ -216,7 +216,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.07,
+      "duration_ms": 0.26,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -323,5 +323,5 @@
     },
     "review": null
   },
-  "total_ms": 2.6
+  "total_ms": 2.72
 }

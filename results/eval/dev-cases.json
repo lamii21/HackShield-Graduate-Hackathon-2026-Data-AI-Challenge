@@ -72,19 +72,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 341.22,
-      "form_agent": 0.33,
-      "document_agent": 36562.31,
-      "image_agent": 149.24,
-      "evidence_store": 0.04,
-      "fraud_aggregator": 0.32,
-      "consistency_auditor": 0.02,
-      "contract_reasoner": 1.02,
-      "arbiter": 0.19,
-      "routing": 0.04,
+      "intake": 312.51,
+      "form_agent": 0.27,
+      "document_agent": 50613.02,
+      "image_agent": 117.72,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.21,
+      "consistency_auditor": 0.01,
+      "contract_reasoner": 0.66,
+      "arbiter": 0.29,
+      "routing": 0.03,
       "letter_writer": 0.01
     },
-    "latency_ms": 36907.2
+    "latency_ms": 50928.46
   },
   {
     "claim_id": "CLM-GEN-DEV-0002",
@@ -147,19 +147,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 2.41,
-      "form_agent": 0.87,
-      "document_agent": 3.39,
+      "intake": 100.99,
+      "form_agent": 0.33,
+      "document_agent": 71.69,
       "image_agent": 0.06,
       "evidence_store": 0.04,
-      "fraud_aggregator": 0.1,
-      "consistency_auditor": 0.03,
-      "contract_reasoner": 1.05,
-      "arbiter": 0.15,
+      "fraud_aggregator": 0.09,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.76,
+      "arbiter": 0.19,
       "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 9.7
+    "latency_ms": 175.86
   },
   {
     "claim_id": "CLM-GEN-DEV-0003",
@@ -243,19 +243,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 2.09,
-      "form_agent": 0.45,
-      "document_agent": 3.17,
-      "image_agent": 165.34,
-      "evidence_store": 0.06,
-      "fraud_aggregator": 0.44,
-      "consistency_auditor": 0.03,
-      "contract_reasoner": 1.55,
-      "arbiter": 0.2,
-      "routing": 0.02,
+      "intake": 391.05,
+      "form_agent": 0.36,
+      "document_agent": 67.57,
+      "image_agent": 341.73,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.14,
+      "consistency_auditor": 0.01,
+      "contract_reasoner": 0.51,
+      "arbiter": 0.41,
+      "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 172.14
+    "latency_ms": 735.86
   },
   {
     "claim_id": "CLM-GEN-DEV-0004",
@@ -335,19 +335,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.95,
-      "form_agent": 0.31,
-      "document_agent": 10.84,
-      "image_agent": 51.64,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.18,
+      "intake": 144.24,
+      "form_agent": 0.26,
+      "document_agent": 54.8,
+      "image_agent": 111.54,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.24,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.62,
-      "arbiter": 0.18,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "contract_reasoner": 0.97,
+      "arbiter": 0.77,
+      "routing": 0.02,
+      "letter_writer": 0.02
     },
-    "latency_ms": 55.5
+    "latency_ms": 260.57
   },
   {
     "claim_id": "CLM-GEN-DEV-0005",
@@ -429,19 +429,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.36,
-      "form_agent": 0.29,
-      "document_agent": 9.14,
-      "image_agent": 99.45,
+      "intake": 196.17,
+      "form_agent": 0.23,
+      "document_agent": 52.33,
+      "image_agent": 179.55,
       "evidence_store": 0.03,
-      "fraud_aggregator": 0.18,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 1.06,
-      "arbiter": 0.29,
-      "routing": 0.02,
-      "letter_writer": 0.02
+      "contract_reasoner": 0.57,
+      "arbiter": 0.43,
+      "routing": 0.01,
+      "letter_writer": 0.01
     },
-    "latency_ms": 104.71
+    "latency_ms": 378.66
   },
   {
     "claim_id": "CLM-GEN-DEV-0006",
@@ -506,19 +506,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.63,
-      "form_agent": 0.28,
-      "document_agent": 0.02,
-      "image_agent": 145.71,
+      "intake": 216.09,
+      "form_agent": 0.25,
+      "document_agent": 0.03,
+      "image_agent": 335.71,
       "evidence_store": 0.03,
       "fraud_aggregator": 0.07,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.67,
-      "arbiter": 0.1,
+      "arbiter": 0.11,
       "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 150.18
+    "latency_ms": 554.51
   },
   {
     "claim_id": "CLM-GEN-DEV-0007",
@@ -579,19 +579,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.59,
-      "form_agent": 0.32,
+      "intake": 98.48,
+      "form_agent": 0.37,
       "document_agent": 0.03,
-      "image_agent": 20.0,
+      "image_agent": 88.01,
       "evidence_store": 0.03,
-      "fraud_aggregator": 0.06,
+      "fraud_aggregator": 0.08,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.63,
-      "arbiter": 0.1,
+      "contract_reasoner": 0.82,
+      "arbiter": 0.11,
       "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 23.03
+    "latency_ms": 189.44
   },
   {
     "claim_id": "CLM-GEN-DEV-0008",
@@ -652,19 +652,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.59,
-      "form_agent": 0.26,
+      "intake": 71.7,
+      "form_agent": 0.3,
       "document_agent": 0.03,
-      "image_agent": 19.17,
-      "evidence_store": 0.05,
-      "fraud_aggregator": 0.06,
+      "image_agent": 68.38,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.08,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.63,
-      "arbiter": 0.09,
-      "routing": 0.02,
+      "contract_reasoner": 1.04,
+      "arbiter": 0.13,
+      "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 22.03
+    "latency_ms": 142.97
   },
   {
     "claim_id": "CLM-GEN-DEV-0009",
@@ -735,19 +735,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.49,
-      "form_agent": 0.24,
-      "document_agent": 12.76,
-      "image_agent": 103.93,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "intake": 301.03,
+      "form_agent": 0.2,
+      "document_agent": 54.52,
+      "image_agent": 279.02,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.26,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 0.88,
+      "arbiter": 0.17,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 107.84
+    "latency_ms": 583.1
   },
   {
     "claim_id": "CLM-GEN-DEV-0010",
@@ -829,19 +829,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.78,
-      "form_agent": 0.18,
-      "document_agent": 16.32,
-      "image_agent": 64.88,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.11,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.4,
-      "arbiter": 0.11,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "intake": 197.26,
+      "form_agent": 0.29,
+      "document_agent": 45.77,
+      "image_agent": 205.73,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.24,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.74,
+      "arbiter": 0.72,
+      "routing": 0.02,
+      "letter_writer": 0.02
     },
-    "latency_ms": 67.71
+    "latency_ms": 406.81
   },
   {
     "claim_id": "CLM-GEN-DEV-0011",
@@ -921,19 +921,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.58,
-      "form_agent": 0.17,
-      "document_agent": 7.88,
-      "image_agent": 33.13,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.11,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.39,
-      "arbiter": 0.11,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "intake": 169.06,
+      "form_agent": 0.47,
+      "document_agent": 72.11,
+      "image_agent": 120.47,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.26,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.36,
+      "arbiter": 0.97,
+      "routing": 0.02,
+      "letter_writer": 0.02
     },
-    "latency_ms": 35.3
+    "latency_ms": 294.72
   },
   {
     "claim_id": "CLM-GEN-DEV-0012",
@@ -1015,19 +1015,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.75,
-      "form_agent": 0.16,
-      "document_agent": 8.96,
-      "image_agent": 35.68,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.11,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "intake": 166.99,
+      "form_agent": 0.36,
+      "document_agent": 62.21,
+      "image_agent": 120.93,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.3,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.01,
+      "arbiter": 0.65,
+      "routing": 0.02,
+      "letter_writer": 0.02
     },
-    "latency_ms": 38.19
+    "latency_ms": 292.16
   },
   {
     "claim_id": "CLM-GEN-DEV-0013",
@@ -1109,19 +1109,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.56,
-      "form_agent": 0.18,
-      "document_agent": 16.59,
-      "image_agent": 35.27,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.4,
-      "arbiter": 0.12,
-      "routing": 0.01,
+      "intake": 173.0,
+      "form_agent": 0.4,
+      "document_agent": 72.68,
+      "image_agent": 120.55,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.26,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.72,
+      "arbiter": 0.51,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 37.83
+    "latency_ms": 297.27
   },
   {
     "claim_id": "CLM-GEN-DEV-0014",
@@ -1206,19 +1206,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.99,
-      "form_agent": 0.19,
-      "document_agent": 11.97,
-      "image_agent": 96.83,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.16,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.09,
-      "routing": 0.01,
+      "intake": 267.6,
+      "form_agent": 0.4,
+      "document_agent": 61.49,
+      "image_agent": 292.43,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.25,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.9,
+      "arbiter": 0.49,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 99.76
+    "latency_ms": 563.71
   },
   {
     "claim_id": "CLM-GEN-DEV-0015",
@@ -1302,19 +1302,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.9,
-      "form_agent": 0.15,
-      "document_agent": 11.31,
-      "image_agent": 109.49,
+      "intake": 280.08,
+      "form_agent": 0.23,
+      "document_agent": 49.02,
+      "image_agent": 288.89,
       "evidence_store": 0.03,
-      "fraud_aggregator": 0.12,
+      "fraud_aggregator": 0.18,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.88,
+      "arbiter": 0.47,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 112.28
+    "latency_ms": 572.68
   },
   {
     "claim_id": "CLM-GEN-DEV-0016",
@@ -1382,19 +1382,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.66,
-      "form_agent": 0.17,
-      "document_agent": 15.91,
-      "image_agent": 31.53,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
-      "consistency_auditor": 0.02,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "intake": 146.65,
+      "form_agent": 0.37,
+      "document_agent": 54.12,
+      "image_agent": 88.61,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.26,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 0.57,
+      "arbiter": 0.15,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 34.04
+    "latency_ms": 238.18
   },
   {
     "claim_id": "CLM-GEN-DEV-0017",
@@ -1476,19 +1476,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.59,
-      "form_agent": 0.19,
-      "document_agent": 5.5,
-      "image_agent": 51.9,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.14,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.11,
-      "routing": 0.01,
+      "intake": 144.87,
+      "form_agent": 0.24,
+      "document_agent": 55.41,
+      "image_agent": 102.15,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.28,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.32,
+      "arbiter": 0.48,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 54.39
+    "latency_ms": 251.25
   },
   {
     "claim_id": "CLM-GEN-DEV-0018",
@@ -1566,19 +1566,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.96,
-      "form_agent": 0.16,
-      "document_agent": 14.09,
-      "image_agent": 72.6,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.09,
-      "routing": 0.01,
+      "intake": 211.0,
+      "form_agent": 0.21,
+      "document_agent": 66.37,
+      "image_agent": 201.92,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.25,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 0.73,
+      "arbiter": 0.44,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 75.34
+    "latency_ms": 416.46
   },
   {
     "claim_id": "CLM-GEN-DEV-0019",
@@ -1662,19 +1662,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.96,
-      "form_agent": 0.17,
-      "document_agent": 11.76,
-      "image_agent": 139.01,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.12,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "intake": 392.9,
+      "form_agent": 0.42,
+      "document_agent": 103.43,
+      "image_agent": 392.02,
+      "evidence_store": 0.07,
+      "fraud_aggregator": 0.42,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 2.14,
+      "arbiter": 1.12,
+      "routing": 0.03,
+      "letter_writer": 0.03
     },
-    "latency_ms": 141.82
+    "latency_ms": 791.26
   },
   {
     "claim_id": "CLM-GEN-DEV-0020",
@@ -1759,19 +1759,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.94,
-      "form_agent": 0.19,
-      "document_agent": 24.43,
-      "image_agent": 99.21,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.16,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.12,
+      "intake": 303.24,
+      "form_agent": 0.5,
+      "document_agent": 75.9,
+      "image_agent": 275.54,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.24,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.63,
+      "arbiter": 0.48,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 102.15
+    "latency_ms": 582.82
   },
   {
     "claim_id": "CLM-GEN-DEV-0021",
@@ -1838,19 +1838,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.88,
-      "form_agent": 0.19,
-      "document_agent": 8.62,
-      "image_agent": 29.83,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.21,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.75,
-      "arbiter": 0.1,
+      "intake": 343.18,
+      "form_agent": 0.5,
+      "document_agent": 97.78,
+      "image_agent": 189.34,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.26,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.95,
+      "arbiter": 0.16,
       "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 32.95
+    "latency_ms": 536.4
   },
   {
     "claim_id": "CLM-GEN-DEV-0022",
@@ -1934,19 +1934,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.16,
-      "form_agent": 0.17,
-      "document_agent": 5.16,
-      "image_agent": 83.6,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.14,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.13,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "intake": 236.19,
+      "form_agent": 0.21,
+      "document_agent": 53.58,
+      "image_agent": 195.8,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.3,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.39,
+      "arbiter": 0.43,
+      "routing": 0.02,
+      "letter_writer": 0.02
     },
-    "latency_ms": 86.6
+    "latency_ms": 436.08
   },
   {
     "claim_id": "CLM-GEN-DEV-0023",
@@ -2013,19 +2013,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.85,
-      "form_agent": 0.17,
-      "document_agent": 5.55,
-      "image_agent": 37.67,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "intake": 137.77,
+      "form_agent": 0.23,
+      "document_agent": 53.11,
+      "image_agent": 101.08,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.26,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.16,
+      "arbiter": 0.17,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 40.22
+    "latency_ms": 242.38
   },
   {
     "claim_id": "CLM-GEN-DEV-0024",
@@ -2086,19 +2086,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.46,
-      "form_agent": 0.19,
+      "intake": 69.38,
+      "form_agent": 0.27,
       "document_agent": 0.02,
-      "image_agent": 15.23,
+      "image_agent": 72.31,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.05,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.56,
+      "arbiter": 0.1,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 17.49
+    "latency_ms": 143.91
   },
   {
     "claim_id": "CLM-GEN-DEV-0025",
@@ -2180,19 +2180,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.86,
-      "form_agent": 0.21,
-      "document_agent": 5.37,
-      "image_agent": 71.8,
+      "intake": 216.65,
+      "form_agent": 0.29,
+      "document_agent": 66.24,
+      "image_agent": 233.34,
       "evidence_store": 0.03,
-      "fraud_aggregator": 0.13,
+      "fraud_aggregator": 0.17,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.51,
-      "arbiter": 0.13,
+      "contract_reasoner": 0.68,
+      "arbiter": 0.44,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 74.81
+    "latency_ms": 453.65
   },
   {
     "claim_id": "CLM-GEN-DEV-0026",
@@ -2268,19 +2268,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.67,
-      "form_agent": 0.18,
-      "document_agent": 20.11,
-      "image_agent": 53.2,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.09,
+      "intake": 196.41,
+      "form_agent": 0.4,
+      "document_agent": 71.46,
+      "image_agent": 123.36,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.21,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.65,
+      "arbiter": 0.4,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 55.87
+    "latency_ms": 323.35
   },
   {
     "claim_id": "CLM-GEN-DEV-0027",
@@ -2364,19 +2364,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.98,
-      "form_agent": 0.16,
-      "document_agent": 6.16,
-      "image_agent": 110.36,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.11,
+      "intake": 390.97,
+      "form_agent": 0.28,
+      "document_agent": 82.08,
+      "image_agent": 293.21,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.24,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.24,
+      "arbiter": 0.55,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 113.13
+    "latency_ms": 688.19
   },
   {
     "claim_id": "CLM-GEN-DEV-0028",
@@ -2460,19 +2460,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.99,
-      "form_agent": 0.19,
-      "document_agent": 7.67,
-      "image_agent": 111.5,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.11,
+      "intake": 284.64,
+      "form_agent": 0.25,
+      "document_agent": 59.14,
+      "image_agent": 278.8,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.19,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.4,
-      "arbiter": 0.12,
-      "routing": 0.01,
+      "contract_reasoner": 0.85,
+      "arbiter": 0.57,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 114.34
+    "latency_ms": 567.05
   },
   {
     "claim_id": "CLM-GEN-DEV-0029",
@@ -2539,19 +2539,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.79,
-      "form_agent": 0.15,
-      "document_agent": 21.76,
-      "image_agent": 28.04,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "intake": 220.91,
+      "form_agent": 0.2,
+      "document_agent": 61.79,
+      "image_agent": 132.68,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.13,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.06,
+      "contract_reasoner": 0.51,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 30.62
+    "latency_ms": 355.95
   },
   {
     "claim_id": "CLM-GEN-DEV-0030",
@@ -2616,19 +2616,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.78,
-      "form_agent": 0.18,
-      "document_agent": 0.01,
-      "image_agent": 135.65,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.05,
+      "intake": 218.64,
+      "form_agent": 0.22,
+      "document_agent": 0.03,
+      "image_agent": 270.88,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.07,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.48,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.52,
+      "arbiter": 0.1,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 138.2
+    "latency_ms": 491.71
   },
   {
     "claim_id": "CLM-GEN-DEV-0031",
@@ -2714,19 +2714,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.97,
-      "form_agent": 0.19,
-      "document_agent": 6.33,
-      "image_agent": 66.06,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.11,
+      "intake": 272.07,
+      "form_agent": 0.22,
+      "document_agent": 49.22,
+      "image_agent": 125.21,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.25,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.26,
+      "arbiter": 0.61,
       "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 69.1
+    "latency_ms": 401.05
   },
   {
     "claim_id": "CLM-GEN-DEV-0032",
@@ -2791,19 +2791,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.74,
-      "form_agent": 0.19,
-      "document_agent": 0.02,
-      "image_agent": 114.86,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.04,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.4,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "intake": 291.4,
+      "form_agent": 0.42,
+      "document_agent": 0.04,
+      "image_agent": 341.77,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.09,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.24,
+      "arbiter": 0.22,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 117.15
+    "latency_ms": 636.69
   },
   {
     "claim_id": "CLM-GEN-DEV-0033",
@@ -2864,19 +2864,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.45,
-      "form_agent": 0.17,
-      "document_agent": 0.01,
-      "image_agent": 56.05,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.05,
+      "intake": 73.47,
+      "form_agent": 0.22,
+      "document_agent": 0.05,
+      "image_agent": 103.49,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.08,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.08,
-      "routing": 0.01,
+      "contract_reasoner": 0.97,
+      "arbiter": 0.14,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 58.15
+    "latency_ms": 179.83
   },
   {
     "claim_id": "CLM-GEN-DEV-0034",
@@ -2939,19 +2939,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.53,
-      "form_agent": 0.2,
-      "document_agent": 0.02,
-      "image_agent": 0.19,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.03,
+      "intake": 127.37,
+      "form_agent": 0.41,
+      "document_agent": 0.03,
+      "image_agent": 22.21,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.06,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.83,
+      "arbiter": 0.3,
       "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 2.2
+    "latency_ms": 152.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0035",
@@ -2991,10 +2991,10 @@
     "citation_attempts": 0,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.69,
-      "letter_writer": 0.0
+      "intake": 128.97,
+      "letter_writer": 0.01
     },
-    "latency_ms": 0.8
+    "latency_ms": 129.19
   },
   {
     "claim_id": "CLM-GEN-DEV-0036",
@@ -3069,19 +3069,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.97,
-      "form_agent": 0.17,
-      "document_agent": 5.69,
-      "image_agent": 87.2,
+      "intake": 323.37,
+      "form_agent": 0.27,
+      "document_agent": 59.39,
+      "image_agent": 216.41,
       "evidence_store": 0.03,
-      "fraud_aggregator": 0.15,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.49,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "fraud_aggregator": 0.25,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.85,
+      "arbiter": 0.14,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 90.1
+    "latency_ms": 542.81
   },
   {
     "claim_id": "CLM-GEN-DEV-0037",
@@ -3161,19 +3161,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.92,
-      "form_agent": 0.16,
-      "document_agent": 13.85,
-      "image_agent": 43.98,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.49,
-      "arbiter": 0.13,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "intake": 126.78,
+      "form_agent": 0.3,
+      "document_agent": 56.56,
+      "image_agent": 95.66,
+      "evidence_store": 0.07,
+      "fraud_aggregator": 0.14,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 0.83,
+      "arbiter": 0.52,
+      "routing": 0.02,
+      "letter_writer": 0.02
     },
-    "latency_ms": 46.81
+    "latency_ms": 229.8
   },
   {
     "claim_id": "CLM-GEN-DEV-0038",
@@ -3244,19 +3244,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.24,
-      "form_agent": 0.17,
-      "document_agent": 2.59,
-      "image_agent": 124.97,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.04,
+      "intake": 256.51,
+      "form_agent": 0.35,
+      "document_agent": 50.33,
+      "image_agent": 355.87,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.07,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "contract_reasoner": 0.92,
+      "arbiter": 0.15,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 128.02
+    "latency_ms": 615.74
   },
   {
     "claim_id": "CLM-GEN-DEV-0039",
@@ -3340,19 +3340,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.94,
-      "form_agent": 0.16,
-      "document_agent": 19.24,
-      "image_agent": 113.33,
+      "intake": 240.65,
+      "form_agent": 0.25,
+      "document_agent": 70.36,
+      "image_agent": 341.54,
       "evidence_store": 0.03,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.19,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.12,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "contract_reasoner": 0.95,
+      "arbiter": 0.66,
+      "routing": 0.02,
+      "letter_writer": 0.02
     },
-    "latency_ms": 116.21
+    "latency_ms": 585.88
   },
   {
     "claim_id": "CLM-GEN-DEV-0040",
@@ -3425,19 +3425,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.95,
-      "form_agent": 0.14,
-      "document_agent": 8.87,
-      "image_agent": 125.91,
+      "intake": 342.04,
+      "form_agent": 0.37,
+      "document_agent": 62.74,
+      "image_agent": 376.64,
       "evidence_store": 0.04,
-      "fraud_aggregator": 0.25,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 1.05,
-      "arbiter": 0.11,
-      "routing": 0.01,
+      "fraud_aggregator": 0.29,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.22,
+      "arbiter": 0.38,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 129.62
+    "latency_ms": 723.47
   },
   {
     "claim_id": "CLM-GEN-DEV-0041",
@@ -3517,19 +3517,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.6,
-      "form_agent": 0.22,
-      "document_agent": 20.0,
-      "image_agent": 47.19,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "intake": 150.91,
+      "form_agent": 0.38,
+      "document_agent": 41.34,
+      "image_agent": 94.6,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.17,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.73,
+      "arbiter": 0.44,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 49.95
+    "latency_ms": 248.95
   },
   {
     "claim_id": "CLM-GEN-DEV-0042",
@@ -3598,19 +3598,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.83,
-      "form_agent": 0.18,
-      "document_agent": 12.26,
-      "image_agent": 38.96,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
+      "intake": 122.41,
+      "form_agent": 0.26,
+      "document_agent": 54.94,
+      "image_agent": 89.88,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.22,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.52,
+      "arbiter": 0.21,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 41.77
+    "latency_ms": 215.03
   },
   {
     "claim_id": "CLM-GEN-DEV-0043",
@@ -3683,19 +3683,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.93,
-      "form_agent": 0.17,
-      "document_agent": 18.7,
-      "image_agent": 110.27,
+      "intake": 268.71,
+      "form_agent": 0.4,
+      "document_agent": 45.9,
+      "image_agent": 267.55,
       "evidence_store": 0.03,
       "fraud_aggregator": 0.2,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.07,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "contract_reasoner": 0.91,
+      "arbiter": 0.32,
+      "routing": 0.02,
+      "letter_writer": 0.03
     },
-    "latency_ms": 113.28
+    "latency_ms": 539.82
   },
   {
     "claim_id": "CLM-GEN-DEV-0044",
@@ -3779,19 +3779,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.18,
-      "form_agent": 0.16,
-      "document_agent": 11.64,
-      "image_agent": 105.89,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "intake": 335.59,
+      "form_agent": 0.39,
+      "document_agent": 88.3,
+      "image_agent": 362.34,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.25,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.12,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "contract_reasoner": 0.81,
+      "arbiter": 0.74,
+      "routing": 0.02,
+      "letter_writer": 0.02
     },
-    "latency_ms": 108.93
+    "latency_ms": 702.72
   },
   {
     "claim_id": "CLM-GEN-DEV-0045",
@@ -3860,19 +3860,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.66,
-      "form_agent": 0.17,
-      "document_agent": 9.22,
-      "image_agent": 53.14,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.07,
+      "intake": 159.99,
+      "form_agent": 0.25,
+      "document_agent": 58.03,
+      "image_agent": 119.52,
+      "evidence_store": 0.06,
+      "fraud_aggregator": 0.43,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 1.78,
+      "arbiter": 0.25,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 55.82
+    "latency_ms": 284.29
   },
   {
     "claim_id": "CLM-GEN-DEV-0046",
@@ -3935,19 +3935,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.67,
-      "form_agent": 0.2,
-      "document_agent": 0.01,
-      "image_agent": 92.63,
+      "intake": 141.66,
+      "form_agent": 0.38,
+      "document_agent": 0.04,
+      "image_agent": 241.88,
       "evidence_store": 0.03,
-      "fraud_aggregator": 0.05,
+      "fraud_aggregator": 0.07,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.08,
-      "routing": 0.01,
+      "contract_reasoner": 0.88,
+      "arbiter": 0.18,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 95.03
+    "latency_ms": 387.11
   },
   {
     "claim_id": "CLM-GEN-DEV-0047",
@@ -4035,19 +4035,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.43,
-      "form_agent": 0.18,
-      "document_agent": 7.53,
-      "image_agent": 82.21,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.13,
-      "routing": 0.02,
-      "letter_writer": 0.01
+      "intake": 350.21,
+      "form_agent": 0.29,
+      "document_agent": 62.42,
+      "image_agent": 213.06,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.24,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.1,
+      "arbiter": 0.56,
+      "routing": 0.1,
+      "letter_writer": 0.02
     },
-    "latency_ms": 85.79
+    "latency_ms": 567.64
   },
   {
     "claim_id": "CLM-GEN-DEV-0048",
@@ -4116,19 +4116,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.67,
-      "form_agent": 0.19,
-      "document_agent": 6.16,
-      "image_agent": 51.16,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "intake": 123.3,
+      "form_agent": 0.31,
+      "document_agent": 45.96,
+      "image_agent": 111.83,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.16,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.68,
+      "arbiter": 0.12,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 53.66
+    "latency_ms": 238.31
   },
   {
     "claim_id": "CLM-GEN-DEV-0049",
@@ -4199,19 +4199,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.77,
-      "form_agent": 0.19,
-      "document_agent": 12.46,
-      "image_agent": 76.79,
+      "intake": 144.95,
+      "form_agent": 0.25,
+      "document_agent": 38.81,
+      "image_agent": 143.02,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.16,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.48,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "contract_reasoner": 0.63,
+      "arbiter": 0.28,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 79.52
+    "latency_ms": 290.65
   },
   {
     "claim_id": "CLM-GEN-DEV-0050",
@@ -4295,19 +4295,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.29,
-      "form_agent": 0.2,
-      "document_agent": 11.41,
-      "image_agent": 113.04,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.47,
-      "arbiter": 0.12,
+      "intake": 161.69,
+      "form_agent": 0.25,
+      "document_agent": 31.97,
+      "image_agent": 200.35,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.23,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.08,
+      "arbiter": 0.4,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 116.49
+    "latency_ms": 365.6
   },
   {
     "claim_id": "CLM-GEN-DEV-0051",
@@ -4378,19 +4378,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.05,
-      "form_agent": 0.16,
-      "document_agent": 13.73,
-      "image_agent": 117.51,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
+      "intake": 142.12,
+      "form_agent": 0.19,
+      "document_agent": 32.0,
+      "image_agent": 193.06,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.16,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.52,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 120.58
+    "latency_ms": 337.57
   },
   {
     "claim_id": "CLM-GEN-DEV-0052",
@@ -4461,19 +4461,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.81,
-      "form_agent": 0.19,
-      "document_agent": 5.94,
-      "image_agent": 77.69,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.12,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.58,
-      "arbiter": 0.14,
-      "routing": 0.02,
+      "intake": 106.6,
+      "form_agent": 0.27,
+      "document_agent": 41.76,
+      "image_agent": 168.28,
+      "evidence_store": 0.06,
+      "fraud_aggregator": 0.35,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 1.29,
+      "arbiter": 0.13,
+      "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 80.7
+    "latency_ms": 278.96
   },
   {
     "claim_id": "CLM-GEN-DEV-0053",
@@ -4553,19 +4553,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 2.48,
-      "form_agent": 0.2,
-      "document_agent": 13.05,
-      "image_agent": 111.93,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.17,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.48,
-      "arbiter": 0.1,
-      "routing": 0.01,
+      "intake": 162.57,
+      "form_agent": 0.62,
+      "document_agent": 24.45,
+      "image_agent": 266.48,
+      "evidence_store": 0.05,
+      "fraud_aggregator": 0.36,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 0.78,
+      "arbiter": 0.65,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 116.97
+    "latency_ms": 433.67
   },
   {
     "claim_id": "CLM-GEN-DEV-0054",
@@ -4647,19 +4647,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.93,
-      "form_agent": 0.2,
-      "document_agent": 18.97,
-      "image_agent": 70.78,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "intake": 91.31,
+      "form_agent": 0.44,
+      "document_agent": 43.06,
+      "image_agent": 145.17,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.19,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.61,
+      "arbiter": 0.43,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 73.6
+    "latency_ms": 240.27
   },
   {
     "claim_id": "CLM-GEN-DEV-0055",
@@ -4722,19 +4722,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.43,
-      "form_agent": 0.19,
-      "document_agent": 1.3,
-      "image_agent": 0.03,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.04,
+      "intake": 25.47,
+      "form_agent": 0.31,
+      "document_agent": 19.07,
+      "image_agent": 0.05,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.06,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.09,
-      "routing": 0.02,
-      "letter_writer": 0.01
+      "contract_reasoner": 0.9,
+      "arbiter": 0.16,
+      "routing": 0.03,
+      "letter_writer": 0.02
     },
-    "latency_ms": 3.18
+    "latency_ms": 47.69
   },
   {
     "claim_id": "CLM-GEN-DEV-0056",
@@ -4795,19 +4795,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.41,
-      "form_agent": 0.2,
-      "document_agent": 22.4,
-      "image_agent": 0.03,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "intake": 24.57,
+      "form_agent": 0.43,
+      "document_agent": 36.27,
+      "image_agent": 0.06,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.18,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "contract_reasoner": 0.68,
+      "arbiter": 0.11,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 24.54
+    "latency_ms": 63.72
   },
   {
     "claim_id": "CLM-GEN-DEV-0057",
@@ -4880,19 +4880,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.31,
-      "form_agent": 0.2,
-      "document_agent": 1.72,
-      "image_agent": 125.22,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.07,
+      "intake": 93.41,
+      "form_agent": 0.31,
+      "document_agent": 18.69,
+      "image_agent": 219.19,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "contract_reasoner": 0.99,
+      "arbiter": 0.18,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 128.43
+    "latency_ms": 316.05
   },
   {
     "claim_id": "CLM-GEN-DEV-0058",
@@ -4977,19 +4977,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.85,
-      "form_agent": 0.19,
-      "document_agent": 15.28,
-      "image_agent": 80.58,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.12,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "intake": 36.29,
+      "form_agent": 0.42,
+      "document_agent": 10.17,
+      "image_agent": 152.88,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.33,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.99,
+      "arbiter": 0.63,
+      "routing": 0.02,
+      "letter_writer": 0.02
     },
-    "latency_ms": 83.47
+    "latency_ms": 193.48
   },
   {
     "claim_id": "CLM-GEN-DEV-0059",
@@ -5073,19 +5073,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.73,
-      "form_agent": 0.21,
-      "document_agent": 11.81,
-      "image_agent": 71.77,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.48,
-      "arbiter": 0.12,
+      "intake": 1.82,
+      "form_agent": 0.46,
+      "document_agent": 5.48,
+      "image_agent": 118.8,
+      "evidence_store": 0.06,
+      "fraud_aggregator": 0.45,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 1.44,
+      "arbiter": 0.45,
       "routing": 0.01,
-      "letter_writer": 0.03
+      "letter_writer": 0.01
     },
-    "latency_ms": 74.58
+    "latency_ms": 125.45
   },
   {
     "claim_id": "CLM-GEN-DEV-0060",
@@ -5153,19 +5153,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.69,
-      "form_agent": 0.17,
-      "document_agent": 14.9,
-      "image_agent": 31.89,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.06,
+      "intake": 1.07,
+      "form_agent": 0.28,
+      "document_agent": 2.15,
+      "image_agent": 46.1,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.21,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.66,
+      "arbiter": 0.1,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 34.45
+    "latency_ms": 50.28
   },
   {
     "claim_id": "CLM-GEN-DEV-0061",
@@ -5226,19 +5226,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.43,
-      "form_agent": 0.19,
-      "document_agent": 0.01,
-      "image_agent": 51.49,
+      "intake": 0.54,
+      "form_agent": 0.61,
+      "document_agent": 0.05,
+      "image_agent": 55.49,
       "evidence_store": 0.03,
-      "fraud_aggregator": 0.04,
+      "fraud_aggregator": 0.06,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.61,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "contract_reasoner": 0.64,
+      "arbiter": 0.12,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 53.71
+    "latency_ms": 58.92
   },
   {
     "claim_id": "CLM-GEN-DEV-0062",
@@ -5309,19 +5309,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.74,
-      "form_agent": 0.19,
-      "document_agent": 13.04,
-      "image_agent": 83.16,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.17,
-      "consistency_auditor": 0.03,
-      "contract_reasoner": 0.49,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "intake": 1.26,
+      "form_agent": 0.26,
+      "document_agent": 2.68,
+      "image_agent": 98.09,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.21,
+      "consistency_auditor": 0.01,
+      "contract_reasoner": 0.69,
+      "arbiter": 0.28,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 85.8
+    "latency_ms": 102.3
   },
   {
     "claim_id": "CLM-GEN-DEV-0063",
@@ -5397,19 +5397,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.64,
-      "form_agent": 0.18,
-      "document_agent": 8.56,
-      "image_agent": 53.08,
+      "intake": 0.97,
+      "form_agent": 0.26,
+      "document_agent": 12.7,
+      "image_agent": 51.64,
       "evidence_store": 0.03,
-      "fraud_aggregator": 0.16,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.1,
-      "routing": 0.01,
+      "fraud_aggregator": 0.21,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.69,
+      "arbiter": 0.39,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 55.69
+    "latency_ms": 55.78
   },
   {
     "claim_id": "CLM-GEN-DEV-0064",
@@ -5478,19 +5478,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.9,
-      "form_agent": 0.2,
-      "document_agent": 6.24,
-      "image_agent": 67.6,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.15,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.08,
+      "intake": 1.17,
+      "form_agent": 0.27,
+      "document_agent": 7.3,
+      "image_agent": 90.45,
+      "evidence_store": 0.09,
+      "fraud_aggregator": 0.68,
+      "consistency_auditor": 0.07,
+      "contract_reasoner": 1.19,
+      "arbiter": 0.11,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 70.48
+    "latency_ms": 95.87
   },
   {
     "claim_id": "CLM-GEN-DEV-0065",
@@ -5570,19 +5570,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.07,
-      "form_agent": 0.16,
-      "document_agent": 12.05,
-      "image_agent": 122.73,
+      "intake": 1.54,
+      "form_agent": 0.76,
+      "document_agent": 14.06,
+      "image_agent": 126.33,
       "evidence_store": 0.03,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.19,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.1,
+      "contract_reasoner": 0.56,
+      "arbiter": 0.28,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 125.74
+    "latency_ms": 131.78
   },
   {
     "claim_id": "CLM-GEN-DEV-0066",
@@ -5668,19 +5668,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.04,
+      "intake": 1.02,
       "form_agent": 0.2,
-      "document_agent": 11.29,
-      "image_agent": 106.75,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
+      "document_agent": 29.44,
+      "image_agent": 111.01,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.2,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.12,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "contract_reasoner": 0.69,
+      "arbiter": 0.57,
+      "routing": 0.02,
+      "letter_writer": 0.02
     },
-    "latency_ms": 110.0
+    "latency_ms": 114.87
   },
   {
     "claim_id": "CLM-GEN-DEV-0067",
@@ -5741,19 +5741,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.41,
-      "form_agent": 0.18,
-      "document_agent": 13.67,
-      "image_agent": 0.02,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.11,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.08,
+      "intake": 0.56,
+      "form_agent": 0.27,
+      "document_agent": 16.64,
+      "image_agent": 0.05,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.24,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.35,
+      "arbiter": 0.1,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 15.74
+    "latency_ms": 20.55
   },
   {
     "claim_id": "CLM-GEN-DEV-0068",
@@ -5833,19 +5833,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.82,
-      "form_agent": 0.23,
-      "document_agent": 5.99,
-      "image_agent": 41.61,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.11,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.11,
+      "intake": 0.72,
+      "form_agent": 0.38,
+      "document_agent": 7.18,
+      "image_agent": 45.08,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.21,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 1.12,
+      "arbiter": 0.51,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 44.38
+    "latency_ms": 49.65
   },
   {
     "claim_id": "CLM-GEN-DEV-0069",
@@ -5906,19 +5906,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.41,
-      "form_agent": 0.2,
-      "document_agent": 14.42,
-      "image_agent": 0.02,
+      "intake": 0.45,
+      "form_agent": 0.22,
+      "document_agent": 2.23,
+      "image_agent": 0.03,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
+      "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.49,
-      "arbiter": 0.14,
-      "routing": 0.02,
+      "arbiter": 0.08,
+      "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 16.74
+    "latency_ms": 4.79
   },
   {
     "claim_id": "CLM-GEN-DEV-0070",
@@ -5996,19 +5996,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.03,
-      "form_agent": 0.18,
-      "document_agent": 5.24,
-      "image_agent": 72.7,
+      "intake": 0.95,
+      "form_agent": 0.35,
+      "document_agent": 10.29,
+      "image_agent": 83.42,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.16,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.49,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 75.64
+    "latency_ms": 87.08
   },
   {
     "claim_id": "CLM-GEN-DEV-0071",
@@ -6086,19 +6086,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.86,
-      "form_agent": 0.2,
-      "document_agent": 5.74,
-      "image_agent": 84.85,
+      "intake": 0.93,
+      "form_agent": 0.21,
+      "document_agent": 11.54,
+      "image_agent": 76.41,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.16,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.58,
+      "arbiter": 0.35,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 87.59
+    "latency_ms": 79.92
   },
   {
     "claim_id": "CLM-GEN-DEV-0072",
@@ -6138,10 +6138,10 @@
     "citation_attempts": 0,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.61,
+      "intake": 0.6,
       "letter_writer": 0.01
     },
-    "latency_ms": 0.72
+    "latency_ms": 0.71
   },
   {
     "claim_id": "CLM-GEN-DEV-0073",
@@ -6205,18 +6205,18 @@
     "schema_errors": 0,
     "stage_ms": {
       "intake": 0.28,
-      "form_agent": 0.16,
-      "document_agent": 17.84,
-      "image_agent": 0.02,
+      "form_agent": 0.21,
+      "document_agent": 5.83,
+      "image_agent": 0.03,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.05,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.4,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.09,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 19.64
+    "latency_ms": 7.84
   },
   {
     "claim_id": "CLM-GEN-DEV-0074",
@@ -6298,19 +6298,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.87,
-      "form_agent": 0.22,
-      "document_agent": 9.34,
-      "image_agent": 87.55,
+      "intake": 0.83,
+      "form_agent": 0.2,
+      "document_agent": 3.27,
+      "image_agent": 75.73,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 90.34
+    "latency_ms": 78.66
   },
   {
     "claim_id": "CLM-GEN-DEV-0075",
@@ -6350,10 +6350,10 @@
     "citation_attempts": 0,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.62,
+      "intake": 0.74,
       "letter_writer": 0.01
     },
-    "latency_ms": 0.74
+    "latency_ms": 0.85
   },
   {
     "claim_id": "CLM-GEN-DEV-0076",
@@ -6433,19 +6433,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.75,
-      "form_agent": 0.19,
-      "document_agent": 23.82,
-      "image_agent": 113.08,
+      "intake": 0.76,
+      "form_agent": 0.24,
+      "document_agent": 3.31,
+      "image_agent": 112.76,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.26,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 115.7
+    "latency_ms": 115.81
   },
   {
     "claim_id": "CLM-GEN-DEV-0077",
@@ -6523,19 +6523,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.81,
-      "form_agent": 0.17,
-      "document_agent": 13.17,
-      "image_agent": 83.31,
+      "intake": 0.8,
+      "form_agent": 0.19,
+      "document_agent": 20.62,
+      "image_agent": 89.79,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.43,
-      "arbiter": 0.1,
+      "arbiter": 0.28,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 85.87
+    "latency_ms": 92.81
   },
   {
     "claim_id": "CLM-GEN-DEV-0078",
@@ -6598,19 +6598,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.49,
+      "intake": 0.42,
       "form_agent": 0.17,
-      "document_agent": 16.67,
+      "document_agent": 1.55,
       "image_agent": 0.03,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.04,
       "consistency_auditor": 0.02,
-      "contract_reasoner": 0.44,
+      "contract_reasoner": 0.41,
       "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 18.81
+    "latency_ms": 3.45
   },
   {
     "claim_id": "CLM-GEN-DEV-0079",
@@ -6673,19 +6673,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.48,
-      "form_agent": 0.25,
-      "document_agent": 0.04,
-      "image_agent": 0.37,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.06,
+      "intake": 0.49,
+      "form_agent": 0.21,
+      "document_agent": 0.01,
+      "image_agent": 0.22,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.04,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.56,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.08,
       "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 3.01
+    "latency_ms": 2.24
   },
   {
     "claim_id": "CLM-GEN-DEV-0080",
@@ -6752,19 +6752,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.76,
+      "intake": 0.74,
       "form_agent": 0.19,
-      "document_agent": 4.88,
-      "image_agent": 29.54,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.15,
+      "document_agent": 15.55,
+      "image_agent": 29.29,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.51,
+      "contract_reasoner": 0.46,
       "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 32.5
+    "latency_ms": 31.92
   },
   {
     "claim_id": "CLM-GEN-DEV-0081",
@@ -6850,19 +6850,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.09,
+      "intake": 0.91,
       "form_agent": 0.21,
-      "document_agent": 12.99,
-      "image_agent": 113.28,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.16,
+      "document_agent": 12.01,
+      "image_agent": 104.1,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.18,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.49,
-      "arbiter": 0.13,
+      "contract_reasoner": 0.59,
+      "arbiter": 0.38,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 116.42
+    "latency_ms": 107.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0082",
@@ -6946,19 +6946,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.27,
-      "form_agent": 0.17,
-      "document_agent": 14.47,
-      "image_agent": 113.96,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "intake": 1.19,
+      "form_agent": 0.23,
+      "document_agent": 3.69,
+      "image_agent": 115.81,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.18,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.12,
-      "routing": 0.01,
+      "contract_reasoner": 0.69,
+      "arbiter": 0.48,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 117.21
+    "latency_ms": 120.07
   },
   {
     "claim_id": "CLM-GEN-DEV-0083",
@@ -7025,19 +7025,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.78,
-      "form_agent": 0.21,
-      "document_agent": 0.02,
-      "image_agent": 52.53,
+      "intake": 1.24,
+      "form_agent": 0.83,
+      "document_agent": 0.05,
+      "image_agent": 67.92,
       "evidence_store": 0.03,
-      "fraud_aggregator": 0.05,
+      "fraud_aggregator": 0.06,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.07,
-      "routing": 0.02,
+      "contract_reasoner": 0.63,
+      "arbiter": 0.1,
+      "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 54.97
+    "latency_ms": 72.7
   },
   {
     "claim_id": "CLM-GEN-DEV-0084",
@@ -7098,19 +7098,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.43,
-      "form_agent": 0.15,
-      "document_agent": 22.33,
-      "image_agent": 0.02,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.1,
+      "intake": 0.62,
+      "form_agent": 0.27,
+      "document_agent": 9.58,
+      "image_agent": 0.04,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.06,
-      "routing": 0.01,
+      "contract_reasoner": 0.68,
+      "arbiter": 0.12,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 24.55
+    "latency_ms": 13.16
   },
   {
     "claim_id": "CLM-GEN-DEV-0085",
@@ -7186,19 +7186,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.61,
-      "form_agent": 0.15,
-      "document_agent": 8.72,
-      "image_agent": 61.01,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.09,
+      "intake": 0.88,
+      "form_agent": 0.21,
+      "document_agent": 7.52,
+      "image_agent": 60.73,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.22,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.68,
+      "arbiter": 0.38,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 63.53
+    "latency_ms": 65.02
   },
   {
     "claim_id": "CLM-GEN-DEV-0086",
@@ -7274,19 +7274,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.58,
-      "form_agent": 0.17,
-      "document_agent": 15.83,
-      "image_agent": 49.68,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.09,
+      "intake": 0.91,
+      "form_agent": 0.27,
+      "document_agent": 4.33,
+      "image_agent": 62.65,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.21,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.67,
+      "arbiter": 0.42,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 52.45
+    "latency_ms": 66.61
   },
   {
     "claim_id": "CLM-GEN-DEV-0087",
@@ -7362,19 +7362,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.62,
-      "form_agent": 0.23,
-      "document_agent": 13.42,
-      "image_agent": 46.18,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.09,
+      "intake": 0.87,
+      "form_agent": 0.28,
+      "document_agent": 12.79,
+      "image_agent": 65.31,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.23,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.66,
+      "arbiter": 0.4,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 48.72
+    "latency_ms": 69.1
   },
   {
     "claim_id": "CLM-GEN-DEV-0088",
@@ -7456,19 +7456,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.78,
-      "form_agent": 0.17,
-      "document_agent": 4.94,
-      "image_agent": 79.73,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.11,
+      "intake": 1.26,
+      "form_agent": 0.26,
+      "document_agent": 2.06,
+      "image_agent": 105.42,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.68,
+      "arbiter": 0.45,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 82.51
+    "latency_ms": 109.69
   },
   {
     "claim_id": "CLM-GEN-DEV-0089",
@@ -7537,19 +7537,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.83,
-      "form_agent": 0.19,
-      "document_agent": 8.16,
-      "image_agent": 66.31,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.18,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "intake": 1.18,
+      "form_agent": 0.29,
+      "document_agent": 10.16,
+      "image_agent": 93.48,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.2,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.63,
+      "arbiter": 0.11,
+      "routing": 0.06,
       "letter_writer": 0.01
     },
-    "latency_ms": 69.11
+    "latency_ms": 97.56
   },
   {
     "claim_id": "CLM-GEN-DEV-0090",
@@ -7625,19 +7625,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.66,
-      "form_agent": 0.18,
-      "document_agent": 6.18,
-      "image_agent": 60.76,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
+      "intake": 0.89,
+      "form_agent": 0.26,
+      "document_agent": 9.31,
+      "image_agent": 50.48,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.2,
       "consistency_auditor": 0.02,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.66,
+      "arbiter": 0.32,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 63.34
+    "latency_ms": 54.34
   },
   {
     "claim_id": "CLM-GEN-DEV-0091",
@@ -7698,19 +7698,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.42,
-      "form_agent": 0.16,
-      "document_agent": 0.03,
-      "image_agent": 53.26,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.05,
+      "intake": 0.65,
+      "form_agent": 0.27,
+      "document_agent": 0.02,
+      "image_agent": 50.48,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.07,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "contract_reasoner": 0.66,
+      "arbiter": 0.11,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 55.5
+    "latency_ms": 53.74
   },
   {
     "claim_id": "CLM-GEN-DEV-0092",
@@ -7790,19 +7790,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.03,
-      "form_agent": 0.17,
-      "document_agent": 18.74,
-      "image_agent": 118.13,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.09,
-      "routing": 0.01,
+      "intake": 1.44,
+      "form_agent": 0.35,
+      "document_agent": 18.38,
+      "image_agent": 151.49,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.22,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.69,
+      "arbiter": 0.33,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 121.25
+    "latency_ms": 156.38
   },
   {
     "claim_id": "CLM-GEN-DEV-0093",
@@ -7863,19 +7863,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.4,
-      "form_agent": 0.15,
-      "document_agent": 5.52,
-      "image_agent": 0.03,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.11,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.06,
-      "routing": 0.01,
+      "intake": 0.58,
+      "form_agent": 0.34,
+      "document_agent": 2.22,
+      "image_agent": 0.04,
+      "evidence_store": 0.06,
+      "fraud_aggregator": 0.36,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 1.57,
+      "arbiter": 0.12,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 7.53
+    "latency_ms": 6.75
   },
   {
     "claim_id": "CLM-GEN-DEV-0094",
@@ -7944,19 +7944,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.79,
-      "form_agent": 0.19,
-      "document_agent": 8.47,
-      "image_agent": 65.79,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
-      "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.07,
-      "routing": 0.01,
+      "intake": 1.16,
+      "form_agent": 0.26,
+      "document_agent": 4.77,
+      "image_agent": 95.93,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.19,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.64,
+      "arbiter": 0.11,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 68.39
+    "latency_ms": 100.0
   },
   {
     "claim_id": "CLM-GEN-DEV-0095",
@@ -8025,19 +8025,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.96,
-      "form_agent": 0.15,
-      "document_agent": 19.95,
-      "image_agent": 41.59,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
+      "intake": 1.59,
+      "form_agent": 0.25,
+      "document_agent": 4.5,
+      "image_agent": 66.32,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.2,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.06,
+      "contract_reasoner": 0.65,
+      "arbiter": 0.1,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 44.25
+    "latency_ms": 70.86
   },
   {
     "claim_id": "CLM-GEN-DEV-0096",
@@ -8098,19 +8098,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.43,
-      "form_agent": 0.17,
-      "document_agent": 0.02,
-      "image_agent": 50.31,
+      "intake": 0.62,
+      "form_agent": 0.25,
+      "document_agent": 0.03,
+      "image_agent": 54.8,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.04,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.06,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.1,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 52.43
+    "latency_ms": 57.37
   },
   {
     "claim_id": "CLM-GEN-DEV-0097",
@@ -8196,19 +8196,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.85,
+      "intake": 1.0,
       "form_agent": 0.2,
-      "document_agent": 12.65,
-      "image_agent": 50.0,
+      "document_agent": 2.68,
+      "image_agent": 48.77,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.41,
-      "arbiter": 0.11,
+      "arbiter": 0.29,
       "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 52.78
+    "latency_ms": 51.77
   },
   {
     "claim_id": "CLM-GEN-DEV-0098",
@@ -8290,19 +8290,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.07,
+      "intake": 0.93,
       "form_agent": 0.17,
-      "document_agent": 13.23,
-      "image_agent": 50.71,
+      "document_agent": 2.63,
+      "image_agent": 45.79,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.43,
-      "arbiter": 0.09,
+      "arbiter": 0.29,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 54.21
+    "latency_ms": 48.82
   },
   {
     "claim_id": "CLM-GEN-DEV-0099",
@@ -8386,19 +8386,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.97,
-      "form_agent": 0.18,
-      "document_agent": 18.83,
-      "image_agent": 115.53,
-      "evidence_store": 0.03,
+      "intake": 1.39,
+      "form_agent": 0.22,
+      "document_agent": 3.5,
+      "image_agent": 111.83,
+      "evidence_store": 0.02,
       "fraud_aggregator": 0.13,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.32,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 118.43
+    "latency_ms": 115.49
   },
   {
     "claim_id": "CLM-GEN-DEV-0100",
@@ -8478,19 +8478,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.67,
+      "intake": 0.92,
       "form_agent": 0.17,
-      "document_agent": 15.95,
-      "image_agent": 51.17,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "document_agent": 3.26,
+      "image_agent": 47.79,
+      "evidence_store": 0.04,
+      "fraud_aggregator": 0.21,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.12,
-      "routing": 0.01,
-      "letter_writer": 0.01
+      "contract_reasoner": 0.88,
+      "arbiter": 0.55,
+      "routing": 0.02,
+      "letter_writer": 0.02
     },
-    "latency_ms": 53.75
+    "latency_ms": 51.98
   },
   {
     "claim_id": "CLM-GEN-DEV-0101",
@@ -8574,19 +8574,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.07,
-      "form_agent": 0.14,
-      "document_agent": 5.57,
-      "image_agent": 116.04,
+      "intake": 1.73,
+      "form_agent": 0.35,
+      "document_agent": 7.03,
+      "image_agent": 133.79,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.11,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.31,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 119.0
+    "latency_ms": 138.1
   },
   {
     "claim_id": "CLM-GEN-DEV-0102",
@@ -8655,19 +8655,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.8,
-      "form_agent": 0.16,
-      "document_agent": 12.53,
-      "image_agent": 78.96,
+      "intake": 0.82,
+      "form_agent": 0.15,
+      "document_agent": 12.49,
+      "image_agent": 67.96,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.45,
-      "arbiter": 0.08,
+      "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 81.5
+    "latency_ms": 70.67
   },
   {
     "claim_id": "CLM-GEN-DEV-0103",
@@ -8734,19 +8734,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.87,
-      "form_agent": 0.21,
-      "document_agent": 5.38,
-      "image_agent": 29.47,
+      "intake": 1.03,
+      "form_agent": 0.19,
+      "document_agent": 1.23,
+      "image_agent": 29.3,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
+      "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
+      "contract_reasoner": 0.44,
       "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 32.19
+    "latency_ms": 32.31
   },
   {
     "claim_id": "CLM-GEN-DEV-0104",
@@ -8814,18 +8814,18 @@
     "schema_errors": 0,
     "stage_ms": {
       "intake": 0.81,
-      "form_agent": 0.18,
-      "document_agent": 8.75,
-      "image_agent": 29.77,
+      "form_agent": 0.19,
+      "document_agent": 6.27,
+      "image_agent": 32.56,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "fraud_aggregator": 0.13,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.44,
-      "arbiter": 0.07,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 32.33
+    "latency_ms": 35.24
   },
   {
     "claim_id": "CLM-GEN-DEV-0105",
@@ -8888,19 +8888,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.66,
+      "intake": 0.68,
       "form_agent": 0.21,
-      "document_agent": 0.01,
-      "image_agent": 83.09,
+      "document_agent": 0.02,
+      "image_agent": 68.15,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.05,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.42,
-      "arbiter": 0.06,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 85.31
+    "latency_ms": 70.58
   },
   {
     "claim_id": "CLM-GEN-DEV-0106",
@@ -8980,19 +8980,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.86,
-      "form_agent": 0.18,
-      "document_agent": 16.16,
-      "image_agent": 48.43,
+      "intake": 0.65,
+      "form_agent": 0.19,
+      "document_agent": 17.92,
+      "image_agent": 51.95,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.31,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 51.19
+    "latency_ms": 54.95
   },
   {
     "claim_id": "CLM-GEN-DEV-0107",
@@ -9068,19 +9068,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.63,
-      "form_agent": 0.21,
-      "document_agent": 12.74,
-      "image_agent": 38.59,
+      "intake": 0.67,
+      "form_agent": 0.16,
+      "document_agent": 12.07,
+      "image_agent": 39.77,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.27,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 41.35
+    "latency_ms": 42.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0108",
@@ -9120,10 +9120,10 @@
     "citation_attempts": 0,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.93,
+      "intake": 1.07,
       "letter_writer": 0.01
     },
-    "latency_ms": 1.04
+    "latency_ms": 1.2
   },
   {
     "claim_id": "CLM-GEN-DEV-0109",
@@ -9207,19 +9207,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.8,
+      "intake": 0.79,
       "form_agent": 0.17,
-      "document_agent": 8.11,
-      "image_agent": 126.86,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.17,
+      "document_agent": 21.16,
+      "image_agent": 137.94,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.65,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.31,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 129.85
+    "latency_ms": 141.0
   },
   {
     "claim_id": "CLM-GEN-DEV-0110",
@@ -9302,19 +9302,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.77,
+      "intake": 0.88,
       "form_agent": 0.16,
-      "document_agent": 14.28,
-      "image_agent": 81.03,
+      "document_agent": 7.84,
+      "image_agent": 69.83,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.16,
       "consistency_auditor": 0.02,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.11,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.42,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 83.84
+    "latency_ms": 72.91
   },
   {
     "claim_id": "CLM-GEN-DEV-0111",
@@ -9398,19 +9398,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.96,
-      "form_agent": 0.23,
-      "document_agent": 20.6,
-      "image_agent": 113.15,
+      "intake": 1.0,
+      "form_agent": 0.19,
+      "document_agent": 7.56,
+      "image_agent": 100.38,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
+      "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.13,
+      "contract_reasoner": 0.46,
+      "arbiter": 0.32,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 116.09
+    "latency_ms": 103.65
   },
   {
     "claim_id": "CLM-GEN-DEV-0112",
@@ -9495,18 +9495,18 @@
     "schema_errors": 0,
     "stage_ms": {
       "intake": 0.96,
-      "form_agent": 0.21,
-      "document_agent": 12.33,
-      "image_agent": 100.73,
+      "form_agent": 0.19,
+      "document_agent": 20.95,
+      "image_agent": 102.55,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.13,
+      "contract_reasoner": 0.42,
+      "arbiter": 0.31,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 103.53
+    "latency_ms": 105.76
   },
   {
     "claim_id": "CLM-GEN-DEV-0113",
@@ -9582,19 +9582,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.6,
-      "form_agent": 0.18,
-      "document_agent": 12.93,
-      "image_agent": 50.91,
+      "intake": 0.64,
+      "form_agent": 0.17,
+      "document_agent": 12.08,
+      "image_agent": 49.75,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.47,
+      "arbiter": 0.27,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 53.42
+    "latency_ms": 52.58
   },
   {
     "claim_id": "CLM-GEN-DEV-0114",
@@ -9665,19 +9665,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.92,
-      "form_agent": 0.19,
-      "document_agent": 16.97,
-      "image_agent": 86.72,
-      "evidence_store": 0.04,
-      "fraud_aggregator": 0.27,
+      "intake": 0.81,
+      "form_agent": 0.17,
+      "document_agent": 13.06,
+      "image_agent": 77.62,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.64,
-      "arbiter": 0.13,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.2,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 90.08
+    "latency_ms": 80.35
   },
   {
     "claim_id": "CLM-GEN-DEV-0115",
@@ -9747,18 +9747,18 @@
     "schema_errors": 0,
     "stage_ms": {
       "intake": 0.85,
-      "form_agent": 0.19,
-      "document_agent": 1.25,
-      "image_agent": 85.36,
+      "form_agent": 0.16,
+      "document_agent": 1.16,
+      "image_agent": 69.49,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.05,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
+      "contract_reasoner": 0.44,
       "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 88.08
+    "latency_ms": 71.98
   },
   {
     "claim_id": "CLM-GEN-DEV-0116",
@@ -9838,19 +9838,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.64,
-      "form_agent": 0.19,
-      "document_agent": 5.45,
-      "image_agent": 39.33,
+      "intake": 0.63,
+      "form_agent": 0.17,
+      "document_agent": 5.17,
+      "image_agent": 59.21,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.11,
+      "fraud_aggregator": 0.13,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 41.69
+    "latency_ms": 61.8
   },
   {
     "claim_id": "CLM-GEN-DEV-0117",
@@ -9926,19 +9926,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.57,
-      "form_agent": 0.19,
-      "document_agent": 8.37,
-      "image_agent": 49.63,
+      "intake": 0.62,
+      "form_agent": 0.18,
+      "document_agent": 3.35,
+      "image_agent": 65.05,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.27,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 52.15
+    "latency_ms": 67.87
   },
   {
     "claim_id": "CLM-GEN-DEV-0118",
@@ -10001,19 +10001,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.58,
-      "form_agent": 0.18,
+      "intake": 0.73,
+      "form_agent": 0.19,
       "document_agent": 0.01,
-      "image_agent": 81.78,
+      "image_agent": 69.85,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.05,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.42,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 84.47
+    "latency_ms": 72.27
   },
   {
     "claim_id": "CLM-GEN-DEV-0119",
@@ -10097,19 +10097,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.06,
-      "form_agent": 0.18,
-      "document_agent": 17.98,
-      "image_agent": 117.51,
+      "intake": 1.01,
+      "form_agent": 0.2,
+      "document_agent": 8.26,
+      "image_agent": 102.72,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
+      "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.11,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 120.72
+    "latency_ms": 105.88
   },
   {
     "claim_id": "CLM-GEN-DEV-0120",
@@ -10185,19 +10185,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.55,
+      "intake": 0.62,
       "form_agent": 0.17,
-      "document_agent": 26.18,
-      "image_agent": 52.76,
+      "document_agent": 20.47,
+      "image_agent": 47.85,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.23,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 55.27
+    "latency_ms": 50.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0121",
@@ -10281,19 +10281,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.01,
-      "form_agent": 0.19,
-      "document_agent": 5.91,
-      "image_agent": 117.41,
+      "intake": 1.21,
+      "form_agent": 0.21,
+      "document_agent": 13.23,
+      "image_agent": 127.5,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.32,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 120.33
+    "latency_ms": 131.04
   },
   {
     "claim_id": "CLM-GEN-DEV-0122",
@@ -10364,19 +10364,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.8,
+      "intake": 0.97,
       "form_agent": 0.19,
-      "document_agent": 23.86,
-      "image_agent": 83.53,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
+      "document_agent": 13.55,
+      "image_agent": 90.56,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.17,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.72,
+      "arbiter": 0.25,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 86.31
+    "latency_ms": 94.06
   },
   {
     "claim_id": "CLM-GEN-DEV-0123",
@@ -10445,19 +10445,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.57,
-      "form_agent": 0.21,
-      "document_agent": 1.29,
-      "image_agent": 38.97,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.07,
+      "intake": 0.84,
+      "form_agent": 0.24,
+      "document_agent": 2.81,
+      "image_agent": 57.09,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.1,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.51,
+      "arbiter": 0.09,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 41.29
+    "latency_ms": 60.13
   },
   {
     "claim_id": "CLM-GEN-DEV-0124",
@@ -10522,19 +10522,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.75,
-      "form_agent": 0.19,
-      "document_agent": 0.01,
-      "image_agent": 110.14,
+      "intake": 0.97,
+      "form_agent": 0.21,
+      "document_agent": 0.03,
+      "image_agent": 117.02,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.05,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.69,
+      "arbiter": 0.09,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 112.53
+    "latency_ms": 120.15
   },
   {
     "claim_id": "CLM-GEN-DEV-0125",
@@ -10610,19 +10610,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.56,
-      "form_agent": 0.17,
-      "document_agent": 15.23,
-      "image_agent": 43.34,
+      "intake": 0.75,
+      "form_agent": 0.18,
+      "document_agent": 8.41,
+      "image_agent": 38.78,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.29,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 45.8
+    "latency_ms": 41.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0126",
@@ -10700,19 +10700,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.0,
-      "form_agent": 0.19,
-      "document_agent": 5.08,
-      "image_agent": 83.22,
+      "intake": 0.97,
+      "form_agent": 0.2,
+      "document_agent": 19.01,
+      "image_agent": 93.99,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.47,
+      "arbiter": 0.27,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 86.15
+    "latency_ms": 97.04
   },
   {
     "claim_id": "CLM-GEN-DEV-0127",
@@ -10781,19 +10781,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.91,
-      "form_agent": 0.17,
-      "document_agent": 19.18,
-      "image_agent": 65.06,
-      "evidence_store": 0.03,
+      "intake": 0.96,
+      "form_agent": 0.27,
+      "document_agent": 21.69,
+      "image_agent": 69.27,
+      "evidence_store": 0.02,
       "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.46,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 67.81
+    "latency_ms": 72.29
   },
   {
     "claim_id": "CLM-GEN-DEV-0128",
@@ -10875,19 +10875,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.91,
-      "form_agent": 0.17,
-      "document_agent": 11.45,
-      "image_agent": 71.67,
+      "intake": 0.86,
+      "form_agent": 0.2,
+      "document_agent": 7.7,
+      "image_agent": 69.52,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 74.5
+    "latency_ms": 72.57
   },
   {
     "claim_id": "CLM-GEN-DEV-0129",
@@ -10954,10 +10954,10 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.15,
-      "form_agent": 0.16,
-      "document_agent": 13.42,
-      "image_agent": 30.83,
+      "intake": 0.87,
+      "form_agent": 0.17,
+      "document_agent": 16.21,
+      "image_agent": 32.01,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
@@ -10966,7 +10966,7 @@
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 33.79
+    "latency_ms": 35.03
   },
   {
     "claim_id": "CLM-GEN-DEV-0130",
@@ -11039,19 +11039,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.97,
-      "form_agent": 0.15,
-      "document_agent": 8.36,
-      "image_agent": 106.04,
+      "intake": 1.02,
+      "form_agent": 0.16,
+      "document_agent": 21.32,
+      "image_agent": 101.97,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "fraud_aggregator": 0.17,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
+      "contract_reasoner": 0.47,
       "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 108.79
+    "latency_ms": 105.0
   },
   {
     "claim_id": "CLM-GEN-DEV-0131",
@@ -11131,19 +11131,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.59,
-      "form_agent": 0.18,
-      "document_agent": 13.27,
-      "image_agent": 50.57,
+      "intake": 0.6,
+      "form_agent": 0.16,
+      "document_agent": 1.37,
+      "image_agent": 49.35,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 53.05
+    "latency_ms": 51.93
   },
   {
     "claim_id": "CLM-GEN-DEV-0132",
@@ -11206,19 +11206,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.41,
-      "form_agent": 0.18,
-      "document_agent": 9.73,
-      "image_agent": 0.02,
+      "intake": 0.57,
+      "form_agent": 0.19,
+      "document_agent": 1.14,
+      "image_agent": 0.03,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.05,
+      "fraud_aggregator": 0.04,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
+      "contract_reasoner": 0.39,
       "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 11.89
+    "latency_ms": 3.09
   },
   {
     "claim_id": "CLM-GEN-DEV-0133",
@@ -11298,19 +11298,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.65,
-      "form_agent": 0.18,
-      "document_agent": 13.26,
-      "image_agent": 52.45,
+      "intake": 0.52,
+      "form_agent": 0.16,
+      "document_agent": 2.65,
+      "image_agent": 44.94,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.11,
+      "contract_reasoner": 0.41,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 54.96
+    "latency_ms": 47.42
   },
   {
     "claim_id": "CLM-GEN-DEV-0134",
@@ -11377,19 +11377,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.72,
-      "form_agent": 0.17,
-      "document_agent": 18.88,
-      "image_agent": 31.67,
+      "intake": 0.8,
+      "form_agent": 0.16,
+      "document_agent": 3.03,
+      "image_agent": 30.83,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.06,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 34.17
+    "latency_ms": 33.3
   },
   {
     "claim_id": "CLM-GEN-DEV-0135",
@@ -11471,19 +11471,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.74,
-      "form_agent": 0.19,
-      "document_agent": 13.38,
-      "image_agent": 78.53,
+      "intake": 0.79,
+      "form_agent": 0.18,
+      "document_agent": 5.13,
+      "image_agent": 86.19,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.11,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 81.23
+    "latency_ms": 89.15
   },
   {
     "claim_id": "CLM-GEN-DEV-0136",
@@ -11550,19 +11550,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.67,
-      "form_agent": 0.15,
-      "document_agent": 12.14,
-      "image_agent": 0.17,
+      "intake": 0.73,
+      "form_agent": 0.14,
+      "document_agent": 1.38,
+      "image_agent": 0.2,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.1,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.06,
+      "contract_reasoner": 0.46,
+      "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 14.41
+    "latency_ms": 3.65
   },
   {
     "claim_id": "CLM-GEN-DEV-0137",
@@ -11646,19 +11646,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.94,
-      "form_agent": 0.16,
-      "document_agent": 18.22,
-      "image_agent": 116.4,
+      "intake": 1.16,
+      "form_agent": 0.15,
+      "document_agent": 3.9,
+      "image_agent": 106.64,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.11,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.31,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 119.21
+    "latency_ms": 109.86
   },
   {
     "claim_id": "CLM-GEN-DEV-0138",
@@ -11721,19 +11721,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.56,
-      "form_agent": 0.15,
-      "document_agent": 0.02,
-      "image_agent": 81.49,
+      "intake": 0.99,
+      "form_agent": 0.14,
+      "document_agent": 0.01,
+      "image_agent": 88.18,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.05,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 83.6
+    "latency_ms": 90.72
   },
   {
     "claim_id": "CLM-GEN-DEV-0139",
@@ -11813,19 +11813,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.59,
+      "intake": 0.58,
       "form_agent": 0.17,
-      "document_agent": 5.4,
-      "image_agent": 53.34,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
+      "document_agent": 17.04,
+      "image_agent": 43.5,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.19,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.11,
+      "contract_reasoner": 0.68,
+      "arbiter": 0.33,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 55.81
+    "latency_ms": 46.75
   },
   {
     "claim_id": "CLM-GEN-DEV-0140",
@@ -11886,19 +11886,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.44,
-      "form_agent": 0.21,
+      "intake": 0.49,
+      "form_agent": 0.17,
       "document_agent": 0.02,
-      "image_agent": 47.54,
+      "image_agent": 52.57,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.04,
+      "fraud_aggregator": 0.05,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.06,
+      "contract_reasoner": 0.46,
+      "arbiter": 0.09,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 49.81
+    "latency_ms": 54.85
   },
   {
     "claim_id": "CLM-GEN-DEV-0141",
@@ -11982,19 +11982,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.86,
-      "form_agent": 0.18,
-      "document_agent": 23.38,
-      "image_agent": 113.22,
+      "intake": 1.19,
+      "form_agent": 0.21,
+      "document_agent": 3.93,
+      "image_agent": 106.55,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "fraud_aggregator": 0.13,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.31,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 116.12
+    "latency_ms": 110.02
   },
   {
     "claim_id": "CLM-GEN-DEV-0142",
@@ -12072,19 +12072,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.8,
-      "form_agent": 0.18,
-      "document_agent": 17.15,
-      "image_agent": 89.44,
+      "intake": 0.76,
+      "form_agent": 0.19,
+      "document_agent": 5.12,
+      "image_agent": 94.6,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.48,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 92.2
+    "latency_ms": 97.63
   },
   {
     "claim_id": "CLM-GEN-DEV-0143",
@@ -12169,19 +12169,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.8,
-      "form_agent": 0.19,
-      "document_agent": 10.99,
-      "image_agent": 76.83,
+      "intake": 0.78,
+      "form_agent": 0.22,
+      "document_agent": 3.51,
+      "image_agent": 70.17,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.16,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.36,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 79.49
+    "latency_ms": 73.82
   },
   {
     "claim_id": "CLM-GEN-DEV-0144",
@@ -12250,19 +12250,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.64,
-      "form_agent": 0.19,
-      "document_agent": 14.49,
-      "image_agent": 14.09,
+      "intake": 0.68,
+      "form_agent": 0.18,
+      "document_agent": 1.32,
+      "image_agent": 14.21,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.4,
-      "arbiter": 0.06,
+      "contract_reasoner": 0.42,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 16.8
+    "latency_ms": 16.71
   },
   {
     "claim_id": "CLM-GEN-DEV-0145",
@@ -12329,19 +12329,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.69,
-      "form_agent": 0.16,
-      "document_agent": 11.17,
-      "image_agent": 0.15,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.1,
+      "intake": 0.73,
+      "form_agent": 0.17,
+      "document_agent": 16.94,
+      "image_agent": 0.33,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.18,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.06,
-      "routing": 0.01,
+      "contract_reasoner": 0.95,
+      "arbiter": 0.11,
+      "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 13.46
+    "latency_ms": 19.99
   },
   {
     "claim_id": "CLM-GEN-DEV-0146",
@@ -12402,19 +12402,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.58,
-      "form_agent": 0.19,
-      "document_agent": 15.17,
-      "image_agent": 0.04,
-      "evidence_store": 0.06,
-      "fraud_aggregator": 0.33,
+      "intake": 0.44,
+      "form_agent": 0.21,
+      "document_agent": 14.64,
+      "image_agent": 0.03,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.11,
       "consistency_auditor": 0.02,
-      "contract_reasoner": 1.11,
-      "arbiter": 0.12,
-      "routing": 0.02,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.07,
+      "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 19.1
+    "latency_ms": 16.79
   },
   {
     "claim_id": "CLM-GEN-DEV-0147",
@@ -12483,19 +12483,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.69,
-      "form_agent": 0.23,
-      "document_agent": 28.74,
-      "image_agent": 57.37,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.15,
+      "intake": 0.7,
+      "form_agent": 0.18,
+      "document_agent": 8.62,
+      "image_agent": 36.09,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.46,
+      "arbiter": 0.18,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 60.95
+    "latency_ms": 38.94
   },
   {
     "claim_id": "CLM-GEN-DEV-0148",
@@ -12562,19 +12562,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.8,
-      "form_agent": 0.19,
-      "document_agent": 14.92,
-      "image_agent": 15.8,
+      "intake": 0.68,
+      "form_agent": 0.18,
+      "document_agent": 6.55,
+      "image_agent": 16.51,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.11,
+      "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.06,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.09,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 18.4
+    "latency_ms": 19.14
   },
   {
     "claim_id": "CLM-GEN-DEV-0149",
@@ -12658,19 +12658,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.91,
+      "intake": 1.06,
       "form_agent": 0.17,
-      "document_agent": 25.23,
-      "image_agent": 115.95,
+      "document_agent": 23.54,
+      "image_agent": 116.04,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
+      "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.47,
+      "arbiter": 0.31,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 118.64
+    "latency_ms": 119.49
   },
   {
     "claim_id": "CLM-GEN-DEV-0150",
@@ -12710,10 +12710,10 @@
     "citation_attempts": 0,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.83,
+      "intake": 0.75,
       "letter_writer": 0.01
     },
-    "latency_ms": 0.95
+    "latency_ms": 0.87
   },
   {
     "claim_id": "CLM-GEN-DEV-0151",
@@ -12753,10 +12753,10 @@
     "citation_attempts": 0,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.73,
-      "letter_writer": 0.01
+      "intake": 0.66,
+      "letter_writer": 0.0
     },
-    "latency_ms": 0.84
+    "latency_ms": 0.76
   },
   {
     "claim_id": "CLM-GEN-DEV-0152",
@@ -12838,19 +12838,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.68,
+      "intake": 0.65,
       "form_agent": 0.17,
-      "document_agent": 15.04,
-      "image_agent": 85.09,
+      "document_agent": 1.65,
+      "image_agent": 67.91,
       "evidence_store": 0.03,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.46,
-      "arbiter": 0.12,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 87.82
+    "latency_ms": 70.64
   },
   {
     "claim_id": "CLM-GEN-DEV-0153",
@@ -12917,19 +12917,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.95,
-      "form_agent": 0.18,
-      "document_agent": 14.92,
-      "image_agent": 42.66,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.12,
+      "intake": 0.94,
+      "form_agent": 0.16,
+      "document_agent": 1.32,
+      "image_agent": 43.33,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.43,
       "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 45.73
+    "latency_ms": 46.02
   },
   {
     "claim_id": "CLM-GEN-DEV-0154",
@@ -13011,19 +13011,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.63,
-      "form_agent": 0.2,
-      "document_agent": 19.91,
-      "image_agent": 42.05,
+      "intake": 0.66,
+      "form_agent": 0.16,
+      "document_agent": 19.34,
+      "image_agent": 52.58,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.41,
-      "arbiter": 0.12,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 44.66
+    "latency_ms": 55.12
   },
   {
     "claim_id": "CLM-GEN-DEV-0155",
@@ -13103,19 +13103,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.58,
-      "form_agent": 0.19,
-      "document_agent": 8.5,
-      "image_agent": 49.28,
+      "intake": 0.63,
+      "form_agent": 0.17,
+      "document_agent": 12.35,
+      "image_agent": 39.0,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.13,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.44,
-      "arbiter": 0.13,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 51.82
+    "latency_ms": 41.64
   },
   {
     "claim_id": "CLM-GEN-DEV-0156",
@@ -13173,18 +13173,18 @@
     "schema_errors": 0,
     "stage_ms": {
       "intake": 0.03,
-      "form_agent": 0.2,
-      "document_agent": 0.03,
+      "form_agent": 0.21,
+      "document_agent": 0.02,
       "image_agent": 0.01,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.03,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.41,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 1.68
+    "latency_ms": 1.54
   },
   {
     "claim_id": "CLM-GEN-DEV-0157",
@@ -13255,19 +13255,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.47,
-      "form_agent": 0.18,
-      "document_agent": 12.65,
-      "image_agent": 154.1,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.2,
-      "consistency_auditor": 0.03,
-      "contract_reasoner": 0.6,
-      "arbiter": 0.1,
+      "intake": 1.02,
+      "form_agent": 0.15,
+      "document_agent": 3.07,
+      "image_agent": 101.73,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.14,
+      "consistency_auditor": 0.01,
+      "contract_reasoner": 0.46,
+      "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 158.0
+    "latency_ms": 104.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0158",
@@ -13336,19 +13336,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.87,
-      "form_agent": 0.27,
-      "document_agent": 10.03,
-      "image_agent": 0.22,
-      "evidence_store": 0.04,
-      "fraud_aggregator": 0.06,
+      "intake": 0.71,
+      "form_agent": 0.17,
+      "document_agent": 9.45,
+      "image_agent": 0.2,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.05,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.58,
+      "contract_reasoner": 0.44,
       "arbiter": 0.1,
       "routing": 0.02,
       "letter_writer": 0.01
     },
-    "latency_ms": 13.28
+    "latency_ms": 11.72
   },
   {
     "claim_id": "CLM-GEN-DEV-0159",
@@ -13430,19 +13430,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.25,
-      "form_agent": 0.26,
-      "document_agent": 11.57,
-      "image_agent": 83.59,
-      "evidence_store": 0.04,
-      "fraud_aggregator": 0.22,
-      "consistency_auditor": 0.02,
-      "contract_reasoner": 1.05,
-      "arbiter": 0.14,
+      "intake": 0.98,
+      "form_agent": 0.2,
+      "document_agent": 20.65,
+      "image_agent": 68.3,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.12,
+      "consistency_auditor": 0.01,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.25,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 87.87
+    "latency_ms": 71.48
   },
   {
     "claim_id": "CLM-GEN-DEV-0160",
@@ -13482,10 +13482,10 @@
     "citation_attempts": 0,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.68,
+      "intake": 0.79,
       "letter_writer": 0.01
     },
-    "latency_ms": 0.79
+    "latency_ms": 0.92
   },
   {
     "claim_id": "CLM-GEN-DEV-0161",
@@ -13548,19 +13548,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.27,
-      "form_agent": 0.18,
-      "document_agent": 14.72,
+      "intake": 0.39,
+      "form_agent": 0.19,
+      "document_agent": 1.24,
       "image_agent": 0.03,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.07,
-      "consistency_auditor": 0.03,
-      "contract_reasoner": 0.9,
-      "arbiter": 0.12,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.04,
+      "consistency_auditor": 0.01,
+      "contract_reasoner": 0.4,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 17.34
+    "latency_ms": 3.21
   },
   {
     "claim_id": "CLM-GEN-DEV-0162",
@@ -13617,19 +13617,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.04,
-      "form_agent": 0.19,
-      "document_agent": 0.02,
+      "intake": 0.03,
+      "form_agent": 0.18,
+      "document_agent": 0.01,
       "image_agent": 0.01,
-      "evidence_store": 0.02,
+      "evidence_store": 0.01,
       "fraud_aggregator": 0.03,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.4,
-      "arbiter": 0.06,
+      "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 1.61
+    "latency_ms": 1.34
   },
   {
     "claim_id": "CLM-GEN-DEV-0163",
@@ -13709,19 +13709,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.58,
-      "form_agent": 0.19,
-      "document_agent": 16.6,
-      "image_agent": 44.23,
+      "intake": 0.57,
+      "form_agent": 0.18,
+      "document_agent": 23.24,
+      "image_agent": 51.53,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 46.7
+    "latency_ms": 54.2
   },
   {
     "claim_id": "CLM-GEN-DEV-0164",
@@ -13811,19 +13811,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.92,
-      "form_agent": 0.16,
-      "document_agent": 13.5,
-      "image_agent": 111.33,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.16,
-      "consistency_auditor": 0.02,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.13,
+      "intake": 1.13,
+      "form_agent": 0.15,
+      "document_agent": 7.2,
+      "image_agent": 102.71,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.23,
+      "consistency_auditor": 0.03,
+      "contract_reasoner": 0.46,
+      "arbiter": 0.47,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 114.46
+    "latency_ms": 106.25
   },
   {
     "claim_id": "CLM-GEN-DEV-0165",
@@ -13890,19 +13890,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.75,
-      "form_agent": 0.18,
-      "document_agent": 14.8,
-      "image_agent": 28.34,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "intake": 0.81,
+      "form_agent": 0.2,
+      "document_agent": 12.98,
+      "image_agent": 29.79,
+      "evidence_store": 0.03,
+      "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.06,
+      "contract_reasoner": 0.49,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 30.77
+    "latency_ms": 32.63
   },
   {
     "claim_id": "CLM-GEN-DEV-0166",
@@ -13975,19 +13975,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.9,
-      "form_agent": 0.18,
-      "document_agent": 14.76,
-      "image_agent": 120.79,
-      "evidence_store": 0.03,
+      "intake": 1.36,
+      "form_agent": 0.19,
+      "document_agent": 2.68,
+      "image_agent": 116.44,
+      "evidence_store": 0.02,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.44,
-      "arbiter": 0.08,
+      "arbiter": 0.09,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 123.67
+    "latency_ms": 119.95
   },
   {
     "claim_id": "CLM-GEN-DEV-0167",
@@ -14067,19 +14067,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.58,
-      "form_agent": 0.17,
-      "document_agent": 13.19,
-      "image_agent": 49.5,
+      "intake": 0.68,
+      "form_agent": 0.18,
+      "document_agent": 22.71,
+      "image_agent": 51.0,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.49,
+      "arbiter": 0.32,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 51.99
+    "latency_ms": 54.06
   },
   {
     "claim_id": "CLM-GEN-DEV-0168",
@@ -14155,19 +14155,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.57,
-      "form_agent": 0.17,
-      "document_agent": 22.62,
-      "image_agent": 43.2,
+      "intake": 0.7,
+      "form_agent": 0.16,
+      "document_agent": 2.99,
+      "image_agent": 45.93,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.44,
-      "arbiter": 0.1,
+      "arbiter": 0.26,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 45.79
+    "latency_ms": 48.8
   },
   {
     "claim_id": "CLM-GEN-DEV-0169",
@@ -14245,19 +14245,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.85,
-      "form_agent": 0.19,
-      "document_agent": 5.47,
-      "image_agent": 84.72,
+      "intake": 0.79,
+      "form_agent": 0.17,
+      "document_agent": 14.87,
+      "image_agent": 73.85,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.49,
+      "arbiter": 0.24,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 87.41
+    "latency_ms": 76.81
   },
   {
     "claim_id": "CLM-GEN-DEV-0170",
@@ -14297,10 +14297,10 @@
     "citation_attempts": 0,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.51,
+      "intake": 0.61,
       "letter_writer": 0.01
     },
-    "latency_ms": 0.61
+    "latency_ms": 0.73
   },
   {
     "claim_id": "CLM-GEN-DEV-0171",
@@ -14384,19 +14384,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.76,
-      "form_agent": 0.15,
-      "document_agent": 25.18,
-      "image_agent": 113.67,
+      "intake": 0.77,
+      "form_agent": 0.16,
+      "document_agent": 3.09,
+      "image_agent": 112.74,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 116.21
+    "latency_ms": 115.74
   },
   {
     "claim_id": "CLM-GEN-DEV-0172",
@@ -14467,19 +14467,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.28,
-      "form_agent": 0.19,
-      "document_agent": 28.4,
-      "image_agent": 121.32,
+      "intake": 0.92,
+      "form_agent": 0.17,
+      "document_agent": 8.37,
+      "image_agent": 110.21,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.08,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 124.77
+    "latency_ms": 113.29
   },
   {
     "claim_id": "CLM-GEN-DEV-0173",
@@ -14555,19 +14555,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.62,
-      "form_agent": 0.17,
-      "document_agent": 21.32,
-      "image_agent": 48.83,
+      "intake": 0.66,
+      "form_agent": 0.16,
+      "document_agent": 8.87,
+      "image_agent": 34.99,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.26,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 51.38
+    "latency_ms": 37.72
   },
   {
     "claim_id": "CLM-GEN-DEV-0174",
@@ -14630,19 +14630,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.39,
-      "form_agent": 0.17,
-      "document_agent": 18.13,
-      "image_agent": 0.02,
+      "intake": 0.41,
+      "form_agent": 0.16,
+      "document_agent": 19.28,
+      "image_agent": 0.03,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.04,
+      "fraud_aggregator": 0.05,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.39,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.09,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 19.99
+    "latency_ms": 21.2
   },
   {
     "claim_id": "CLM-GEN-DEV-0175",
@@ -14722,19 +14722,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.6,
-      "form_agent": 0.22,
-      "document_agent": 15.26,
-      "image_agent": 38.48,
+      "intake": 0.67,
+      "form_agent": 0.21,
+      "document_agent": 5.71,
+      "image_agent": 39.17,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.12,
+      "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.11,
+      "contract_reasoner": 0.42,
+      "arbiter": 0.25,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 41.07
+    "latency_ms": 41.91
   },
   {
     "claim_id": "CLM-GEN-DEV-0176",
@@ -14816,19 +14816,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.79,
+      "intake": 0.81,
       "form_agent": 0.2,
-      "document_agent": 12.48,
-      "image_agent": 81.85,
+      "document_agent": 5.33,
+      "image_agent": 65.67,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.11,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.29,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 84.78
+    "latency_ms": 68.38
   },
   {
     "claim_id": "CLM-GEN-DEV-0177",
@@ -14886,18 +14886,18 @@
     "schema_errors": 0,
     "stage_ms": {
       "intake": 0.02,
-      "form_agent": 0.19,
+      "form_agent": 0.2,
       "document_agent": 0.02,
       "image_agent": 0.01,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.03,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.39,
-      "arbiter": 0.06,
+      "contract_reasoner": 0.4,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 1.52
+    "latency_ms": 1.56
   },
   {
     "claim_id": "CLM-GEN-DEV-0178",
@@ -14983,19 +14983,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.91,
-      "form_agent": 0.22,
-      "document_agent": 12.12,
-      "image_agent": 117.3,
+      "intake": 0.93,
+      "form_agent": 0.16,
+      "document_agent": 12.32,
+      "image_agent": 99.6,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.16,
+      "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 120.22
+    "latency_ms": 102.62
   },
   {
     "claim_id": "CLM-GEN-DEV-0179",
@@ -15077,19 +15077,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.79,
-      "form_agent": 0.17,
-      "document_agent": 8.3,
-      "image_agent": 79.41,
+      "intake": 0.8,
+      "form_agent": 0.15,
+      "document_agent": 4.85,
+      "image_agent": 70.05,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.13,
+      "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.13,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.31,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 82.12
+    "latency_ms": 72.85
   },
   {
     "claim_id": "CLM-GEN-DEV-0180",
@@ -15154,19 +15154,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.91,
-      "form_agent": 0.19,
-      "document_agent": 0.02,
-      "image_agent": 115.19,
-      "evidence_store": 0.04,
-      "fraud_aggregator": 0.07,
+      "intake": 0.78,
+      "form_agent": 0.18,
+      "document_agent": 0.01,
+      "image_agent": 97.16,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.05,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 1.06,
-      "arbiter": 0.12,
-      "routing": 0.02,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.08,
+      "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 118.59
+    "latency_ms": 99.52
   },
   {
     "claim_id": "CLM-GEN-DEV-0181",
@@ -15257,19 +15257,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.96,
-      "form_agent": 0.19,
-      "document_agent": 12.99,
-      "image_agent": 111.77,
-      "evidence_store": 0.06,
-      "fraud_aggregator": 0.38,
-      "consistency_auditor": 0.04,
-      "contract_reasoner": 1.18,
-      "arbiter": 0.17,
+      "intake": 0.9,
+      "form_agent": 0.16,
+      "document_agent": 2.89,
+      "image_agent": 98.78,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.18,
+      "consistency_auditor": 0.02,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.45,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 117.06
+    "latency_ms": 101.95
   },
   {
     "claim_id": "CLM-GEN-DEV-0182",
@@ -15340,19 +15340,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.83,
-      "form_agent": 0.18,
-      "document_agent": 18.73,
-      "image_agent": 82.68,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.13,
+      "intake": 0.85,
+      "form_agent": 0.17,
+      "document_agent": 3.36,
+      "image_agent": 78.65,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.49,
+      "contract_reasoner": 0.45,
       "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 85.4
+    "latency_ms": 81.53
   },
   {
     "claim_id": "CLM-GEN-DEV-0183",
@@ -15434,19 +15434,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.85,
-      "form_agent": 0.21,
-      "document_agent": 10.92,
-      "image_agent": 79.05,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.15,
+      "intake": 0.82,
+      "form_agent": 0.19,
+      "document_agent": 15.8,
+      "image_agent": 79.59,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.12,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.64,
-      "arbiter": 0.15,
+      "contract_reasoner": 0.4,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 82.08
+    "latency_ms": 82.52
   },
   {
     "claim_id": "CLM-GEN-DEV-0184",
@@ -15528,19 +15528,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.86,
-      "form_agent": 0.19,
-      "document_agent": 11.47,
-      "image_agent": 88.83,
+      "intake": 0.8,
+      "form_agent": 0.16,
+      "document_agent": 12.42,
+      "image_agent": 65.56,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.46,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.42,
+      "arbiter": 0.29,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 91.69
+    "latency_ms": 68.36
   },
   {
     "claim_id": "CLM-GEN-DEV-0185",
@@ -15580,10 +15580,10 @@
     "citation_attempts": 0,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.36,
-      "letter_writer": 0.01
+      "intake": 0.4,
+      "letter_writer": 0.0
     },
-    "latency_ms": 0.48
+    "latency_ms": 0.51
   },
   {
     "claim_id": "CLM-GEN-DEV-0186",
@@ -15656,19 +15656,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.89,
-      "form_agent": 0.19,
-      "document_agent": 14.21,
-      "image_agent": 115.28,
+      "intake": 0.78,
+      "form_agent": 0.18,
+      "document_agent": 18.39,
+      "image_agent": 98.43,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
-      "arbiter": 0.07,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.18,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 118.05
+    "latency_ms": 100.99
   },
   {
     "claim_id": "CLM-GEN-DEV-0187",
@@ -15739,19 +15739,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.97,
-      "form_agent": 0.17,
-      "document_agent": 13.37,
-      "image_agent": 114.05,
+      "intake": 1.0,
+      "form_agent": 0.16,
+      "document_agent": 2.98,
+      "image_agent": 100.92,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.16,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.45,
-      "arbiter": 0.08,
+      "contract_reasoner": 0.44,
+      "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 116.9
+    "latency_ms": 103.97
   },
   {
     "claim_id": "CLM-GEN-DEV-0188",
@@ -15822,19 +15822,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.89,
-      "form_agent": 0.29,
-      "document_agent": 13.74,
-      "image_agent": 74.9,
+      "intake": 1.0,
+      "form_agent": 0.18,
+      "document_agent": 14.09,
+      "image_agent": 80.31,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.14,
+      "fraud_aggregator": 0.16,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
+      "contract_reasoner": 0.45,
       "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 78.0
+    "latency_ms": 83.25
   },
   {
     "claim_id": "CLM-GEN-DEV-0189",
@@ -15901,10 +15901,10 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.58,
+      "intake": 0.76,
       "form_agent": 0.17,
-      "document_agent": 12.63,
-      "image_agent": 46.53,
+      "document_agent": 3.03,
+      "image_agent": 35.63,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
@@ -15913,7 +15913,7 @@
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 48.94
+    "latency_ms": 38.24
   },
   {
     "claim_id": "CLM-GEN-DEV-0190",
@@ -15993,19 +15993,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.93,
-      "form_agent": 0.17,
-      "document_agent": 10.63,
-      "image_agent": 111.92,
+      "intake": 1.01,
+      "form_agent": 0.16,
+      "document_agent": 1.26,
+      "image_agent": 111.91,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.16,
+      "fraud_aggregator": 0.22,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.43,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.26,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 115.06
+    "latency_ms": 114.93
   },
   {
     "claim_id": "CLM-GEN-DEV-0191",
@@ -16081,19 +16081,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.61,
-      "form_agent": 0.19,
-      "document_agent": 5.13,
-      "image_agent": 40.18,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.23,
-      "consistency_auditor": 0.02,
-      "contract_reasoner": 0.96,
-      "arbiter": 0.15,
-      "routing": 0.02,
+      "intake": 0.64,
+      "form_agent": 0.18,
+      "document_agent": 7.12,
+      "image_agent": 35.92,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.14,
+      "consistency_auditor": 0.01,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.26,
+      "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 43.41
+    "latency_ms": 38.94
   },
   {
     "claim_id": "CLM-GEN-DEV-0192",
@@ -16160,19 +16160,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.58,
+      "intake": 0.87,
       "form_agent": 0.17,
-      "document_agent": 6.12,
-      "image_agent": 33.18,
-      "evidence_store": 0.02,
-      "fraud_aggregator": 0.16,
+      "document_agent": 1.28,
+      "image_agent": 32.25,
+      "evidence_store": 0.05,
+      "fraud_aggregator": 0.28,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.41,
+      "contract_reasoner": 0.42,
       "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 35.49
+    "latency_ms": 35.29
   },
   {
     "claim_id": "CLM-GEN-DEV-0193",
@@ -16252,19 +16252,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.16,
-      "form_agent": 0.19,
-      "document_agent": 13.17,
-      "image_agent": 109.91,
+      "intake": 1.23,
+      "form_agent": 0.17,
+      "document_agent": 14.17,
+      "image_agent": 99.2,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.44,
-      "arbiter": 0.09,
+      "contract_reasoner": 0.45,
+      "arbiter": 0.29,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 112.88
+    "latency_ms": 102.34
   },
   {
     "claim_id": "CLM-GEN-DEV-0194",
@@ -16327,19 +16327,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.44,
-      "form_agent": 0.18,
-      "document_agent": 18.75,
+      "intake": 0.48,
+      "form_agent": 0.19,
+      "document_agent": 3.08,
       "image_agent": 0.02,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.06,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.04,
       "consistency_auditor": 0.02,
-      "contract_reasoner": 0.6,
-      "arbiter": 0.1,
+      "contract_reasoner": 0.4,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 21.09
+    "latency_ms": 5.18
   },
   {
     "claim_id": "CLM-GEN-DEV-0195",
@@ -16411,19 +16411,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.33,
-      "form_agent": 0.22,
-      "document_agent": 1.81,
-      "image_agent": 91.43,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.12,
+      "intake": 1.0,
+      "form_agent": 0.19,
+      "document_agent": 1.09,
+      "image_agent": 64.91,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.08,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.47,
+      "contract_reasoner": 0.43,
       "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 94.73
+    "latency_ms": 67.9
   },
   {
     "claim_id": "CLM-GEN-DEV-0196",
@@ -16494,19 +16494,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.04,
-      "form_agent": 0.18,
-      "document_agent": 6.27,
-      "image_agent": 128.94,
+      "intake": 0.94,
+      "form_agent": 0.16,
+      "document_agent": 15.63,
+      "image_agent": 109.81,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.15,
+      "fraud_aggregator": 0.14,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.56,
-      "arbiter": 0.08,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.07,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 132.0
+    "latency_ms": 112.47
   },
   {
     "claim_id": "CLM-GEN-DEV-0197",
@@ -16579,19 +16579,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 1.0,
-      "form_agent": 0.17,
-      "document_agent": 21.7,
-      "image_agent": 124.55,
+      "intake": 0.94,
+      "form_agent": 0.19,
+      "document_agent": 19.3,
+      "image_agent": 101.79,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
       "contract_reasoner": 0.41,
-      "arbiter": 0.07,
+      "arbiter": 0.17,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 127.25
+    "latency_ms": 104.52
   },
   {
     "claim_id": "CLM-GEN-DEV-0198",
@@ -16676,19 +16676,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.77,
-      "form_agent": 0.17,
-      "document_agent": 24.88,
-      "image_agent": 83.5,
+      "intake": 0.91,
+      "form_agent": 0.16,
+      "document_agent": 22.14,
+      "image_agent": 84.67,
       "evidence_store": 0.02,
       "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.12,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 86.3
+    "latency_ms": 87.6
   },
   {
     "claim_id": "CLM-GEN-DEV-0199",
@@ -16772,19 +16772,19 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.95,
-      "form_agent": 0.17,
-      "document_agent": 21.08,
-      "image_agent": 113.5,
-      "evidence_store": 0.03,
-      "fraud_aggregator": 0.13,
+      "intake": 1.08,
+      "form_agent": 0.18,
+      "document_agent": 1.48,
+      "image_agent": 100.18,
+      "evidence_store": 0.02,
+      "fraud_aggregator": 0.11,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.48,
-      "arbiter": 0.13,
+      "contract_reasoner": 0.43,
+      "arbiter": 0.3,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 116.36
+    "latency_ms": 103.29
   },
   {
     "claim_id": "CLM-GEN-DEV-0200",
@@ -16853,18 +16853,18 @@
     "citation_attempts": 1,
     "schema_errors": 0,
     "stage_ms": {
-      "intake": 0.96,
+      "intake": 0.83,
       "form_agent": 0.17,
-      "document_agent": 8.5,
-      "image_agent": 30.44,
+      "document_agent": 2.93,
+      "image_agent": 29.85,
       "evidence_store": 0.02,
-      "fraud_aggregator": 0.16,
+      "fraud_aggregator": 0.15,
       "consistency_auditor": 0.01,
-      "contract_reasoner": 0.42,
-      "arbiter": 0.06,
+      "contract_reasoner": 0.46,
+      "arbiter": 0.08,
       "routing": 0.01,
       "letter_writer": 0.01
     },
-    "latency_ms": 33.38
+    "latency_ms": 32.73
   }
 ]

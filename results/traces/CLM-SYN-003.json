@@ -1,7 +1,7 @@
 {
   "claim_id": "CLM-SYN-003",
-  "run_id": "528a484d1998",
-  "started_at": "2026-12-09T18:36:50.232568Z",
+  "run_id": "c1c128e4e86e",
+  "started_at": "2026-12-09T21:48:32.977246Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
@@ -22,7 +22,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.51,
+      "duration_ms": 0.59,
       "input_refs": [
         "claims.json",
         "../sample-claim/damage-left-side.svg",
@@ -36,7 +36,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.2,
+      "duration_ms": 0.19,
       "input_refs": [
         "claims.json",
         "policy:POL-SYN-AUTO-003"
@@ -60,7 +60,7 @@
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 5.37,
+      "duration_ms": 0.67,
       "input_refs": [
         "../sample-claim/repair-estimate.txt"
       ],
@@ -79,7 +79,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 41.53,
+      "duration_ms": 33.62,
       "input_refs": [
         "../sample-claim/damage-left-side.svg",
         "history:image-index"
@@ -121,7 +121,7 @@
     {
       "stage": "fraud_aggregator",
       "status": "ok",
-      "duration_ms": 0.13,
+      "duration_ms": 0.12,
       "input_refs": [
         "evidence_store"
       ],
@@ -244,7 +244,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 0.39,
+      "duration_ms": 0.4,
       "input_refs": [
         "evidence_store"
       ],
@@ -307,7 +307,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.14,
+      "duration_ms": 0.52,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -483,5 +483,5 @@
     },
     "review": null
   },
-  "total_ms": 43.88
+  "total_ms": 36.68
 }

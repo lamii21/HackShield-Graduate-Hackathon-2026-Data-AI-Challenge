@@ -233,7 +233,8 @@ Paramètres des signaux (`config.py`) : écart de montant à partir d'un rapport
 ### B.4 Données
 
 - **Réglage** : split dev synthétique (200 dossiers, graine 42), produit par notre générateur avec graine. Les labels viennent du scénario latent et des règles du contrat, recopiées dans le générateur indépendamment de `config.py`, jamais du pipeline (D-10).
-- **Mesure finale** : split test synthétique (300 dossiers, graine décalée de 1 000), jamais utilisé pour régler, avec des types de perturbations réservés au test (mise en page de devis différente, devis en anglais, photo JPEG bruitée, véhicule rouge).
+- **Mesure de référence** : split test final (300 dossiers, graine 20 261 209), tiré une seule fois au gel du code sur le commit `7e84fc7` (D-16), avec deux perturbations de devis nouvelles.
+- **Test vu pendant le développement** : split test synthétique (300 dossiers, graine décalée de 1 000), jamais utilisé pour régler, avec des types de perturbations réservés au test (mise en page de devis différente, devis en anglais, photo JPEG bruitée, véhicule rouge).
 - **Cas officiels** : 4 dossiers fournis par les organisateurs, labels visibles, utilisés comme contrôle de non-régression et non comme mesure.
 - **Historique** : photos des dossiers connus antérieurs au dossier courant (`config.HISTORY_SOURCES`, sans la copie de démonstration `CLM-DEMO-001`), comparées par empreinte exacte des pixels (D-12).
 - **Jeu Kaggle de fraude** (CC0) : composant optionnel, non intégré dans cette version. S'il est ajouté, les colonnes `Sex`, `Age` et `MaritalStatus` seront retirées (voir B.7).
@@ -248,18 +249,18 @@ Paramètres des signaux (`config.py`) : écart de montant à partir d'un rapport
 
 Toutes les mesures portent sur les splits synthétiques (`results/metrics.json`).
 
-| Métrique | Dev | Test |
-|---|---|---|
-| Dossiers correctement décidés (décision + routage) | 100,0 % | 95,3 % |
-| Revue fraude : précision | 1,00 | 1,00 |
-| Revue fraude : rappel | 1,00 | 0,89 |
-| Revue fraude : F1 | 1,00 | 0,94 |
-| AUC du score (dossiers `fraud_review` contre les autres) | 1,00 | 0,95 |
-| Décisions automatiques | 90 | 133 |
-| Précision des décisions automatiques | 100,0 % | 97,7 % |
-| Taux de revue humaine ou fraude | 55,0 % | 55,7 % |
-| Dossiers des perturbations réservées correctement décidés | sans objet | 82,1 % |
-| Citations invalides dans les décisions | 0,0 % | 0,0 % |
+| Métrique | Dev | Test vu | Test final (gel) |
+|---|---|---|---|
+| Dossiers correctement décidés (décision + routage) | 100,0 % | 95,3 % | 93,3 % |
+| Revue fraude : précision | 1,00 | 1,00 | 1,00 |
+| Revue fraude : rappel | 1,00 | 0,89 | 0,90 |
+| Revue fraude : F1 | 1,00 | 0,94 | 0,95 |
+| AUC du score (dossiers `fraud_review` contre les autres) | 1,00 | 0,95 | 0,97 |
+| Décisions automatiques | 90 | 133 | 132 |
+| Précision des décisions automatiques | 100,0 % | 97,7 % | 99,2 % |
+| Taux de revue humaine ou fraude | 55,0 % | 55,7 % | 56,0 % |
+| Dossiers des perturbations réservées correctement décidés | sans objet | 82,1 % | 72,2 % |
+| Citations invalides dans les décisions | 0,0 % | 0,0 % | 0,0 % |
 
 Revue fraude sur test : 41 vrais positifs, 0 faux positifs, 5 faux négatifs. Dossiers où un motif de fraude est masqué par une pièce manquante (route attendue `human_review`, comptés à part) : 5.
 
@@ -332,7 +333,7 @@ Erreurs par étape (première étape fautive d'un dossier mal décidé) :
 
 - Les poids sont des a priori ; avec des splits synthétiques, une calibration du score en probabilité n'aurait pas de sens.
 - Les splits synthétiques partagent nos conventions de rendu et nos gabarits : ils mesurent la logique de décision et la robustesse aux perturbations, pas la fraude réelle.
-- **Split test déjà vu** : le split test a été examiné pendant la construction du banc (D-10, D-14) ; ses chiffres sont donc optimistes. Un nouveau split test sera tiré avec une autre graine au gel du code, avec de nouveaux types de perturbations.
+- **Split test déjà vu** : le split test a été examiné pendant la construction du banc (D-10, D-14) ; ses chiffres sont donc optimistes. Un nouveau split test a été tiré une seule fois au gel du code (graine 20 261 209, commit `7e84fc7`) : ce sont les chiffres de référence de la colonne « Test final ». Ce tirage s'est fait avec de nouveaux types de perturbations.
 - Le signal `zone_mismatch` dépend de la vue déclarée des photos (D-15) ; sans vue déclarée, seule la zone du devis est comparée.
 - Le dossier étiqueté à la main CLM-HL-L06 a inspiré la règle de zone : il ne compte pas comme preuve indépendante de son efficacité.
 

@@ -44,7 +44,7 @@ Chaque étape est comparée à sa vérité terrain, champ par champ : intake (é
 
 {{table:errors_by_stage}}
 
-Sur le split test actuel, les erreurs de l'agent document viennent toutes du gabarit de devis en anglais réservé au test : {{metrics:test.by_perturbation.estimate_english.n|int}} dossiers, {{metrics:test.by_perturbation.estimate_english.outcome_accuracy|pct}} correctement décidés. Ces dossiers n'ont pas été examinés, pour ne pas régler l'agent sur le test.
+Sur le test vu pendant le développement, les erreurs de l'agent document viennent toutes du gabarit de devis en anglais réservé au test : {{metrics:test.by_perturbation.estimate_english.n|int}} dossiers, {{metrics:test.by_perturbation.estimate_english.outcome_accuracy|pct}} correctement décidés. Ces dossiers n'ont pas été examinés, pour ne pas régler l'agent sur le test.
 
 ### 5.4 Cas étiquetés à la main : étiquetage croisé à l'aveugle (D-11)
 
@@ -80,7 +80,7 @@ Lecture :
 
 Le split test de développement a été examiné pendant la construction du banc, et l'agent document a été réécrit en connaissant l'existence de ses gabarits (sans ouvrir les dossiers en échec, D-14). Ses chiffres, ci-dessus, sont donc optimistes : ils sont présentés comme « vus pendant le développement ».
 
-Les chiffres de référence viennent d'un **nouveau split test**, tiré une seule fois au gel du code (mercredi 9 décembre, 21:00, heure marocaine) :
+Les chiffres de référence viennent d'un **nouveau split test**, tiré une seule fois au gel du code. Code évalué : commit `{{final:protocol.frozen_commit|sha7}}`, daté dans `git log` du {{final:protocol.frozen_commit_time|heure_ma}} ; split tiré le {{final:protocol.drawn_at|heure_ma}}. Règles du tirage :
 
 - nouvelle graine, jamais utilisée pendant le développement ;
 - au moins deux nouveaux types de perturbations de devis réservés, écrits par Saadblkk, qui n'a pas travaillé sur l'agent document ;
@@ -98,6 +98,8 @@ Commande : `make freeze SEED=<nouvelle graine>` (D-16). Elle refuse de s'exécut
 | Précision des décisions automatiques | {{final:final_test.automatic_precision|pct}} |
 | Revue fraude : précision / rappel | {{final:final_test.fraud_review_detection.precision|dec2}} / {{final:final_test.fraud_review_detection.recall|dec2}} |
 | Citations invalides | {{final:final_test.invalid_citation_rate|pct}} |
+
+Lecture du test final. Les {{final:final_test.errors_by_stage.document_agent|int}} erreurs dont l'agent document est la première étape fautive viennent des devis qu'il ne sait pas lire : montant en toutes lettres (`estimate_letter_amount_in_words`, nouvelle au gel : {{final:final_test.by_perturbation.estimate_letter_amount_in_words.outcome_accuracy|pct}} de {{final:final_test.by_perturbation.estimate_letter_amount_in_words.n|int}} dossiers correctement décidés) et devis en anglais (`estimate_english` : {{final:final_test.by_perturbation.estimate_english.outcome_accuracy|pct}} de {{final:final_test.by_perturbation.estimate_english.n|int}}). L'autre perturbation nouvelle, tableau HT avec date de signature (`estimate_ht_table_signed_date`), est lue : {{final:final_test.by_perturbation.estimate_ht_table_signed_date.outcome_accuracy|pct}} de {{final:final_test.by_perturbation.estimate_ht_table_signed_date.n|int}}. Ces échecs sont sûrs : le dossier part en revue humaine (`extraction_failed`), jamais en décision automatique. Les dossiers sans perturbation sont tous correctement décidés ({{final:final_test.by_perturbation.none.outcome_accuracy|pct}} de {{final:final_test.by_perturbation.none.n|int}}). Une seule décision automatique est fausse (section 4.4).
 
 Exemples d'erreurs du split final, avec leurs traces : `results/error_examples-final.md`.
 
