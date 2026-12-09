@@ -39,7 +39,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 9047.87
+    "latency_ms": 378.25
   },
   {
     "claim_id": "CLM-GEN-DEV-0002",
@@ -74,7 +74,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 4.15
+    "latency_ms": 4.72
   },
   {
     "claim_id": "CLM-GEN-DEV-0003",
@@ -115,7 +115,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 135.98
+    "latency_ms": 178.5
   },
   {
     "claim_id": "CLM-GEN-DEV-0004",
@@ -156,7 +156,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 39.83
+    "latency_ms": 63.86
   },
   {
     "claim_id": "CLM-GEN-DEV-0005",
@@ -197,7 +197,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 69.4
+    "latency_ms": 100.18
   },
   {
     "claim_id": "CLM-GEN-DEV-0006",
@@ -231,7 +231,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 101.8
+    "latency_ms": 149.83
   },
   {
     "claim_id": "CLM-GEN-DEV-0007",
@@ -271,7 +271,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 16.25
+    "latency_ms": 22.13
   },
   {
     "claim_id": "CLM-GEN-DEV-0008",
@@ -311,7 +311,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 16.99
+    "latency_ms": 21.12
   },
   {
     "claim_id": "CLM-GEN-DEV-0009",
@@ -345,7 +345,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 99.82
+    "latency_ms": 147.64
   },
   {
     "claim_id": "CLM-GEN-DEV-0010",
@@ -386,7 +386,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 68.43
+    "latency_ms": 98.46
   },
   {
     "claim_id": "CLM-GEN-DEV-0011",
@@ -427,7 +427,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 36.43
+    "latency_ms": 51.32
   },
   {
     "claim_id": "CLM-GEN-DEV-0012",
@@ -470,7 +470,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 36.0
+    "latency_ms": 53.56
   },
   {
     "claim_id": "CLM-GEN-DEV-0013",
@@ -513,7 +513,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 38.51
+    "latency_ms": 60.36
   },
   {
     "claim_id": "CLM-GEN-DEV-0014",
@@ -558,7 +558,7 @@
     },
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 97.94
+    "latency_ms": 144.18
   },
   {
     "claim_id": "CLM-GEN-DEV-0015",
@@ -599,7 +599,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 98.62
+    "latency_ms": 148.84
   },
   {
     "claim_id": "CLM-GEN-DEV-0016",
@@ -634,7 +634,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 32.35
+    "latency_ms": 51.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0017",
@@ -677,7 +677,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 49.19
+    "latency_ms": 80.99
   },
   {
     "claim_id": "CLM-GEN-DEV-0018",
@@ -717,7 +717,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 68.43
+    "latency_ms": 196.8
   },
   {
     "claim_id": "CLM-GEN-DEV-0019",
@@ -758,7 +758,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 115.52
+    "latency_ms": 210.42
   },
   {
     "claim_id": "CLM-GEN-DEV-0020",
@@ -802,7 +802,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 71.03
+    "latency_ms": 108.63
   },
   {
     "claim_id": "CLM-GEN-DEV-0021",
@@ -842,7 +842,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 30.51
+    "latency_ms": 44.34
   },
   {
     "claim_id": "CLM-GEN-DEV-0022",
@@ -885,7 +885,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 66.88
+    "latency_ms": 113.69
   },
   {
     "claim_id": "CLM-GEN-DEV-0023",
@@ -919,7 +919,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 35.46
+    "latency_ms": 51.4
   },
   {
     "claim_id": "CLM-GEN-DEV-0024",
@@ -959,7 +959,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 16.77
+    "latency_ms": 22.29
   },
   {
     "claim_id": "CLM-GEN-DEV-0025",
@@ -1000,7 +1000,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 66.99
+    "latency_ms": 98.67
   },
   {
     "claim_id": "CLM-GEN-DEV-0026",
@@ -1040,7 +1040,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 36.41
+    "latency_ms": 56.96
   },
   {
     "claim_id": "CLM-GEN-DEV-0027",
@@ -1081,7 +1081,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 121.22
+    "latency_ms": 333.17
   },
   {
     "claim_id": "CLM-GEN-DEV-0028",
@@ -1122,7 +1122,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 113.78
+    "latency_ms": 145.77
   },
   {
     "claim_id": "CLM-GEN-DEV-0029",
@@ -1162,7 +1162,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 30.72
+    "latency_ms": 43.56
   },
   {
     "claim_id": "CLM-GEN-DEV-0030",
@@ -1196,7 +1196,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 115.61
+    "latency_ms": 144.09
   },
   {
     "claim_id": "CLM-GEN-DEV-0031",
@@ -1243,7 +1243,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 35.8
+    "latency_ms": 58.9
   },
   {
     "claim_id": "CLM-GEN-DEV-0032",
@@ -1277,7 +1277,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 115.43
+    "latency_ms": 171.8
   },
   {
     "claim_id": "CLM-GEN-DEV-0033",
@@ -1311,7 +1311,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 37.05
+    "latency_ms": 50.02
   },
   {
     "claim_id": "CLM-GEN-DEV-0034",
@@ -1352,7 +1352,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 1.92
+    "latency_ms": 2.64
   },
   {
     "claim_id": "CLM-GEN-DEV-0035",
@@ -1387,7 +1387,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 0.73
+    "latency_ms": 0.82
   },
   {
     "claim_id": "CLM-GEN-DEV-0036",
@@ -1427,7 +1427,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 81.2
+    "latency_ms": 99.91
   },
   {
     "claim_id": "CLM-GEN-DEV-0037",
@@ -1468,7 +1468,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 35.46
+    "latency_ms": 54.68
   },
   {
     "claim_id": "CLM-GEN-DEV-0038",
@@ -1508,7 +1508,7 @@
         "extraction_failed"
       ]
     },
-    "latency_ms": 97.11
+    "latency_ms": 144.31
   },
   {
     "claim_id": "CLM-GEN-DEV-0039",
@@ -1549,7 +1549,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 102.58
+    "latency_ms": 150.8
   },
   {
     "claim_id": "CLM-GEN-DEV-0040",
@@ -1585,7 +1585,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 122.89
+    "latency_ms": 153.31
   },
   {
     "claim_id": "CLM-GEN-DEV-0041",
@@ -1626,7 +1626,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 41.16
+    "latency_ms": 58.69
   },
   {
     "claim_id": "CLM-GEN-DEV-0042",
@@ -1662,7 +1662,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 36.67
+    "latency_ms": 50.78
   },
   {
     "claim_id": "CLM-GEN-DEV-0043",
@@ -1698,7 +1698,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 100.37
+    "latency_ms": 270.84
   },
   {
     "claim_id": "CLM-GEN-DEV-0044",
@@ -1739,7 +1739,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 97.71
+    "latency_ms": 182.15
   },
   {
     "claim_id": "CLM-GEN-DEV-0045",
@@ -1775,7 +1775,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 35.37
+    "latency_ms": 70.22
   },
   {
     "claim_id": "CLM-GEN-DEV-0046",
@@ -1809,7 +1809,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 82.83
+    "latency_ms": 105.78
   },
   {
     "claim_id": "CLM-GEN-DEV-0047",
@@ -1856,7 +1856,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 67.41
+    "latency_ms": 104.69
   },
   {
     "claim_id": "CLM-GEN-DEV-0048",
@@ -1891,7 +1891,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 53.36
+    "latency_ms": 50.39
   },
   {
     "claim_id": "CLM-GEN-DEV-0049",
@@ -1927,7 +1927,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 69.56
+    "latency_ms": 98.35
   },
   {
     "claim_id": "CLM-GEN-DEV-0050",
@@ -1968,7 +1968,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 97.91
+    "latency_ms": 146.14
   },
   {
     "claim_id": "CLM-GEN-DEV-0051",
@@ -2002,7 +2002,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 118.06
+    "latency_ms": 156.71
   },
   {
     "claim_id": "CLM-GEN-DEV-0052",
@@ -2037,7 +2037,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 65.96
+    "latency_ms": 113.46
   },
   {
     "claim_id": "CLM-GEN-DEV-0053",
@@ -2077,7 +2077,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 97.51
+    "latency_ms": 136.32
   },
   {
     "claim_id": "CLM-GEN-DEV-0054",
@@ -2118,7 +2118,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 65.83
+    "latency_ms": 96.88
   },
   {
     "claim_id": "CLM-GEN-DEV-0055",
@@ -2159,7 +2159,7 @@
         "extraction_failed"
       ]
     },
-    "latency_ms": 2.93
+    "latency_ms": 2.52
   },
   {
     "claim_id": "CLM-GEN-DEV-0056",
@@ -2193,7 +2193,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 4.07
+    "latency_ms": 4.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0057",
@@ -2235,7 +2235,7 @@
         "extraction_failed"
       ]
     },
-    "latency_ms": 95.42
+    "latency_ms": 136.58
   },
   {
     "claim_id": "CLM-GEN-DEV-0058",
@@ -2279,7 +2279,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 86.09
+    "latency_ms": 96.2
   },
   {
     "claim_id": "CLM-GEN-DEV-0059",
@@ -2322,7 +2322,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 73.26
+    "latency_ms": 98.03
   },
   {
     "claim_id": "CLM-GEN-DEV-0060",
@@ -2357,7 +2357,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 31.68
+    "latency_ms": 48.12
   },
   {
     "claim_id": "CLM-GEN-DEV-0061",
@@ -2391,7 +2391,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 33.96
+    "latency_ms": 50.61
   },
   {
     "claim_id": "CLM-GEN-DEV-0062",
@@ -2427,7 +2427,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 65.75
+    "latency_ms": 95.04
   },
   {
     "claim_id": "CLM-GEN-DEV-0063",
@@ -2467,7 +2467,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 60.54
+    "latency_ms": 55.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0064",
@@ -2501,7 +2501,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 63.78
+    "latency_ms": 92.27
   },
   {
     "claim_id": "CLM-GEN-DEV-0065",
@@ -2541,7 +2541,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 102.08
+    "latency_ms": 140.63
   },
   {
     "claim_id": "CLM-GEN-DEV-0066",
@@ -2584,7 +2584,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 100.82
+    "latency_ms": 142.16
   },
   {
     "claim_id": "CLM-GEN-DEV-0067",
@@ -2618,7 +2618,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 2.69
+    "latency_ms": 2.54
   },
   {
     "claim_id": "CLM-GEN-DEV-0068",
@@ -2659,7 +2659,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 35.64
+    "latency_ms": 57.92
   },
   {
     "claim_id": "CLM-GEN-DEV-0069",
@@ -2693,7 +2693,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 3.16
+    "latency_ms": 3.17
   },
   {
     "claim_id": "CLM-GEN-DEV-0070",
@@ -2733,7 +2733,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 79.8
+    "latency_ms": 116.15
   },
   {
     "claim_id": "CLM-GEN-DEV-0071",
@@ -2773,7 +2773,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 81.94
+    "latency_ms": 99.19
   },
   {
     "claim_id": "CLM-GEN-DEV-0072",
@@ -2808,7 +2808,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 0.6
+    "latency_ms": 0.69
   },
   {
     "claim_id": "CLM-GEN-DEV-0073",
@@ -2843,7 +2843,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 2.82
+    "latency_ms": 2.3
   },
   {
     "claim_id": "CLM-GEN-DEV-0074",
@@ -2884,7 +2884,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 80.28
+    "latency_ms": 95.81
   },
   {
     "claim_id": "CLM-GEN-DEV-0075",
@@ -2919,7 +2919,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 1.44
+    "latency_ms": 0.97
   },
   {
     "claim_id": "CLM-GEN-DEV-0076",
@@ -2959,7 +2959,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 136.05
+    "latency_ms": 156.43
   },
   {
     "claim_id": "CLM-GEN-DEV-0077",
@@ -2999,7 +2999,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 71.07
+    "latency_ms": 106.61
   },
   {
     "claim_id": "CLM-GEN-DEV-0078",
@@ -3034,7 +3034,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 2.99
+    "latency_ms": 2.67
   },
   {
     "claim_id": "CLM-GEN-DEV-0079",
@@ -3075,7 +3075,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 1.94
+    "latency_ms": 2.27
   },
   {
     "claim_id": "CLM-GEN-DEV-0080",
@@ -3115,7 +3115,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 30.72
+    "latency_ms": 41.13
   },
   {
     "claim_id": "CLM-GEN-DEV-0081",
@@ -3158,7 +3158,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 116.47
+    "latency_ms": 156.87
   },
   {
     "claim_id": "CLM-GEN-DEV-0082",
@@ -3199,7 +3199,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 100.12
+    "latency_ms": 149.87
   },
   {
     "claim_id": "CLM-GEN-DEV-0083",
@@ -3239,7 +3239,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 34.46
+    "latency_ms": 55.82
   },
   {
     "claim_id": "CLM-GEN-DEV-0084",
@@ -3273,7 +3273,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 4.31
+    "latency_ms": 4.83
   },
   {
     "claim_id": "CLM-GEN-DEV-0085",
@@ -3313,7 +3313,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 56.75
+    "latency_ms": 62.85
   },
   {
     "claim_id": "CLM-GEN-DEV-0086",
@@ -3353,7 +3353,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 36.07
+    "latency_ms": 55.13
   },
   {
     "claim_id": "CLM-GEN-DEV-0087",
@@ -3393,7 +3393,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 34.74
+    "latency_ms": 52.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0088",
@@ -3434,7 +3434,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 66.05
+    "latency_ms": 107.25
   },
   {
     "claim_id": "CLM-GEN-DEV-0089",
@@ -3468,7 +3468,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 67.32
+    "latency_ms": 96.85
   },
   {
     "claim_id": "CLM-GEN-DEV-0090",
@@ -3508,7 +3508,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 37.39
+    "latency_ms": 54.27
   },
   {
     "claim_id": "CLM-GEN-DEV-0091",
@@ -3542,7 +3542,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 34.09
+    "latency_ms": 51.92
   },
   {
     "claim_id": "CLM-GEN-DEV-0092",
@@ -3582,7 +3582,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 95.92
+    "latency_ms": 144.88
   },
   {
     "claim_id": "CLM-GEN-DEV-0093",
@@ -3616,7 +3616,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 20.6
+    "latency_ms": 2.77
   },
   {
     "claim_id": "CLM-GEN-DEV-0094",
@@ -3650,7 +3650,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 67.29
+    "latency_ms": 81.14
   },
   {
     "claim_id": "CLM-GEN-DEV-0095",
@@ -3692,7 +3692,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 45.84
+    "latency_ms": 53.21
   },
   {
     "claim_id": "CLM-GEN-DEV-0096",
@@ -3726,7 +3726,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 34.15
+    "latency_ms": 46.01
   },
   {
     "claim_id": "CLM-GEN-DEV-0097",
@@ -3773,7 +3773,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 34.03
+    "latency_ms": 120.17
   },
   {
     "claim_id": "CLM-GEN-DEV-0098",
@@ -3819,7 +3819,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 36.27
+    "latency_ms": 99.15
   },
   {
     "claim_id": "CLM-GEN-DEV-0099",
@@ -3860,7 +3860,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 98.64
+    "latency_ms": 144.85
   },
   {
     "claim_id": "CLM-GEN-DEV-0100",
@@ -3901,7 +3901,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 35.3
+    "latency_ms": 56.68
   },
   {
     "claim_id": "CLM-GEN-DEV-0101",
@@ -3942,7 +3942,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 115.72
+    "latency_ms": 169.43
   },
   {
     "claim_id": "CLM-GEN-DEV-0102",
@@ -3976,7 +3976,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 70.01
+    "latency_ms": 105.78
   },
   {
     "claim_id": "CLM-GEN-DEV-0103",
@@ -4016,7 +4016,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 30.78
+    "latency_ms": 43.73
   },
   {
     "claim_id": "CLM-GEN-DEV-0104",
@@ -4056,7 +4056,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 33.22
+    "latency_ms": 47.6
   },
   {
     "claim_id": "CLM-GEN-DEV-0105",
@@ -4090,7 +4090,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 65.89
+    "latency_ms": 86.05
   },
   {
     "claim_id": "CLM-GEN-DEV-0106",
@@ -4131,7 +4131,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 35.15
+    "latency_ms": 48.87
   },
   {
     "claim_id": "CLM-GEN-DEV-0107",
@@ -4171,7 +4171,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 36.65
+    "latency_ms": 60.87
   },
   {
     "claim_id": "CLM-GEN-DEV-0108",
@@ -4206,7 +4206,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 0.88
+    "latency_ms": 1.48
   },
   {
     "claim_id": "CLM-GEN-DEV-0109",
@@ -4247,7 +4247,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 114.54
+    "latency_ms": 128.68
   },
   {
     "claim_id": "CLM-GEN-DEV-0110",
@@ -4290,7 +4290,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 64.61
+    "latency_ms": 96.29
   },
   {
     "claim_id": "CLM-GEN-DEV-0111",
@@ -4331,7 +4331,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 94.45
+    "latency_ms": 128.69
   },
   {
     "claim_id": "CLM-GEN-DEV-0112",
@@ -4372,7 +4372,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 96.67
+    "latency_ms": 132.33
   },
   {
     "claim_id": "CLM-GEN-DEV-0113",
@@ -4412,7 +4412,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 34.56
+    "latency_ms": 44.49
   },
   {
     "claim_id": "CLM-GEN-DEV-0114",
@@ -4448,7 +4448,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 68.11
+    "latency_ms": 81.67
   },
   {
     "claim_id": "CLM-GEN-DEV-0115",
@@ -4488,7 +4488,7 @@
         "extraction_failed"
       ]
     },
-    "latency_ms": 66.88
+    "latency_ms": 83.0
   },
   {
     "claim_id": "CLM-GEN-DEV-0116",
@@ -4529,7 +4529,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 35.62
+    "latency_ms": 47.78
   },
   {
     "claim_id": "CLM-GEN-DEV-0117",
@@ -4569,7 +4569,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 42.41
+    "latency_ms": 52.51
   },
   {
     "claim_id": "CLM-GEN-DEV-0118",
@@ -4603,7 +4603,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 65.67
+    "latency_ms": 100.16
   },
   {
     "claim_id": "CLM-GEN-DEV-0119",
@@ -4644,7 +4644,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 119.62
+    "latency_ms": 122.72
   },
   {
     "claim_id": "CLM-GEN-DEV-0120",
@@ -4684,7 +4684,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 49.84
+    "latency_ms": 44.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0121",
@@ -4725,7 +4725,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 109.14
+    "latency_ms": 116.01
   },
   {
     "claim_id": "CLM-GEN-DEV-0122",
@@ -4761,7 +4761,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 79.25
+    "latency_ms": 84.22
   },
   {
     "claim_id": "CLM-GEN-DEV-0123",
@@ -4803,7 +4803,7 @@
         "extraction_failed"
       ]
     },
-    "latency_ms": 44.25
+    "latency_ms": 41.94
   },
   {
     "claim_id": "CLM-GEN-DEV-0124",
@@ -4837,7 +4837,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 123.36
+    "latency_ms": 121.56
   },
   {
     "claim_id": "CLM-GEN-DEV-0125",
@@ -4877,7 +4877,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 58.07
+    "latency_ms": 46.27
   },
   {
     "claim_id": "CLM-GEN-DEV-0126",
@@ -4917,7 +4917,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 76.91
+    "latency_ms": 85.03
   },
   {
     "claim_id": "CLM-GEN-DEV-0127",
@@ -4951,7 +4951,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 70.72
+    "latency_ms": 92.33
   },
   {
     "claim_id": "CLM-GEN-DEV-0128",
@@ -4992,7 +4992,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 65.96
+    "latency_ms": 111.59
   },
   {
     "claim_id": "CLM-GEN-DEV-0129",
@@ -5032,7 +5032,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 29.43
+    "latency_ms": 40.45
   },
   {
     "claim_id": "CLM-GEN-DEV-0130",
@@ -5067,7 +5067,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 112.69
+    "latency_ms": 131.94
   },
   {
     "claim_id": "CLM-GEN-DEV-0131",
@@ -5108,7 +5108,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 34.8
+    "latency_ms": 52.01
   },
   {
     "claim_id": "CLM-GEN-DEV-0132",
@@ -5143,7 +5143,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 18.6
+    "latency_ms": 2.85
   },
   {
     "claim_id": "CLM-GEN-DEV-0133",
@@ -5184,7 +5184,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 37.09
+    "latency_ms": 46.09
   },
   {
     "claim_id": "CLM-GEN-DEV-0134",
@@ -5224,7 +5224,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 30.9
+    "latency_ms": 40.69
   },
   {
     "claim_id": "CLM-GEN-DEV-0135",
@@ -5265,7 +5265,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 63.96
+    "latency_ms": 81.72
   },
   {
     "claim_id": "CLM-GEN-DEV-0136",
@@ -5305,7 +5305,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 17.95
+    "latency_ms": 3.62
   },
   {
     "claim_id": "CLM-GEN-DEV-0137",
@@ -5346,7 +5346,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 122.09
+    "latency_ms": 127.17
   },
   {
     "claim_id": "CLM-GEN-DEV-0138",
@@ -5380,7 +5380,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 65.42
+    "latency_ms": 79.81
   },
   {
     "claim_id": "CLM-GEN-DEV-0139",
@@ -5421,7 +5421,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 46.91
+    "latency_ms": 44.77
   },
   {
     "claim_id": "CLM-GEN-DEV-0140",
@@ -5455,7 +5455,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 33.97
+    "latency_ms": 44.57
   },
   {
     "claim_id": "CLM-GEN-DEV-0141",
@@ -5496,7 +5496,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 102.19
+    "latency_ms": 206.14
   },
   {
     "claim_id": "CLM-GEN-DEV-0142",
@@ -5536,7 +5536,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 87.43
+    "latency_ms": 135.93
   },
   {
     "claim_id": "CLM-GEN-DEV-0143",
@@ -5580,7 +5580,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 67.03
+    "latency_ms": 87.18
   },
   {
     "claim_id": "CLM-GEN-DEV-0144",
@@ -5622,7 +5622,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 15.79
+    "latency_ms": 19.79
   },
   {
     "claim_id": "CLM-GEN-DEV-0145",
@@ -5662,7 +5662,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 3.04
+    "latency_ms": 3.86
   },
   {
     "claim_id": "CLM-GEN-DEV-0146",
@@ -5696,7 +5696,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 2.54
+    "latency_ms": 3.54
   },
   {
     "claim_id": "CLM-GEN-DEV-0147",
@@ -5732,7 +5732,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 36.04
+    "latency_ms": 124.7
   },
   {
     "claim_id": "CLM-GEN-DEV-0148",
@@ -5772,7 +5772,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 19.96
+    "latency_ms": 61.22
   },
   {
     "claim_id": "CLM-GEN-DEV-0149",
@@ -5813,7 +5813,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 97.08
+    "latency_ms": 258.07
   },
   {
     "claim_id": "CLM-GEN-DEV-0150",
@@ -5848,7 +5848,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 0.82
+    "latency_ms": 1.02
   },
   {
     "claim_id": "CLM-GEN-DEV-0151",
@@ -5883,7 +5883,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 0.71
+    "latency_ms": 1.05
   },
   {
     "claim_id": "CLM-GEN-DEV-0152",
@@ -5924,7 +5924,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 66.92
+    "latency_ms": 109.7
   },
   {
     "claim_id": "CLM-GEN-DEV-0153",
@@ -5964,7 +5964,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 47.19
+    "latency_ms": 54.86
   },
   {
     "claim_id": "CLM-GEN-DEV-0154",
@@ -6007,7 +6007,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 36.77
+    "latency_ms": 59.94
   },
   {
     "claim_id": "CLM-GEN-DEV-0155",
@@ -6048,7 +6048,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 36.07
+    "latency_ms": 57.21
   },
   {
     "claim_id": "CLM-GEN-DEV-0156",
@@ -6083,7 +6083,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 1.74
+    "latency_ms": 2.5
   },
   {
     "claim_id": "CLM-GEN-DEV-0157",
@@ -6117,7 +6117,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 102.11
+    "latency_ms": 148.32
   },
   {
     "claim_id": "CLM-GEN-DEV-0158",
@@ -6158,7 +6158,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 3.25
+    "latency_ms": 3.68
   },
   {
     "claim_id": "CLM-GEN-DEV-0159",
@@ -6199,7 +6199,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 94.29
+    "latency_ms": 91.5
   },
   {
     "claim_id": "CLM-GEN-DEV-0160",
@@ -6234,7 +6234,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 0.81
+    "latency_ms": 1.07
   },
   {
     "claim_id": "CLM-GEN-DEV-0161",
@@ -6269,7 +6269,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 11.14
+    "latency_ms": 2.71
   },
   {
     "claim_id": "CLM-GEN-DEV-0162",
@@ -6304,7 +6304,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 1.66
+    "latency_ms": 2.35
   },
   {
     "claim_id": "CLM-GEN-DEV-0163",
@@ -6345,7 +6345,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 39.35
+    "latency_ms": 65.57
   },
   {
     "claim_id": "CLM-GEN-DEV-0164",
@@ -6391,7 +6391,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 96.65
+    "latency_ms": 170.01
   },
   {
     "claim_id": "CLM-GEN-DEV-0165",
@@ -6431,7 +6431,7 @@
         "low_quality"
       ]
     },
-    "latency_ms": 31.17
+    "latency_ms": 46.09
   },
   {
     "claim_id": "CLM-GEN-DEV-0166",
@@ -6466,7 +6466,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 97.65
+    "latency_ms": 131.18
   },
   {
     "claim_id": "CLM-GEN-DEV-0167",
@@ -6507,7 +6507,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 36.63
+    "latency_ms": 45.78
   },
   {
     "claim_id": "CLM-GEN-DEV-0168",
@@ -6547,7 +6547,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 54.49
+    "latency_ms": 46.15
   },
   {
     "claim_id": "CLM-GEN-DEV-0169",
@@ -6587,7 +6587,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 86.66
+    "latency_ms": 82.0
   },
   {
     "claim_id": "CLM-GEN-DEV-0170",
@@ -6622,7 +6622,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 0.83
+    "latency_ms": 1.07
   },
   {
     "claim_id": "CLM-GEN-DEV-0171",
@@ -6663,7 +6663,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 103.16
+    "latency_ms": 125.67
   },
   {
     "claim_id": "CLM-GEN-DEV-0172",
@@ -6697,7 +6697,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 111.52
+    "latency_ms": 123.21
   },
   {
     "claim_id": "CLM-GEN-DEV-0173",
@@ -6737,7 +6737,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 37.77
+    "latency_ms": 46.89
   },
   {
     "claim_id": "CLM-GEN-DEV-0174",
@@ -6772,7 +6772,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 4.6
+    "latency_ms": 4.83
   },
   {
     "claim_id": "CLM-GEN-DEV-0175",
@@ -6813,7 +6813,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 34.71
+    "latency_ms": 41.98
   },
   {
     "claim_id": "CLM-GEN-DEV-0176",
@@ -6854,7 +6854,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 81.48
+    "latency_ms": 79.86
   },
   {
     "claim_id": "CLM-GEN-DEV-0177",
@@ -6889,7 +6889,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 1.89
+    "latency_ms": 1.69
   },
   {
     "claim_id": "CLM-GEN-DEV-0178",
@@ -6932,7 +6932,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 113.51
+    "latency_ms": 125.45
   },
   {
     "claim_id": "CLM-GEN-DEV-0179",
@@ -6973,7 +6973,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 98.16
+    "latency_ms": 83.57
   },
   {
     "claim_id": "CLM-GEN-DEV-0180",
@@ -7007,7 +7007,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 123.95
+    "latency_ms": 155.35
   },
   {
     "claim_id": "CLM-GEN-DEV-0181",
@@ -7054,7 +7054,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 107.49
+    "latency_ms": 157.49
   },
   {
     "claim_id": "CLM-GEN-DEV-0182",
@@ -7089,7 +7089,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 68.6
+    "latency_ms": 138.26
   },
   {
     "claim_id": "CLM-GEN-DEV-0183",
@@ -7130,7 +7130,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 64.45
+    "latency_ms": 154.08
   },
   {
     "claim_id": "CLM-GEN-DEV-0184",
@@ -7171,7 +7171,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 63.07
+    "latency_ms": 140.11
   },
   {
     "claim_id": "CLM-GEN-DEV-0185",
@@ -7206,7 +7206,7 @@
         "invalid_input"
       ]
     },
-    "latency_ms": 0.45
+    "latency_ms": 1.12
   },
   {
     "claim_id": "CLM-GEN-DEV-0186",
@@ -7242,7 +7242,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 112.19
+    "latency_ms": 186.73
   },
   {
     "claim_id": "CLM-GEN-DEV-0187",
@@ -7276,7 +7276,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 97.26
+    "latency_ms": 186.28
   },
   {
     "claim_id": "CLM-GEN-DEV-0188",
@@ -7312,7 +7312,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 64.82
+    "latency_ms": 134.09
   },
   {
     "claim_id": "CLM-GEN-DEV-0189",
@@ -7346,7 +7346,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 38.04
+    "latency_ms": 61.78
   },
   {
     "claim_id": "CLM-GEN-DEV-0190",
@@ -7386,7 +7386,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 138.66
+    "latency_ms": 149.38
   },
   {
     "claim_id": "CLM-GEN-DEV-0191",
@@ -7426,7 +7426,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 46.48
+    "latency_ms": 56.74
   },
   {
     "claim_id": "CLM-GEN-DEV-0192",
@@ -7460,7 +7460,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 37.56
+    "latency_ms": 48.47
   },
   {
     "claim_id": "CLM-GEN-DEV-0193",
@@ -7500,7 +7500,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 97.9
+    "latency_ms": 144.2
   },
   {
     "claim_id": "CLM-GEN-DEV-0194",
@@ -7535,7 +7535,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 4.8
+    "latency_ms": 7.41
   },
   {
     "claim_id": "CLM-GEN-DEV-0195",
@@ -7578,7 +7578,7 @@
         "extraction_failed"
       ]
     },
-    "latency_ms": 81.38
+    "latency_ms": 96.31
   },
   {
     "claim_id": "CLM-GEN-DEV-0196",
@@ -7612,7 +7612,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 123.45
+    "latency_ms": 147.68
   },
   {
     "claim_id": "CLM-GEN-DEV-0197",
@@ -7648,7 +7648,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 115.6
+    "latency_ms": 133.4
   },
   {
     "claim_id": "CLM-GEN-DEV-0198",
@@ -7692,7 +7692,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 65.8
+    "latency_ms": 94.71
   },
   {
     "claim_id": "CLM-GEN-DEV-0199",
@@ -7733,7 +7733,7 @@
     "stage_problems": {},
     "error_stage": null,
     "stage_errors": {},
-    "latency_ms": 92.43
+    "latency_ms": 123.72
   },
   {
     "claim_id": "CLM-GEN-DEV-0200",
@@ -7775,6 +7775,6 @@
         "low_quality"
       ]
     },
-    "latency_ms": 30.6
+    "latency_ms": 38.29
   }
 ]

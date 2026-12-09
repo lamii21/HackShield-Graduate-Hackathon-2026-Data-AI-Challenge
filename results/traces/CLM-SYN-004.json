@@ -1,7 +1,7 @@
 {
   "claim_id": "CLM-SYN-004",
-  "run_id": "d299eb2f5cfb",
-  "started_at": "2026-12-09T08:09:23.024756Z",
+  "run_id": "2bf6ca0133eb",
+  "started_at": "2026-12-09T09:04:06.463187Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
@@ -21,7 +21,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.47,
+      "duration_ms": 0.77,
       "input_refs": [
         "claims.json",
         "../sample-claim/repair-estimate.txt"
@@ -34,7 +34,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.16,
+      "duration_ms": 0.26,
       "input_refs": [
         "claims.json",
         "policy:POL-SYN-AUTO-004"
@@ -58,7 +58,7 @@
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 0.4,
+      "duration_ms": 0.7,
       "input_refs": [
         "../sample-claim/repair-estimate.txt"
       ],
@@ -77,7 +77,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 0.03,
+      "duration_ms": 0.05,
       "input_refs": [],
       "output_refs": [],
       "retries": 0,
@@ -90,7 +90,7 @@
     {
       "stage": "evidence_store",
       "status": "ok",
-      "duration_ms": 0.02,
+      "duration_ms": 0.03,
       "input_refs": [],
       "output_refs": [
         "ev-form-incident-date",
@@ -152,7 +152,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 0.38,
+      "duration_ms": 0.58,
       "input_refs": [
         "evidence_store"
       ],
@@ -215,7 +215,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.07,
+      "duration_ms": 0.09,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -322,5 +322,5 @@
     },
     "review": null
   },
-  "total_ms": 2.4
+  "total_ms": 3.84
 }

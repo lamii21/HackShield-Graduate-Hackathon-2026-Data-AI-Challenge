@@ -55,7 +55,7 @@ Ordre de priorité : police absente → exclusion / garantie absente (C-02) → 
   - la trace (`ClaimTrace`) est typée : entrées, sorties, durée, tentatives et erreurs de chaque étape, configuration utilisée.
 - **Pourquoi** : supprimer les couplages fragiles, rendre la cécité de l'arbitre vérifiable dans le code et dans la trace, et obtenir les métriques par étape à partir de données structurées.
 - **Preuve** : décisions, routages, scores, niveaux de risque, montants et citations requises identiques avant et après migration sur les 4 cas officiels et les 5 perturbations ; `tests/test_contracts.py` (39 tests au total).
-- **Constat** : les contributions « leave-one-out » montrent que l'étiquette « élevé » de CLM-SYN-003 (score 0,65) dépend du signal `severity_mismatch`, donc de l'agent image : sans lui, le score tombe à 0,59 (« moyen »). La route en revue fraude ne change pas, car elle vient du statut « inconsistent ». À surveiller quand l'agent image YOLO remplacera le détecteur de base.
+- **Constat** : les contributions « leave-one-out » montrent que l'étiquette « élevé » de CLM-SYN-003 (score 0,65) dépend du signal `severity_mismatch`, donc de l'agent image : sans lui, le score tombe à 0,59 (« moyen »). La route en revue fraude ne change pas, car elle vient du statut « inconsistent ». À surveiller quand l'agent image YOLO remplacera le détecteur de base. Mise à jour : levée par le signal d'historique (D-12).
 - **Auteur** : lamii21.
 
 ## D-10 · Banc d'évaluation : générateur avec graine, labels issus du contrat, splits dev / test
@@ -80,4 +80,15 @@ Ordre de priorité : police absente → exclusion / garantie absente (C-02) → 
 - **Contexte** : les labels générés viennent de nos propres règles ; il faut aussi des labels posés par des personnes, sur des situations que les gabarits ne couvrent pas.
 - **Décision** : chaque membre écrit environ 8 dossiers et les étiquette ; l'autre les étiquette à l'aveugle à partir des seules pièces. L'empreinte SHA-256 des labels d'auteur est versionnée avant le fichier, ce qui prouve qu'ils n'ont pas été retouchés après lecture des labels à l'aveugle. `handlabel agree` calcule l'accord et le kappa de Cohen ; les désaccords sont arbitrés à deux et notés ; `make eval` mesure le pipeline sur les labels arbitrés. Protocole : `data/hand-labelled/README.md`.
 - **Premiers dossiers** (lamii21, `CLM-HL-L01` à `L08`) : bris de glace, police récente, franchise supérieure au devis, déclaration tardive avec écart de montant, vol sans pièce, photo de l'avant pour un choc arrière, panne moteur déclarée en collision, dossier de contrôle complet.
+- **Auteur** : lamii21.
+
+## D-12 · Signal « photo déjà fournie » : historique des dossiers, correspondance exacte des pixels
+- **Contexte** : la clause C-04 demande une revue fraude en cas de contradiction avec « l'historique disponible ». CLM-SYN-003 (25/11) joint la même photo que CLM-SYN-001 (17/11).
+- **Décision** :
+  - `src/vericlaim/history.py` indexe les photos des dossiers connus (par défaut `data/synthetic-dataset/claims.json`, sans `CLM-DEMO-001`, copie de démonstration de 001), triées par date d'incident. Un dossier n'est comparé qu'aux dossiers **strictement antérieurs**, jamais à lui-même.
+  - L'agent image calcule pour chaque photo une empreinte SHA-256 des pixels décodés, après suppression du texte SVG : un fichier renommé ou une légende réécrite donnent la même empreinte. Si la même empreinte existe dans un dossier antérieur, il écrit une preuve `ev-image-<photo>-history` (dossier et date d'origine). L'agrégateur en tire le signal matériel `duplicate_image` (poids a priori 0,35, comme un devis antidaté), qui passe par l'auditeur de cohérence et l'arbitre sans modification de ces modules.
+  - Une empreinte perceptuelle (dHash 64 bits) est enregistrée pour l'audit, mais ne déclenche aucun signal.
+- **Pourquoi pas de correspondance approximative** : mesuré sur nos images synthétiques, issues de gabarits communs, aucune empreinte perceptuelle testée ne sépare une copie réencodée d'une photo différente du même gabarit. Avec le dHash 64 bits, une copie JPEG bruitée de la photo de 001 est à 2 bits, et la photo générée la plus proche, différente, aussi à 2 bits ; 111 photos générées sont à 3 bits ou moins. Les variantes 256 bits, par canal de couleur ou par vignette donnent le même constat. Une correspondance approximative aurait produit des dizaines de fausses alertes. Sur de vraies photos, elle reste pertinente : à mesurer sur VehiDE.
+- **Résultat** : seul CLM-SYN-003 est signalé (citation vers 001 validée, aucune tentative rejetée) ; son score passe de 0,65 à 0,77. Son étiquette « élevé » ne dépend plus du seul signal `severity_mismatch` (0,73 sans lui), ce qui lève la fragilité notée en D-09. Splits dev et test : aucune fausse alerte, métriques inchangées.
+- **Preuve** : `tests/test_history.py`.
 - **Auteur** : lamii21.

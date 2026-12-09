@@ -142,7 +142,9 @@
             "area_ratio": 0.0222
           }
         ],
-        "backend": "heuristic-colour-v1"
+        "backend": "heuristic-colour-v1",
+        "pixel_sha": "e8fdea70d314cab8",
+        "dhash": "0661960f3b33b245"
       }
     },
     {
@@ -156,7 +158,9 @@
         "damage_detected": false,
         "severity": "none",
         "detections": [],
-        "backend": "heuristic-colour-v1"
+        "backend": "heuristic-colour-v1",
+        "pixel_sha": "4cba7284ab34a79e",
+        "dhash": "708e960f33330e70"
       }
     },
     {
@@ -170,7 +174,9 @@
         "damage_detected": false,
         "severity": "none",
         "detections": [],
-        "backend": "heuristic-colour-v1"
+        "backend": "heuristic-colour-v1",
+        "pixel_sha": "3e6ce20f05967a67",
+        "dhash": "708e96171717e005"
       }
     }
   ],

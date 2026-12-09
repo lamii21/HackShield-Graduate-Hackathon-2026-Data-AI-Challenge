@@ -2,13 +2,14 @@
   "claim_id": "CLM-SYN-003",
   "decision": "undetermined",
   "route": "fraud_review",
-  "fraud_score": 0.6519,
+  "fraud_score": 0.7738,
   "fraud_risk": "high",
   "fraud_signals": [
     "estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25).",
     "amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3).",
     "severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'.",
-    "recent_policy: Incident 177 jours apres la souscription."
+    "recent_policy: Incident 177 jours apres la souscription.",
+    "duplicate_image: Photo (empreinte e8fdea70d314cab8) deja fournie avec le dossier CLM-SYN-001 du 2026-11-17."
   ],
   "eligible_amount_eur": null,
   "citations": [
@@ -19,15 +20,16 @@
     "ev-form-incident-date",
     "ev-form-incident-type",
     "ev-image-damage-left-side",
+    "ev-image-damage-left-side-history",
     "ev-pdf-repair-estimate-amount",
     "ev-pdf-repair-estimate-date"
   ],
   "confidence": 0.8,
   "needs_human_review": true,
-  "explanation": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.6519) : estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25) ; amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3) ; severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'. Un signal n'est pas une preuve de fraude : revue fraude requise.",
+  "explanation": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.7738) : estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25) ; amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3) ; severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate' ; duplicate_image: Photo (empreinte e8fdea70d314cab8) deja fournie avec le dossier CLM-SYN-001 du 2026-11-17. Un signal n'est pas une preuve de fraude : revue fraude requise.",
   "statements": [
     {
-      "text": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.6519) : estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25) ; amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3) ; severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'. Un signal n'est pas une preuve de fraude : revue fraude requise.",
+      "text": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.7738) : estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25) ; amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3) ; severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate' ; duplicate_image: Photo (empreinte e8fdea70d314cab8) deja fournie avec le dossier CLM-SYN-001 du 2026-11-17. Un signal n'est pas une preuve de fraude : revue fraude requise.",
       "citations": [
         "ev-form-incident-type",
         "C-01",
@@ -36,6 +38,7 @@
         "ev-form-description",
         "ev-form-incident-date",
         "ev-image-damage-left-side",
+        "ev-image-damage-left-side-history",
         "ev-pdf-repair-estimate-amount",
         "ev-pdf-repair-estimate-date"
       ]
@@ -86,6 +89,12 @@
       {
         "statement_index": 0,
         "citation": "ev-image-damage-left-side",
+        "level_failed": null,
+        "message": ""
+      },
+      {
+        "statement_index": 0,
+        "citation": "ev-image-damage-left-side-history",
         "level_failed": null,
         "message": ""
       },
