@@ -1,19 +1,33 @@
-"""Evaluation bench: official cases + perturbations -> results/metrics.json.
+"""Evaluation bench -> results/metrics.json.
 
-Usage: python -m vericlaim.eval.evaluate
+Four blocks, never mixed:
+- ``official_cases``: the 4 organizer cases (visible development labels);
+- ``perturbations``: hand-written perturbations of CLM-SYN-001;
+- ``dev``: generated split used for tuning and error analysis;
+- ``test``: generated split for the final numbers, with perturbation types that never
+  appear in dev (held out). Nothing is tuned on it.
+
+Usage: ``python -m vericlaim.eval.evaluate [--skip-generate]``
 """
 
 from __future__ import annotations
 
+import argparse
 import json
+import logging
+import shutil
 import statistics
 import tempfile
 from pathlib import Path
 
 from .. import config, intake, pipeline
+from . import bench, generator, plots
 from .perturbations import PERTURBATIONS
 
 RESULTS = config.RESULTS_DIR
+EVAL_DIR = RESULTS / "eval"
+SPLIT_NAMES = ("dev", "test")
+log = logging.getLogger(__name__)
 
 
 def _p95(values: list[float]) -> float:
@@ -86,10 +100,86 @@ def evaluate_perturbations() -> list[dict]:
     return rows
 
 
-def main() -> None:
+def evaluate_splits(regenerate: bool = True) -> dict[str, dict]:
+    """Generate (seeded) and evaluate the dev and test splits.
+
+    Returns:
+        Split name -> metrics. Per-case rows and manifests go to ``results/eval/``.
+    """
+    EVAL_DIR.mkdir(parents=True, exist_ok=True)
+    out = {}
+    for split in SPLIT_NAMES:
+        split_dir = config.GENERATED_DIR / split
+        if regenerate or not (split_dir / "labels.json").is_file():
+            generator.generate_split(split, split_dir)
+        rows = bench.evaluate_split(split_dir)
+        shutil.copy(split_dir / "manifest.json", EVAL_DIR / f"{split}-manifest.json")
+        (EVAL_DIR / f"{split}-cases.json").write_text(json.dumps(rows, indent=2), encoding="utf-8")
+        out[split] = bench.split_metrics(rows)
+    return out
+
+
+def _write_example_decision() -> None:
+    example = json.loads((RESULTS / "decisions" / "CLM-SYN-001.json").read_text(encoding="utf-8"))
+    keep = [
+        "claim_id",
+        "decision",
+        "route",
+        "fraud_score",
+        "fraud_signals",
+        "eligible_amount_eur",
+        "citations",
+        "confidence",
+        "needs_human_review",
+        "explanation",
+    ]
+    (RESULTS / "example-decision.json").write_text(
+        json.dumps({k: example[k] for k in keep}, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+
+def _print_summary(official: list[dict], perturbed: list[dict], splits: dict[str, dict]) -> None:
+    print(f"{'case':<14}{'decision':<14}{'route':<14}{'fraud':<10}ok")
+    for r in official:
+        ok = r["decision_ok"] and r["route_ok"] and r["fraud_risk_ok"] and r["citations_ok"]
+        print(
+            f"{r['claim_id']:<14}{r['decision']:<14}{r['route']:<14}{r['fraud_risk']:<10}"
+            f"{'PASS' if ok else 'FAIL'}"
+        )
+    print()
+    for r in perturbed:
+        print(
+            f"{r['perturbation']:<28}{r['route']:<14}{','.join(r['error_states']) or '-':<22}"
+            f"{'PASS' if r['ok'] else 'FAIL'}"
+        )
+    print()
+    keys = [
+        "n",
+        "outcome_accuracy",
+        "automatic_precision",
+        "human_review_rate",
+        "required_citation_recall",
+        "invalid_citation_rate",
+        "fraud_score_auc",
+        "held_out_outcome_accuracy",
+    ]
+    print(f"{'metric':<28}" + "".join(f"{s:>10}" for s in splits))
+    for k in keys:
+        print(f"{k:<28}" + "".join(f"{str(m[k]):>10}" for m in splits.values()))
+    for s, m in splits.items():
+        print(f"{s}: fraud review {m['fraud_review_detection']}, errors by stage {m['errors_by_stage']}")
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(description="Run the VeriClaim evaluation bench.")
+    parser.add_argument("--skip-generate", action="store_true", help="reuse data/generated/ if present")
+    args = parser.parse_args(argv)
+    logging.basicConfig(level=logging.WARNING, format="%(levelname)s %(name)s: %(message)s")
+
     RESULTS.mkdir(exist_ok=True)
     official = evaluate_official()
     perturbed = evaluate_perturbations()
+    splits = evaluate_splits(regenerate=not args.skip_generate)
     n = len(official)
     lat = [r["latency_ms"] for r in official]
     metrics = {
@@ -109,44 +199,28 @@ def main() -> None:
             "n": len(perturbed),
             "pass_rate": sum(r["ok"] for r in perturbed) / len(perturbed),
         },
-        "note": "4 official cases are development labels (visible). A separate hidden test "
-        "split must be generated before reporting final metrics.",
+        **splits,
+        "protocol": {
+            "generator": generator.GENERATOR_VERSION,
+            "seed": config.SEED,
+            "splits": {s: {k: v for k, v in spec.items()} for s, spec in generator.SPLITS.items()},
+            "held_out_perturbations": list(generator.HELD_OUT_PERTURBATIONS),
+            "labels": "derived from the latent scenario with the contract rules, never from the pipeline",
+        },
+        "note": "official_cases are visible development labels. dev is used for tuning and error "
+        "analysis; test is reported as final and is never used for tuning. Synthetic splits share "
+        "our own rendering conventions: they measure the decision logic and robustness to input "
+        "perturbations, not real-world perception (see VehiDE metrics for images).",
     }
     (RESULTS / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     (RESULTS / "official-cases.json").write_text(json.dumps(official, indent=2), encoding="utf-8")
     (RESULTS / "perturbations.json").write_text(json.dumps(perturbed, indent=2), encoding="utf-8")
-    example = json.loads((RESULTS / "decisions" / "CLM-SYN-001.json").read_text(encoding="utf-8"))
-    keep = [
-        "claim_id",
-        "decision",
-        "route",
-        "fraud_score",
-        "fraud_signals",
-        "eligible_amount_eur",
-        "citations",
-        "confidence",
-        "needs_human_review",
-        "explanation",
-    ]
-    (RESULTS / "example-decision.json").write_text(
-        json.dumps({k: example[k] for k in keep}, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-
-    print(f"{'case':<14}{'decision':<14}{'route':<14}{'fraud':<10}ok")
-    for r in official:
-        ok = r["decision_ok"] and r["route_ok"] and r["fraud_risk_ok"] and r["citations_ok"]
-        print(
-            f"{r['claim_id']:<14}{r['decision']:<14}{r['route']:<14}{r['fraud_risk']:<10}"
-            f"{'PASS' if ok else 'FAIL'}"
-        )
-    print()
-    for r in perturbed:
-        print(
-            f"{r['perturbation']:<28}{r['route']:<14}{','.join(r['error_states']) or '-':<22}"
-            f"{'PASS' if r['ok'] else 'FAIL'}"
-        )
-    print()
-    print(json.dumps(metrics["official_cases"], indent=2))
+    _write_example_decision()
+    figures = plots.make_all()
+    _print_summary(official, perturbed, splits)
+    if figures:
+        print()
+        print(f"{len(figures)} figure(s) in {plots.PLOTS_DIR.relative_to(config.ROOT)}")
 
 
 if __name__ == "__main__":

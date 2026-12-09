@@ -1,7 +1,7 @@
 PY ?= python
 export PYTHONPATH := src
 
-.PHONY: setup run sample eval test demo lint all
+.PHONY: setup run sample generate eval tune plots test demo lint all
 
 setup:            ## install dependencies
 	$(PY) -m pip install -r requirements.txt
@@ -12,8 +12,17 @@ run:              ## process the 4 synthetic claims -> results/
 sample:           ## process data/sample-claim
 	$(PY) -m vericlaim --sample
 
-eval:             ## official cases + perturbations -> results/metrics.json
+generate:         ## seeded dev/test splits -> data/generated/ (gitignored)
+	$(PY) -m vericlaim.eval.generator
+
+eval:             ## official cases + perturbations + dev/test splits -> results/metrics.json, results/plots/
 	$(PY) -m vericlaim.eval.evaluate
+
+tune:             ## threshold sweep on the dev split only -> results/tuning.json
+	$(PY) -m vericlaim.eval.tune
+
+plots:            ## redraw results/plots/ from the saved results
+	$(PY) -m vericlaim.eval.plots
 
 test:             ## automated tests
 	$(PY) -m pytest -q

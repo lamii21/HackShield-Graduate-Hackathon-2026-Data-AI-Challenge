@@ -42,7 +42,23 @@ Découpage : le fichier d'annotations `val` officiel de VehiDE sert de **split d
 
 5 perturbations (devis supprimé, devis illisible, devis antidaté, fichier absent, dossier mal formé) : toutes gérées avec un état d'erreur explicite. Détails : `results/metrics.json`, `results/official-cases.json`, `results/perturbations.json`, exemple de sortie : `results/example-decision.json`.
 
-> Ces 4 cas ont des labels visibles (développement). Les métriques finales seront mesurées sur un jeu de test séparé, généré avec des perturbations non utilisées pendant le réglage.
+> Ces 4 cas ont des labels visibles (développement) : ils ne servent pas de mesure finale.
+
+## Banc d'évaluation (dev / test)
+
+`make eval` génère deux splits avec une graine fixe (`data/generated/`, non versionné, recréé à l'identique), exécute le pipeline sur chaque dossier et compare chaque étape à la vérité terrain. Les labels sont déduits du scénario latent et des règles du contrat, jamais de la sortie du pipeline. Le split **test** contient 4 types de perturbations qui n'apparaissent jamais en **dev**. Les seuils se règlent sur dev uniquement (`make tune` → `results/tuning.json`). Méthode et limites : [D-10](docs/DECISIONS.md).
+
+| Métrique | dev (200) | test (300) |
+|---|---|---|
+| Dossiers correctement décidés (décision + routage) | 100 % | 89,3 % |
+| … dont perturbations réservées au test | — | 55,2 % |
+| Décisions automatiques correctes | 90 / 90 | 116 / 119 |
+| Revue fraude : précision / rappel | 1,00 / 1,00 | 1,00 / 0,80 |
+| AUC du score de fraude | 0,98 | 0,86 |
+| Citations requises présentes | 100 % | 90,8 % |
+| Citations invalides | 0 % | 0 % |
+
+Erreurs du split test par étape (première étape fautive) : agent document 29, fraude / cohérence 2, agent image 1. Elles viennent surtout de mises en page de devis inconnues : faute de pouvoir lire le devis, le système envoie le dossier en revue humaine. Détails par dossier : `results/eval/test-cases.json` ; figures : `results/plots/`.
 
 ## Architecture
 
@@ -71,7 +87,7 @@ Dossier ─► Intake + validation (Pydantic) ─► Orchestrateur déterministe
 | `src/vericlaim/consistency.py` | Contradictions entre modalités : consistent / ambiguous / inconsistent |
 | `src/vericlaim/arbiter.py` | Arbitre aveugle `decide(store, clauses)`, règles de priorité R1 à R7, validateur de citations à 3 niveaux |
 | `src/vericlaim/pipeline.py` | Orchestrateur, parallélisme des agents, état nommé de chaque décision, trace typée par dossier |
-| `src/vericlaim/eval/` | Banc d'évaluation et générateur de perturbations |
+| `src/vericlaim/eval/` | Générateur de dossiers avec graine (`generator.py`), banc dev / test et erreurs par étape (`bench.py`), réglage sur dev (`tune.py`), figures (`plots.py`) |
 | `app/streamlit_app.py` | Démonstration |
 
 États d'erreur gérés : `invalid_input`, `low_quality`, `extraction_failed`, `citation_invalid`, `needs_human_review`. Le pipeline va toujours jusqu'au bout et produit une trace (`results/traces/`).
@@ -81,7 +97,8 @@ Choix techniques : [docs/DECISIONS.md](docs/DECISIONS.md) · Journal : [docs/JOU
 ## Limites connues (à ce stade)
 
 - Agent image : détecteur de base par couleur, adapté aux illustrations synthétiques ; le modèle VehiDE est en cours d'intégration.
-- Labels des cas générés dérivés des règles du contrat : risque de circularité, à compenser par des cas étiquetés à la main.
+- Labels des cas générés dérivés des règles du contrat et splits rendus avec nos propres gabarits : le banc mesure la logique de décision et la robustesse, pas la perception réelle. À compléter par des cas étiquetés à la main.
+- Agent document : extraction par expressions régulières, en échec sur les mises en page de devis inconnues (revue humaine dans ce cas).
 - Pas de LLM dans la boucle de décision (choix délibéré de traçabilité) ; extraction LLM locale optionnelle prévue avec validation de schéma.
 
 ## Équipe

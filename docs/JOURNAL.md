@@ -41,3 +41,20 @@
 **Bloquants** : heure limite exacte à confirmer avec les organisateurs (hypothèse : jeu. 10 déc., 23:59). Téléchargement VehiDE en cours.
 
 **Meilleur résultat actuel** : 4/4 cas officiels, 5/5 perturbations, 18 tests verts (labels de développement visibles, pas encore de split de test).
+
+## Mer. 9 déc., 08:10 — migration du schéma et banc d'évaluation (lamii21)
+
+**Fait** :
+- Migration vers les contrats de données structurés fusionnée dans la branche d'équipe (D-09) : décisions identiques avant et après sur les 4 cas officiels et les 5 perturbations.
+- Banc d'évaluation (D-10) : générateur avec graine (12 scénarios, photos SVG/JPEG, devis TXT/PDF), labels déduits du contrat, dev 200 cas, test 300 cas dont 4 types de perturbations réservés au test, erreurs attribuées à la première étape fautive, réglage sur dev uniquement.
+
+**Résultats** (`make eval`) : dev 100 %, test 89,3 %, perturbations réservées 55,2 %. 3 décisions automatiques fausses sur 119 en test, 0 citation invalide. `make tune` : aucune valeur de `config.py` à changer.
+
+**Ce qui a échoué et pourquoi** :
+- Premier passage dev : 6 erreurs attribuées à l'agent image. Cause : le générateur dessinait les dommages graves en 2 ou 3 marqueurs qui se chevauchaient, donc une surface visible plus petite que prévu. Corrigé dans le générateur (un marqueur à surface exacte), pas dans l'agent.
+- Les labels n'appliquaient pas la règle de sécurité D-07 (pièce illisible, donc jamais de décision automatique) : ajoutée au générateur, avec un test.
+- Test : l'agent document n'extrait rien des mises en page de devis inconnues (29 erreurs, toutes en revue humaine) ; deux montants gonflés d'un facteur 1,41 et 1,42 passent sous le seuil de 1,5 ; un véhicule rouge trompe le détecteur colorimétrique. Pas de correction à partir du test : un nouveau test sera tiré au gel du code.
+
+**Prochaine étape** : entraînement VehiDE dès la fin du téléchargement, agent image YOLO (suppression du texte SVG avant rastérisation), cas étiquetés à la main.
+
+**Bloquants** : téléchargement VehiDE ralenti (environ 0,1 Mo/s vers 07:50).

@@ -7,13 +7,457 @@
     "required_citation_recall": 1.0,
     "human_review_rate": 0.5,
     "invalid_citation_rate": 0.0,
-    "latency_ms_mean": 44.66,
-    "latency_ms_p95": 111.2,
+    "latency_ms_mean": 45.1,
+    "latency_ms_p95": 109.48,
     "estimated_cost_eur_per_claim": 0.0
   },
   "perturbations": {
     "n": 5,
     "pass_rate": 1.0
   },
-  "note": "4 official cases are development labels (visible). A separate hidden test split must be generated before reporting final metrics."
+  "dev": {
+    "n": 200,
+    "outcome_accuracy": 1.0,
+    "decision_accuracy": 1.0,
+    "route_accuracy": 1.0,
+    "route_confusion": {
+      "automatic": {
+        "automatic": 90,
+        "human_review": 0,
+        "fraud_review": 0
+      },
+      "human_review": {
+        "automatic": 0,
+        "human_review": 78,
+        "fraud_review": 0
+      },
+      "fraud_review": {
+        "automatic": 0,
+        "human_review": 0,
+        "fraud_review": 32
+      }
+    },
+    "route_precision_recall": {
+      "automatic": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "human_review": {
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "fraud_review": {
+        "precision": 1.0,
+        "recall": 1.0
+      }
+    },
+    "automatic_decisions": 90,
+    "automatic_precision": 1.0,
+    "wrong_automatic_decisions": [],
+    "human_review_rate": 0.55,
+    "required_citation_recall": 1.0,
+    "invalid_citation_rate": 0.0,
+    "decisions_without_valid_citation": 0,
+    "eligible_amount_accuracy": 1.0,
+    "fraud_review_detection": {
+      "tp": 32,
+      "fp": 0,
+      "fn": 0,
+      "tn": 168,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "fraud_score_auc": 0.9805,
+    "fraud_false_positives": [],
+    "fraud_false_negatives": [],
+    "fraud_patterns_hidden_by_missing_evidence": 5,
+    "errors_by_stage": {
+      "intake": 0,
+      "form_agent": 0,
+      "document_agent": 0,
+      "image_agent": 0,
+      "fraud_consistency": 0,
+      "contract_reasoner": 0,
+      "arbiter": 0
+    },
+    "stage_problem_rate": {
+      "intake": 0.0,
+      "form_agent": 0.0,
+      "document_agent": 0.0,
+      "image_agent": 0.0,
+      "fraud_consistency": 0.005,
+      "contract_reasoner": 0.0
+    },
+    "agent_failure_rate": {
+      "document_agent": 0.03,
+      "image_agent": 0.08,
+      "intake": 0.105
+    },
+    "by_scenario": {
+      "ambiguous_no_visible_damage": {
+        "n": 12,
+        "outcome_accuracy": 1.0
+      },
+      "ambiguous_severity_mismatch": {
+        "n": 12,
+        "outcome_accuracy": 1.0
+      },
+      "covered_clean": {
+        "n": 62,
+        "outcome_accuracy": 1.0
+      },
+      "covered_weak_signals": {
+        "n": 18,
+        "outcome_accuracy": 1.0
+      },
+      "excluded_mechanical": {
+        "n": 9,
+        "outcome_accuracy": 1.0
+      },
+      "fraud_amount_inflated": {
+        "n": 15,
+        "outcome_accuracy": 1.0
+      },
+      "fraud_combined": {
+        "n": 5,
+        "outcome_accuracy": 1.0
+      },
+      "fraud_estimate_before_incident": {
+        "n": 17,
+        "outcome_accuracy": 1.0
+      },
+      "missing_estimate": {
+        "n": 18,
+        "outcome_accuracy": 1.0
+      },
+      "missing_photo": {
+        "n": 9,
+        "outcome_accuracy": 1.0
+      },
+      "outside_period": {
+        "n": 13,
+        "outcome_accuracy": 1.0
+      },
+      "uncovered_peril": {
+        "n": 10,
+        "outcome_accuracy": 1.0
+      }
+    },
+    "by_perturbation": {
+      "blank_photos": {
+        "n": 16,
+        "outcome_accuracy": 1.0
+      },
+      "corrupt_estimate": {
+        "n": 6,
+        "outcome_accuracy": 1.0
+      },
+      "malformed_date": {
+        "n": 9,
+        "outcome_accuracy": 1.0
+      },
+      "missing_file_listed": {
+        "n": 12,
+        "outcome_accuracy": 1.0
+      },
+      "none": {
+        "n": 157,
+        "outcome_accuracy": 1.0
+      }
+    },
+    "held_out_outcome_accuracy": null,
+    "latency_ms_mean": 103.84,
+    "latency_ms_p95": 119.62,
+    "estimated_cost_eur_per_claim": 0.0
+  },
+  "test": {
+    "n": 300,
+    "outcome_accuracy": 0.8933,
+    "decision_accuracy": 0.94,
+    "route_accuracy": 0.8933,
+    "route_confusion": {
+      "automatic": {
+        "automatic": 116,
+        "human_review": 22,
+        "fraud_review": 0
+      },
+      "human_review": {
+        "automatic": 1,
+        "human_review": 115,
+        "fraud_review": 0
+      },
+      "fraud_review": {
+        "automatic": 2,
+        "human_review": 7,
+        "fraud_review": 37
+      }
+    },
+    "route_precision_recall": {
+      "automatic": {
+        "precision": 0.9748,
+        "recall": 0.8406
+      },
+      "human_review": {
+        "precision": 0.7986,
+        "recall": 0.9914
+      },
+      "fraud_review": {
+        "precision": 1.0,
+        "recall": 0.8043
+      }
+    },
+    "automatic_decisions": 119,
+    "automatic_precision": 0.9748,
+    "wrong_automatic_decisions": [
+      "CLM-GEN-TEST-0158",
+      "CLM-GEN-TEST-0178",
+      "CLM-GEN-TEST-0261"
+    ],
+    "human_review_rate": 0.6033,
+    "required_citation_recall": 0.9077,
+    "invalid_citation_rate": 0.0,
+    "decisions_without_valid_citation": 0,
+    "eligible_amount_accuracy": 1.0,
+    "fraud_review_detection": {
+      "tp": 37,
+      "fp": 0,
+      "fn": 9,
+      "tn": 254,
+      "precision": 1.0,
+      "recall": 0.8043,
+      "f1": 0.8915
+    },
+    "fraud_score_auc": 0.864,
+    "fraud_false_positives": [],
+    "fraud_false_negatives": [
+      {
+        "claim_id": "CLM-GEN-TEST-0063",
+        "scenario": "fraud_amount_inflated",
+        "perturbation": "estimate_english",
+        "expected_route": "fraud_review",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 5604.0",
+            "estimate_date: got None, expected '2026-10-07'"
+          ],
+          "fraud_consistency": [
+            "material signals: got [], expected ['amount_mismatch']"
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0086",
+        "scenario": "fraud_amount_inflated",
+        "perturbation": "estimate_layout_variant",
+        "expected_route": "fraud_review",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 429.0",
+            "estimate_date: got None, expected '2026-08-02'"
+          ],
+          "fraud_consistency": [
+            "material signals: got [], expected ['amount_mismatch']"
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0124",
+        "scenario": "fraud_estimate_before_incident",
+        "perturbation": "estimate_english",
+        "expected_route": "fraud_review",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 5234.0",
+            "estimate_date: got None, expected '2026-07-26'"
+          ],
+          "fraud_consistency": [
+            "material signals: got [], expected ['estimate_before_incident']"
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0148",
+        "scenario": "fraud_amount_inflated",
+        "perturbation": "estimate_layout_variant",
+        "expected_route": "fraud_review",
+        "route": "human_review",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "stage_problems": {
+          "document_agent": [
+            "estimate_amount: got None, expected 252.0",
+            "estimate_date: got None, expected '2026-05-28'"
+          ],
+          "fraud_consistency": [
+            "material signals: got [], expected ['amount_mismatch']"
+          ]
+        }
+      },
+      {
+        "claim_id": "CLM-GEN-TEST-0158",
+        "scenario": "fraud_amount_inflated",
+        "perturbation": null,
+        "expected_route": "fraud_review",
+        "route": "automatic",
+        "fraud_score": 0.0,
+        "fraud_signals": [],
+        "stage_problems": {
+          "fraud_consistency": [
+            "material signals: got [], expected ['amount_mismatch']"
+          ]
+        }
+      }
+    ],
+    "fraud_patterns_hidden_by_missing_evidence": 5,
+    "errors_by_stage": {
+      "intake": 0,
+      "form_agent": 0,
+      "document_agent": 29,
+      "image_agent": 1,
+      "fraud_consistency": 2,
+      "contract_reasoner": 0,
+      "arbiter": 0
+    },
+    "stage_problem_rate": {
+      "intake": 0.0,
+      "form_agent": 0.0,
+      "document_agent": 0.1133,
+      "image_agent": 0.0567,
+      "fraud_consistency": 0.0367,
+      "contract_reasoner": 0.0
+    },
+    "agent_failure_rate": {
+      "document_agent": 0.1567,
+      "image_agent": 0.05,
+      "intake": 0.08
+    },
+    "by_scenario": {
+      "ambiguous_no_visible_damage": {
+        "n": 17,
+        "outcome_accuracy": 0.9412
+      },
+      "ambiguous_severity_mismatch": {
+        "n": 17,
+        "outcome_accuracy": 1.0
+      },
+      "covered_clean": {
+        "n": 96,
+        "outcome_accuracy": 0.875
+      },
+      "covered_weak_signals": {
+        "n": 22,
+        "outcome_accuracy": 0.8636
+      },
+      "excluded_mechanical": {
+        "n": 21,
+        "outcome_accuracy": 0.7619
+      },
+      "fraud_amount_inflated": {
+        "n": 20,
+        "outcome_accuracy": 0.65
+      },
+      "fraud_combined": {
+        "n": 12,
+        "outcome_accuracy": 1.0
+      },
+      "fraud_estimate_before_incident": {
+        "n": 19,
+        "outcome_accuracy": 0.8947
+      },
+      "missing_estimate": {
+        "n": 22,
+        "outcome_accuracy": 1.0
+      },
+      "missing_photo": {
+        "n": 19,
+        "outcome_accuracy": 1.0
+      },
+      "outside_period": {
+        "n": 13,
+        "outcome_accuracy": 1.0
+      },
+      "uncovered_peril": {
+        "n": 22,
+        "outcome_accuracy": 0.9091
+      }
+    },
+    "by_perturbation": {
+      "blank_photos": {
+        "n": 15,
+        "outcome_accuracy": 1.0
+      },
+      "corrupt_estimate": {
+        "n": 13,
+        "outcome_accuracy": 1.0
+      },
+      "estimate_english": {
+        "n": 14,
+        "outcome_accuracy": 0.2143
+      },
+      "estimate_layout_variant": {
+        "n": 20,
+        "outcome_accuracy": 0.1
+      },
+      "malformed_date": {
+        "n": 11,
+        "outcome_accuracy": 1.0
+      },
+      "missing_file_listed": {
+        "n": 13,
+        "outcome_accuracy": 1.0
+      },
+      "none": {
+        "n": 181,
+        "outcome_accuracy": 0.989
+      },
+      "photo_jpeg_noisy": {
+        "n": 15,
+        "outcome_accuracy": 1.0
+      },
+      "red_vehicle": {
+        "n": 18,
+        "outcome_accuracy": 0.9444
+      }
+    },
+    "held_out_outcome_accuracy": 0.5522,
+    "latency_ms_mean": 68.77,
+    "latency_ms_p95": 129.39,
+    "estimated_cost_eur_per_claim": 0.0
+  },
+  "protocol": {
+    "generator": "gen-v1",
+    "seed": 42,
+    "splits": {
+      "dev": {
+        "n": 200,
+        "seed_offset": 0,
+        "seen_rate": 0.25,
+        "held_out_rate": 0.0
+      },
+      "test": {
+        "n": 300,
+        "seed_offset": 1000,
+        "seen_rate": 0.15,
+        "held_out_rate": 0.25
+      }
+    },
+    "held_out_perturbations": [
+      "estimate_layout_variant",
+      "estimate_english",
+      "photo_jpeg_noisy",
+      "red_vehicle"
+    ],
+    "labels": "derived from the latent scenario with the contract rules, never from the pipeline"
+  },
+  "note": "official_cases are visible development labels. dev is used for tuning and error analysis; test is reported as final and is never used for tuning. Synthetic splits share our own rendering conventions: they measure the decision logic and robustness to input perturbations, not real-world perception (see VehiDE metrics for images)."
 }

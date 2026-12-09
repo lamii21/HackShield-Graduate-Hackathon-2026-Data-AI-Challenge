@@ -24,6 +24,7 @@ dist/
 data/vehide/*
 !data/vehide/README.md
 data/processed/
+data/generated/
 models/
 *.pt
 *.onnx

@@ -1,0 +1,7780 @@
+[
+  {
+    "claim_id": "CLM-GEN-DEV-0001",
+    "scenario": "outside_period",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 9047.87
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0002",
+    "scenario": "excluded_mechanical",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-02"
+    ],
+    "citations": [
+      "C-02",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-exclusion",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 4.15
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0003",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 9566.0,
+    "eligible_amount_eur": 9566.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 135.98
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0004",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 182.0,
+    "eligible_amount_eur": 182.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 39.83
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0005",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 3509.0,
+    "eligible_amount_eur": 3509.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 69.4
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0006",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 101.8
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0007",
+    "scenario": "missing_estimate",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 16.25
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0008",
+    "scenario": "missing_estimate",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 16.99
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0009",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 99.82
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0010",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 68.43
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0011",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 6825.0,
+    "eligible_amount_eur": 6825.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 36.43
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0012",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 5882.0,
+    "eligible_amount_eur": 5882.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "recent_policy"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 36.0
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0013",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 7479.0,
+    "eligible_amount_eur": 7479.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "recent_policy"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 38.51
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0014",
+    "scenario": "fraud_combined",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.415,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident",
+      "recent_policy"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {
+      "fraud_consistency": [
+        "material signals: got ['estimate_before_incident'], expected ['amount_mismatch', 'estimate_before_incident']"
+      ]
+    },
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 97.94
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0015",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 9641.0,
+    "eligible_amount_eur": 9641.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 98.62
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0016",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.2775,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch",
+      "declared_damage_not_visible"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 32.35
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0017",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "recent_policy"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 49.19
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0018",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 68.43
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0019",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 726.0,
+    "eligible_amount_eur": 726.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 115.52
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0020",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 2033.0,
+    "eligible_amount_eur": 2033.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.19,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "recent_policy",
+      "late_report"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 71.03
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0021",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 30.51
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0022",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 8264.0,
+    "eligible_amount_eur": 8264.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "late_report"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 66.88
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0023",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 35.46
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0024",
+    "scenario": "missing_estimate",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 16.77
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0025",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 2058.0,
+    "eligible_amount_eur": 2058.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 66.99
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0026",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 36.41
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0027",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 6273.0,
+    "eligible_amount_eur": 6273.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 121.22
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0028",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 363.0,
+    "eligible_amount_eur": 363.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 113.78
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0029",
+    "scenario": "covered_clean",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 30.72
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0030",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 115.61
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0031",
+    "scenario": "covered_clean",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 4043.0,
+    "eligible_amount_eur": 4043.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 35.8
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0032",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 115.43
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0033",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 37.05
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0034",
+    "scenario": "uncovered_peril",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-uncovered-peril",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 1.92
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0035",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": "malformed_date",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R0-invalid-input",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 0.73
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0036",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch"
+    ],
+    "rule": "R6-human-review",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 81.2
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0037",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 521.0,
+    "eligible_amount_eur": 521.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 35.46
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0038",
+    "scenario": "covered_clean",
+    "perturbation": "corrupt_estimate",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "extraction_failed",
+    "error_states": [
+      "extraction_failed"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "document_agent": [
+        "extraction_failed"
+      ]
+    },
+    "latency_ms": 97.11
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0039",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 8150.0,
+    "eligible_amount_eur": 8150.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 102.58
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0040",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 122.89
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0041",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 9675.0,
+    "eligible_amount_eur": 9675.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 41.16
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0042",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 36.67
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0043",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 100.37
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0044",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 10372.0,
+    "eligible_amount_eur": 10372.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 97.71
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0045",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 35.37
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0046",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 82.83
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0047",
+    "scenario": "covered_clean",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 607.0,
+    "eligible_amount_eur": 607.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 67.41
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0048",
+    "scenario": "uncovered_peril",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-uncovered-peril",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 53.36
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0049",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 69.56
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0050",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 1365.0,
+    "eligible_amount_eur": 1365.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 97.91
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0051",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 118.06
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0052",
+    "scenario": "uncovered_peril",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-uncovered-peril",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 65.96
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0053",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 97.51
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0054",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 65.83
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0055",
+    "scenario": "excluded_mechanical",
+    "perturbation": "corrupt_estimate",
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-02"
+    ],
+    "citations": [
+      "C-02",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-exclusion",
+    "state": "extraction_failed",
+    "error_states": [
+      "extraction_failed"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "document_agent": [
+        "extraction_failed"
+      ]
+    },
+    "latency_ms": 2.93
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0056",
+    "scenario": "missing_photo",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 4.07
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0057",
+    "scenario": "fraud_combined",
+    "perturbation": "corrupt_estimate",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.1,
+    "fraud_risk": "unknown",
+    "fraud_signals": [
+      "recent_policy"
+    ],
+    "rule": "R4-missing-evidence",
+    "state": "extraction_failed",
+    "error_states": [
+      "extraction_failed"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "document_agent": [
+        "extraction_failed"
+      ]
+    },
+    "latency_ms": 95.42
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0058",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 10980.0,
+    "eligible_amount_eur": 10980.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.19,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "recent_policy",
+      "late_report"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 86.09
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0059",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 11248.0,
+    "eligible_amount_eur": 11248.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "late_report"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 73.26
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0060",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.2775,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch",
+      "declared_damage_not_visible"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 31.68
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0061",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 33.96
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0062",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 65.75
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0063",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 60.54
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0064",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "declared_damage_not_visible"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 63.78
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0065",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 102.08
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0066",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "late_report"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 100.82
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0067",
+    "scenario": "missing_photo",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 2.69
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0068",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 35.64
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0069",
+    "scenario": "missing_photo",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 3.16
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0070",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 79.8
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0071",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 81.94
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0072",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": "malformed_date",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R0-invalid-input",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 0.6
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0073",
+    "scenario": "excluded_mechanical",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-02"
+    ],
+    "citations": [
+      "C-02",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-exclusion",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 2.82
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0074",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 80.28
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0075",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": "malformed_date",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R0-invalid-input",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 1.44
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0076",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 136.05
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0077",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 71.07
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0078",
+    "scenario": "excluded_mechanical",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-02"
+    ],
+    "citations": [
+      "C-02",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-exclusion",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 2.99
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0079",
+    "scenario": "uncovered_peril",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-uncovered-peril",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 1.94
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0080",
+    "scenario": "covered_clean",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 30.72
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0081",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 1753.0,
+    "eligible_amount_eur": 1753.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "late_report"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 116.47
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0082",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 100.12
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0083",
+    "scenario": "missing_estimate",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 34.46
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0084",
+    "scenario": "missing_photo",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 4.31
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0085",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 56.75
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0086",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 36.07
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0087",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 34.74
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0088",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 601.0,
+    "eligible_amount_eur": 601.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 66.05
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0089",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "declared_damage_not_visible"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 67.32
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0090",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 37.39
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0091",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 34.09
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0092",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 95.92
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0093",
+    "scenario": "missing_photo",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 20.6
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0094",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "declared_damage_not_visible"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 67.29
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0095",
+    "scenario": "covered_weak_signals",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "unknown",
+    "fraud_signals": [
+      "late_report"
+    ],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 45.84
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0096",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 34.15
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0097",
+    "scenario": "covered_clean",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 265.0,
+    "eligible_amount_eur": 265.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 34.03
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0098",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 36.27
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0099",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 154.0,
+    "eligible_amount_eur": 154.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 98.64
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0100",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 35.3
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0101",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 4388.0,
+    "eligible_amount_eur": 4388.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 115.72
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0102",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 70.01
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0103",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 30.78
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0104",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 33.22
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0105",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 65.89
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0106",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 35.15
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0107",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 36.65
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0108",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": "malformed_date",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R0-invalid-input",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 0.88
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0109",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 8735.0,
+    "eligible_amount_eur": 8735.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 114.54
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0110",
+    "scenario": "fraud_combined",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.545,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident",
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 64.61
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0111",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 179.0,
+    "eligible_amount_eur": 179.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 94.45
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0112",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 96.67
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0113",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 34.56
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0114",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 68.11
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0115",
+    "scenario": "covered_clean",
+    "perturbation": "corrupt_estimate",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "extraction_failed",
+    "error_states": [
+      "extraction_failed"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "document_agent": [
+        "extraction_failed"
+      ]
+    },
+    "latency_ms": 66.88
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0116",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 4747.0,
+    "eligible_amount_eur": 4747.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 35.62
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0117",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 42.41
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0118",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 65.67
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0119",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 9655.0,
+    "eligible_amount_eur": 9655.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 119.62
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0120",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 49.84
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0121",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 652.0,
+    "eligible_amount_eur": 652.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 109.14
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0122",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 79.25
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0123",
+    "scenario": "covered_weak_signals",
+    "perturbation": "corrupt_estimate",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "unknown",
+    "fraud_signals": [
+      "late_report"
+    ],
+    "rule": "R4-missing-evidence",
+    "state": "extraction_failed",
+    "error_states": [
+      "extraction_failed"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "document_agent": [
+        "extraction_failed"
+      ]
+    },
+    "latency_ms": 44.25
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0124",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 123.36
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0125",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 58.07
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0126",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 76.91
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0127",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "declared_damage_not_visible"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 70.72
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0128",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 764.0,
+    "eligible_amount_eur": 764.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 65.96
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0129",
+    "scenario": "covered_clean",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 29.43
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0130",
+    "scenario": "uncovered_peril",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-uncovered-peril",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 112.69
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0131",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 9796.0,
+    "eligible_amount_eur": 9796.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 34.8
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0132",
+    "scenario": "excluded_mechanical",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-02"
+    ],
+    "citations": [
+      "C-02",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-exclusion",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 18.6
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0133",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 14.0,
+    "eligible_amount_eur": 14.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 37.09
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0134",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 30.9
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0135",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 2862.0,
+    "eligible_amount_eur": 2862.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 63.96
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0136",
+    "scenario": "missing_photo",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 17.95
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0137",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 11246.0,
+    "eligible_amount_eur": 11246.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 122.09
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0138",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 65.42
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0139",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 8544.0,
+    "eligible_amount_eur": 8544.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 46.91
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0140",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 33.97
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0141",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 265.0,
+    "eligible_amount_eur": 265.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 102.19
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0142",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 87.43
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0143",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 690.0,
+    "eligible_amount_eur": 690.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.19,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "recent_policy",
+      "late_report"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 67.03
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0144",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "unknown",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 15.79
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0145",
+    "scenario": "missing_photo",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 3.04
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0146",
+    "scenario": "missing_photo",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 2.54
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0147",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 36.04
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0148",
+    "scenario": "covered_clean",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 19.96
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0149",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 5150.0,
+    "eligible_amount_eur": 5150.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 97.08
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0150",
+    "scenario": "covered_weak_signals",
+    "perturbation": "malformed_date",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R0-invalid-input",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 0.82
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0151",
+    "scenario": "covered_clean",
+    "perturbation": "malformed_date",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R0-invalid-input",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 0.71
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0152",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 3049.0,
+    "eligible_amount_eur": 3049.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 66.92
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0153",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 47.19
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0154",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 4957.0,
+    "eligible_amount_eur": 4957.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "late_report"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 36.77
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0155",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 144.0,
+    "eligible_amount_eur": 144.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 36.07
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0156",
+    "scenario": "uncovered_peril",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-uncovered-peril",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 1.74
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0157",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 102.11
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0158",
+    "scenario": "excluded_mechanical",
+    "perturbation": "missing_file_listed",
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-02"
+    ],
+    "citations": [
+      "C-02",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-exclusion",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 3.25
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0159",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 94.29
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0160",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": "malformed_date",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R0-invalid-input",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 0.81
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0161",
+    "scenario": "excluded_mechanical",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-02"
+    ],
+    "citations": [
+      "C-02",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-exclusion",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 11.14
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0162",
+    "scenario": "uncovered_peril",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-uncovered-peril",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 1.66
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0163",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 10469.0,
+    "eligible_amount_eur": 10469.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 39.35
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0164",
+    "scenario": "fraud_combined",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-description",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.6133,
+    "fraud_risk": "high",
+    "fraud_signals": [
+      "estimate_before_incident",
+      "amount_mismatch",
+      "severity_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 96.65
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0165",
+    "scenario": "covered_clean",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 31.17
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0166",
+    "scenario": "uncovered_peril",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-uncovered-peril",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 97.65
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0167",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 438.0,
+    "eligible_amount_eur": 438.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 36.63
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0168",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 54.49
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0169",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 86.66
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0170",
+    "scenario": "covered_clean",
+    "perturbation": "malformed_date",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R0-invalid-input",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 0.83
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0171",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 3303.0,
+    "eligible_amount_eur": 3303.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 103.16
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0172",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 111.52
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0173",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 37.77
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0174",
+    "scenario": "excluded_mechanical",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-02"
+    ],
+    "citations": [
+      "C-02",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-exclusion",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 4.6
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0175",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 1116.0,
+    "eligible_amount_eur": 1116.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 34.71
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0176",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 123.0,
+    "eligible_amount_eur": 123.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 81.48
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0177",
+    "scenario": "uncovered_peril",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-uncovered-peril",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 1.89
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0178",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 10214.0,
+    "eligible_amount_eur": 10214.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "recent_policy"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 113.51
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0179",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 7108.0,
+    "eligible_amount_eur": 7108.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 98.16
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0180",
+    "scenario": "missing_estimate",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R4-missing-evidence",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 123.95
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0181",
+    "scenario": "fraud_combined",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-description",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-image-photo-front",
+      "ev-pdf-repair-estimate-amount",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.6519,
+    "fraud_risk": "high",
+    "fraud_signals": [
+      "estimate_before_incident",
+      "amount_mismatch",
+      "severity_mismatch",
+      "recent_policy"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 107.49
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0182",
+    "scenario": "uncovered_peril",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-uncovered-peril",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 68.6
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0183",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 624.0,
+    "eligible_amount_eur": 624.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 64.45
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0184",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 478.0,
+    "eligible_amount_eur": 478.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 63.07
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0185",
+    "scenario": "missing_photo",
+    "perturbation": "malformed_date",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "unknown",
+    "fraud_signals": [],
+    "rule": "R0-invalid-input",
+    "state": "invalid_input",
+    "error_states": [
+      "invalid_input"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "intake": [
+        "invalid_input"
+      ]
+    },
+    "latency_ms": 0.45
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0186",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 112.19
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0187",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 97.26
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0188",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 64.82
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0189",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 38.04
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0190",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 138.66
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0191",
+    "scenario": "fraud_amount_inflated",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-amount"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "amount_mismatch"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 46.48
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0192",
+    "scenario": "ambiguous_no_visible_damage",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "declared_damage_not_visible"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 37.56
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0193",
+    "scenario": "fraud_estimate_before_incident",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "fraud_review",
+    "route": "fraud_review",
+    "required_citations": [
+      "C-01",
+      "C-04"
+    ],
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": true,
+    "fraud_score": 0.35,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "estimate_before_incident"
+    ],
+    "rule": "R5-fraud-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 97.9
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0194",
+    "scenario": "excluded_mechanical",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-02"
+    ],
+    "citations": [
+      "C-02",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R2-exclusion",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 4.8
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0195",
+    "scenario": "covered_weak_signals",
+    "perturbation": "corrupt_estimate",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.19,
+    "fraud_risk": "unknown",
+    "fraud_signals": [
+      "recent_policy",
+      "late_report"
+    ],
+    "rule": "R4-missing-evidence",
+    "state": "extraction_failed",
+    "error_states": [
+      "extraction_failed"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "document_agent": [
+        "extraction_failed"
+      ]
+    },
+    "latency_ms": 81.38
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0196",
+    "scenario": "ambiguous_severity_mismatch",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [],
+    "citations": [
+      "C-04",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.15,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "severity_mismatch"
+    ],
+    "rule": "R6-human-review",
+    "state": "needs_human_review",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 123.45
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0197",
+    "scenario": "outside_period",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "not_covered",
+    "decision": "not_covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01"
+    ],
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period"
+    ],
+    "rule": "R3-outside-period",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 115.6
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0198",
+    "scenario": "covered_weak_signals",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-rear",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 5060.0,
+    "eligible_amount_eur": 5060.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.19,
+    "fraud_risk": "low",
+    "fraud_signals": [
+      "recent_policy",
+      "late_report"
+    ],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 65.8
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0199",
+    "scenario": "covered_clean",
+    "perturbation": null,
+    "held_out": false,
+    "expected_decision": "covered",
+    "decision": "covered",
+    "expected_route": "automatic",
+    "route": "automatic",
+    "required_citations": [
+      "C-01",
+      "C-05"
+    ],
+    "citations": [
+      "C-01",
+      "C-05",
+      "ev-form-incident-type",
+      "ev-image-photo-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-policy-coverage",
+      "ev-policy-deductible",
+      "ev-policy-period"
+    ],
+    "expected_eligible_amount_eur": 0.0,
+    "eligible_amount_eur": 0.0,
+    "fraud_pattern": false,
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "rule": "R7-covered",
+    "state": "ok",
+    "error_states": [],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {},
+    "latency_ms": 92.43
+  },
+  {
+    "claim_id": "CLM-GEN-DEV-0200",
+    "scenario": "covered_weak_signals",
+    "perturbation": "blank_photos",
+    "held_out": false,
+    "expected_decision": "undetermined",
+    "decision": "undetermined",
+    "expected_route": "human_review",
+    "route": "human_review",
+    "required_citations": [
+      "C-03"
+    ],
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "expected_eligible_amount_eur": null,
+    "eligible_amount_eur": null,
+    "fraud_pattern": false,
+    "fraud_score": 0.1,
+    "fraud_risk": "unknown",
+    "fraud_signals": [
+      "recent_policy"
+    ],
+    "rule": "R4-missing-evidence",
+    "state": "low_quality",
+    "error_states": [
+      "low_quality"
+    ],
+    "outcome_ok": true,
+    "citations_ok": true,
+    "amount_ok": true,
+    "invalid_citations": 0,
+    "stage_problems": {},
+    "error_stage": null,
+    "stage_errors": {
+      "image_agent": [
+        "low_quality"
+      ]
+    },
+    "latency_ms": 30.6
+  }
+]
