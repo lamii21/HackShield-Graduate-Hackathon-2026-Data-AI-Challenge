@@ -119,9 +119,7 @@ class EvidenceStore(BaseModel):
     domain: Literal["auto"] = "auto"
     evidences: list[Evidence] = Field(default_factory=list)
     fraud: FraudBlock = Field(default_factory=lambda: FraudBlock(score=0.0))
-    consistency: ConsistencyBlock = Field(
-        default_factory=lambda: ConsistencyBlock(status="consistent")
-    )
+    consistency: ConsistencyBlock = Field(default_factory=lambda: ConsistencyBlock(status="consistent"))
 
     @field_validator("evidences")
     @classmethod

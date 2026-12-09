@@ -75,12 +75,18 @@ class YoloDetector:
         res = self.model.predict(img, verbose=False)[0]
         h, w = img.shape[:2]
         out = []
-        for box, conf, cls in zip(res.boxes.xyxy.tolist(), res.boxes.conf.tolist(),
-                                  res.boxes.cls.tolist(), strict=True):
+        for box, conf, cls in zip(
+            res.boxes.xyxy.tolist(), res.boxes.conf.tolist(), res.boxes.cls.tolist(), strict=True
+        ):
             x0, y0, x1, y1 = box
-            out.append(Detection(label=res.names[int(cls)], confidence=float(conf),
-                                 bbox=(x0 / w, y0 / h, x1 / w, y1 / h),
-                                 area_ratio=(x1 - x0) * (y1 - y0) / (w * h)))
+            out.append(
+                Detection(
+                    label=res.names[int(cls)],
+                    confidence=float(conf),
+                    bbox=(x0 / w, y0 / h, x1 / w, y1 / h),
+                    area_ratio=(x1 - x0) * (y1 - y0) / (w * h),
+                )
+            )
         return out
 
 
@@ -110,39 +116,59 @@ def _analyse(att: Attachment, detector) -> AgentResult:
     try:
         img = load_rgb(att.path)
     except Exception as exc:
-        res.errors.append(PipelineError(stage="image_agent", state=ErrorState.LOW_QUALITY,
-                                        message=f"Image unreadable: {type(exc).__name__}",
-                                        source_ref=att.ref))
+        res.errors.append(
+            PipelineError(
+                stage="image_agent",
+                state=ErrorState.LOW_QUALITY,
+                message=f"Image unreadable: {type(exc).__name__}",
+                source_ref=att.ref,
+            )
+        )
         return res
     h, w = img.shape[:2]
     if min(h, w) < config.MIN_IMAGE_SIDE_PX or float(img.std()) < 2.0:
-        res.errors.append(PipelineError(stage="image_agent", state=ErrorState.LOW_QUALITY,
-                                        message=f"Image too small or blank ({w}x{h}).",
-                                        source_ref=att.ref))
+        res.errors.append(
+            PipelineError(
+                stage="image_agent",
+                state=ErrorState.LOW_QUALITY,
+                message=f"Image too small or blank ({w}x{h}).",
+                source_ref=att.ref,
+            )
+        )
         return res
 
     dets = detector.detect(img)
     sev = severity_from(dets)
     damaged = bool(dets)
     conf = max((d.confidence for d in dets), default=0.8)
-    claim = (f"L'image montre un dommage de gravite '{sev}' "
-             f"({len(dets)} zone(s) detectee(s))." if damaged
-             else "L'image ne montre pas de dommage detectable.")
-    res.evidences.append(Evidence(
-        evidence_id=f"ev-img-{_slug(att.path)}",
-        source_type="image",
-        source_ref=att.ref,
-        claim=claim,
-        confidence=round(conf, 2),
-        attributes={
-            "damage_detected": damaged,
-            "severity": sev,
-            "detections": [{"label": d.label, "confidence": round(d.confidence, 3),
-                            "bbox": [round(x, 3) for x in d.bbox],
-                            "area_ratio": round(d.area_ratio, 4)} for d in dets],
-            "backend": detector.name,
-        },
-    ))
+    claim = (
+        f"L'image montre un dommage de gravite '{sev}' ({len(dets)} zone(s) detectee(s))."
+        if damaged
+        else "L'image ne montre pas de dommage detectable."
+    )
+    res.evidences.append(
+        Evidence(
+            evidence_id=f"ev-img-{_slug(att.path)}",
+            source_type="image",
+            source_ref=att.ref,
+            claim=claim,
+            confidence=round(conf, 2),
+            attributes={
+                "damage_detected": damaged,
+                "severity": sev,
+                "detections": [
+                    {
+                        "label": d.label,
+                        "confidence": round(d.confidence, 3),
+                        "bbox": [round(x, 3) for x in d.bbox],
+                        "area_ratio": round(d.area_ratio, 4),
+                    }
+                    for d in dets
+                ],
+                "backend": detector.name,
+            },
+        )
+    )
     return res
 
 

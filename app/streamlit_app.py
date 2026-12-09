@@ -44,13 +44,24 @@ if d.errors:
     st.warning("États d'erreur : " + "; ".join(f"{e.state.value} — {e.message}" for e in d.errors))
 
 tab_ev, tab_fraud, tab_img, tab_letter, tab_trace = st.tabs(
-    ["EvidenceStore", "Signaux de fraude", "Images", "Projet de lettre", "Trace"])
+    ["EvidenceStore", "Signaux de fraude", "Images", "Projet de lettre", "Trace"]
+)
 with tab_ev:
     if store:
-        st.dataframe([{"evidence_id": e.evidence_id, "source": e.source_type, "ref": e.source_ref,
-                       "conclusion": e.claim, "confiance": e.confidence,
-                       "cité": e.evidence_id in d.citations} for e in store.evidences],
-                     width="stretch")
+        st.dataframe(
+            [
+                {
+                    "evidence_id": e.evidence_id,
+                    "source": e.source_type,
+                    "ref": e.source_ref,
+                    "conclusion": e.claim,
+                    "confiance": e.confidence,
+                    "cité": e.evidence_id in d.citations,
+                }
+                for e in store.evidences
+            ],
+            width="stretch",
+        )
         st.write("Cohérence :", store.consistency.status)
         for i in store.consistency.issues:
             st.markdown(f"- {i}")
@@ -73,5 +84,6 @@ with tab_letter:
     st.text(d.letter or "")
 with tab_trace:
     st.json(trace)
-    st.download_button("Télécharger la trace", json.dumps(trace, indent=2, default=str),
-                       file_name=f"{d.claim_id}-trace.json")
+    st.download_button(
+        "Télécharger la trace", json.dumps(trace, indent=2, default=str), file_name=f"{d.claim_id}-trace.json"
+    )

@@ -28,8 +28,11 @@ TEMPLATES = {
 
 def draft(decision: Decision) -> str:
     """Never mentions fraud to the customer: a review is not an accusation."""
-    extra = (" ; merci de nous transmettre les pieces manquantes si besoin"
-             if decision.fraud_risk == "unknown" else "")
+    extra = (
+        " ; merci de nous transmettre les pieces manquantes si besoin"
+        if decision.fraud_risk == "unknown"
+        else ""
+    )
     return TEMPLATES[decision.decision].format(
         claim_id=decision.claim_id,
         amount=f"{decision.eligible_amount_eur:g}" if decision.eligible_amount_eur is not None else "-",

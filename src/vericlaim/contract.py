@@ -31,7 +31,7 @@ def parse_clauses(path: Path = config.CONTRACT_PATH) -> list[Clause]:
     clauses = []
     for i, m in enumerate(matches):
         end = matches[i + 1].start() if i + 1 < len(matches) else len(text)
-        body = text[m.end():end].strip()
+        body = text[m.end() : end].strip()
         clauses.append(Clause(clause_id=m.group("id"), title=m.group("title").strip(), text=body))
     return clauses
 

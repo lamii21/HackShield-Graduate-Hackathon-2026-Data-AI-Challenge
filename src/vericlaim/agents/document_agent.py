@@ -62,34 +62,64 @@ def _analyse(att: Attachment, idx: int) -> AgentResult:
     try:
         text = read_text(att.path)
     except Exception as exc:  # unreadable/corrupt file -> named state, never a crash
-        return AgentResult(agent="document_agent", errors=[PipelineError(
-            stage="document_agent", state=ErrorState.EXTRACTION_FAILED,
-            message=f"Document unreadable: {type(exc).__name__}", source_ref=att.ref)])
+        return AgentResult(
+            agent="document_agent",
+            errors=[
+                PipelineError(
+                    stage="document_agent",
+                    state=ErrorState.EXTRACTION_FAILED,
+                    message=f"Document unreadable: {type(exc).__name__}",
+                    source_ref=att.ref,
+                )
+            ],
+        )
 
     fields = extract_fields(text)
     missing = [f for f in REQUIRED_FIELDS if f not in fields]
     result = AgentResult(agent="document_agent")
     if missing:
-        result.errors.append(PipelineError(
-            stage="document_agent", state=ErrorState.EXTRACTION_FAILED,
-            message=f"Partial extraction, missing field(s): {', '.join(missing)}", source_ref=att.ref))
+        result.errors.append(
+            PipelineError(
+                stage="document_agent",
+                state=ErrorState.EXTRACTION_FAILED,
+                message=f"Partial extraction, missing field(s): {', '.join(missing)}",
+                source_ref=att.ref,
+            )
+        )
     name = att.path.name
     if "amount_eur" in fields:
-        result.evidences.append(Evidence(
-            evidence_id=f"{tag}-amount", source_type="pdf", source_ref=f"{name}#Montant total TTC",
-            claim=f"Le devis de reparation indique un montant de {fields['amount_eur']:g} EUR TTC.",
-            confidence=0.99, attributes={"amount_eur": fields["amount_eur"],
-                                         "reference": fields.get("reference")}))
+        result.evidences.append(
+            Evidence(
+                evidence_id=f"{tag}-amount",
+                source_type="pdf",
+                source_ref=f"{name}#Montant total TTC",
+                claim=f"Le devis de reparation indique un montant de {fields['amount_eur']:g} EUR TTC.",
+                confidence=0.99,
+                attributes={"amount_eur": fields["amount_eur"], "reference": fields.get("reference")},
+            )
+        )
     if "estimate_date" in fields:
-        result.evidences.append(Evidence(
-            evidence_id=f"{tag}-date", source_type="pdf", source_ref=f"{name}#Date du devis",
-            claim=f"Le devis est date du {fields['estimate_date']}.",
-            confidence=0.99, attributes={"estimate_date": fields["estimate_date"]}))
+        result.evidences.append(
+            Evidence(
+                evidence_id=f"{tag}-date",
+                source_type="pdf",
+                source_ref=f"{name}#Date du devis",
+                claim=f"Le devis est date du {fields['estimate_date']}.",
+                confidence=0.99,
+                attributes={"estimate_date": fields["estimate_date"]},
+            )
+        )
     if "zone" in fields:
-        result.evidences.append(Evidence(
-            evidence_id=f"{tag}-zone", source_type="pdf", source_ref=f"{name}#Zone",
-            claim=f"Le devis porte sur la zone : {fields['zone']}.",
-            confidence=0.95, attributes={"zone": fields["zone"]}))
+        result.evidences.append(
+            Evidence(
+                evidence_id=f"{tag}-zone",
+                source_type="pdf",
+                source_ref=f"{name}#Zone",
+                claim=f"Le devis porte sur la zone : {fields['zone']}.",
+                confidence=0.95,
+                attributes={"zone": fields["zone"]},
+            )
+        )
     return result
 
 

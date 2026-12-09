@@ -6,8 +6,10 @@ import pytest
 
 from vericlaim import config
 
-EXPECTED = {e["claim_id"]: e for e in json.loads(
-    (config.SYNTHETIC_DIR / "expected-results.json").read_text(encoding="utf-8"))}
+EXPECTED = {
+    e["claim_id"]: e
+    for e in json.loads((config.SYNTHETIC_DIR / "expected-results.json").read_text(encoding="utf-8"))
+}
 
 
 @pytest.mark.parametrize("claim_id", sorted(EXPECTED))

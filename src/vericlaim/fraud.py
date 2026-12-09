@@ -33,8 +33,11 @@ def documents_relevant(store: EvidenceStore) -> bool:
     itype = store.get("ev-form-incident-type")
     if not itype or itype.attributes.get("incident_type") != "mechanical_failure":
         return True
-    zones = [e.attributes.get("zone", "").lower() for e in store.evidences
-             if e.evidence_id.startswith("ev-doc") and e.evidence_id.endswith("-zone")]
+    zones = [
+        e.attributes.get("zone", "").lower()
+        for e in store.evidences
+        if e.evidence_id.startswith("ev-doc") and e.evidence_id.endswith("-zone")
+    ]
     return not any(w in z for z in zones for w in BODY_WORDS)
 
 
@@ -47,10 +50,14 @@ def compute_signals(store: EvidenceStore) -> list[FraudSignal]:
     # 1. Repair estimate dated before the incident.
     est_ev, est_date = _doc_value(store, "-date", "estimate_date")
     if use_docs and inc_date and est_date and date.fromisoformat(est_date) < inc_date:
-        signals.append(FraudSignal(
-            code="estimate_before_incident", weight=0.35,
-            reason=f"Le devis ({est_date}) est anterieur a l'incident declare ({inc_date}).",
-            evidence_ids=[est_ev.evidence_id, inc.evidence_id]))
+        signals.append(
+            FraudSignal(
+                code="estimate_before_incident",
+                weight=0.35,
+                reason=f"Le devis ({est_date}) est anterieur a l'incident declare ({inc_date}).",
+                evidence_ids=[est_ev.evidence_id, inc.evidence_id],
+            )
+        )
 
     # 2. Declared amount far from the estimate amount.
     declared = store.get("ev-form-declared-amount")
@@ -59,54 +66,84 @@ def compute_signals(store: EvidenceStore) -> list[FraudSignal]:
         d_amt = declared.attributes["amount_eur"]
         ratio = max(d_amt, est_amount) / min(d_amt, est_amount)
         if ratio >= config.AMOUNT_MISMATCH_RATIO:
-            signals.append(FraudSignal(
-                code="amount_mismatch", weight=0.30,
-                reason=f"Montant declare {d_amt:g} EUR vs devis {est_amount:g} EUR (x{ratio:.1f}).",
-                evidence_ids=[declared.evidence_id, amt_ev.evidence_id]))
+            signals.append(
+                FraudSignal(
+                    code="amount_mismatch",
+                    weight=0.30,
+                    reason=f"Montant declare {d_amt:g} EUR vs devis {est_amount:g} EUR (x{ratio:.1f}).",
+                    evidence_ids=[declared.evidence_id, amt_ev.evidence_id],
+                )
+            )
 
     # 3. Declared severity higher than what the images show.
     desc = store.get("ev-form-description")
     images = store.by_prefix("ev-img-")
     if desc and images and desc.attributes.get("declared_severity") == "severe":
-        worst = max(images, key=lambda e: ["none", "minor", "moderate", "severe"].index(
-            e.attributes.get("severity", "none")))
+        worst = max(
+            images,
+            key=lambda e: ["none", "minor", "moderate", "severe"].index(e.attributes.get("severity", "none")),
+        )
         if worst.attributes.get("severity") != "severe":
-            signals.append(FraudSignal(
-                code="severity_mismatch", weight=0.15,
-                reason=f"Gravite declaree 'severe', gravite observee '{worst.attributes['severity']}'.",
-                evidence_ids=[desc.evidence_id, worst.evidence_id]))
+            signals.append(
+                FraudSignal(
+                    code="severity_mismatch",
+                    weight=0.15,
+                    reason=f"Gravite declaree 'severe', gravite observee '{worst.attributes['severity']}'.",
+                    evidence_ids=[desc.evidence_id, worst.evidence_id],
+                )
+            )
 
     # 4. Declared collision but no damage visible on any image.
     itype = store.get("ev-form-incident-type")
-    if itype and itype.attributes.get("incident_type") == "collision" and images and not any(
-            e.attributes.get("damage_detected") for e in images):
-        signals.append(FraudSignal(
-            code="declared_damage_not_visible", weight=0.15,
-            reason="Collision declaree mais aucun dommage visible sur les images fournies.",
-            evidence_ids=[itype.evidence_id] + [e.evidence_id for e in images]))
+    if (
+        itype
+        and itype.attributes.get("incident_type") == "collision"
+        and images
+        and not any(e.attributes.get("damage_detected") for e in images)
+    ):
+        signals.append(
+            FraudSignal(
+                code="declared_damage_not_visible",
+                weight=0.15,
+                reason="Collision declaree mais aucun dommage visible sur les images fournies.",
+                evidence_ids=[itype.evidence_id] + [e.evidence_id for e in images],
+            )
+        )
 
     # 5. Policy timing.
     period = store.get("ev-policy-period")
     if period:
         a = period.attributes
         if not a.get("incident_in_period"):
-            signals.append(FraudSignal(
-                code="incident_outside_policy_period", weight=0.30,
-                reason="L'incident se situe hors de la periode de validite de la police.",
-                evidence_ids=[period.evidence_id]))
+            signals.append(
+                FraudSignal(
+                    code="incident_outside_policy_period",
+                    weight=0.30,
+                    reason="L'incident se situe hors de la periode de validite de la police.",
+                    evidence_ids=[period.evidence_id],
+                )
+            )
         elif a.get("days_since_policy_start", 9999) < config.NEW_POLICY_DAYS:
-            signals.append(FraudSignal(
-                code="recent_policy", weight=0.10,
-                reason=f"Incident {a['days_since_policy_start']} jours apres la souscription.",
-                evidence_ids=[period.evidence_id]))
+            signals.append(
+                FraudSignal(
+                    code="recent_policy",
+                    weight=0.10,
+                    reason=f"Incident {a['days_since_policy_start']} jours apres la souscription.",
+                    evidence_ids=[period.evidence_id],
+                )
+            )
 
     # 6. Late reporting.
     rep = store.get("ev-form-declared-at")
     if rep and rep.attributes.get("report_delay_days", 0) > config.LATE_REPORT_DAYS:
-        signals.append(FraudSignal(
-            code="late_report", weight=0.10,
-            reason=f"Declaration {rep.attributes['report_delay_days']} jours apres l'incident.",
-            evidence_ids=[rep.evidence_id]))
+        signals.append(
+            FraudSignal(
+                code="late_report",
+                weight=0.10,
+                reason=f"Declaration {rep.attributes['report_delay_days']} jours apres l'incident.",
+                evidence_ids=[rep.evidence_id],
+            )
+        )
     return signals
 
 
