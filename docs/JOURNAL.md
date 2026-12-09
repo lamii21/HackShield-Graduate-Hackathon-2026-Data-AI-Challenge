@@ -276,3 +276,17 @@ Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une
 **Prochaine étape** : gel à 21:00, puis `python tasks.py report slides` pour intégrer les chiffres du split final.
 
 **Bloquants** : aucun.
+
+## Mer. 9 déc., 23:00 — import VehiDE, gel du code, résultats finaux (lamii21)
+
+**Fait** :
+- import du zip Colab par `scripts/import_kaggle_outputs.py` : empreinte SHA-256 du modèle vérifiée, `models/vehide-yolo.onnx` versionné une seule fois (6e2eea3, 10,7 Mo, AGPL-3.0) ; échantillons VehiDE et `.pt` restent locaux. Test réservé VehiDE : mAP50 0,438, mAP50-95 0,274, conforme à la sortie du carnet ;
+- les deux tests ignorés jusque-là passent (parité ONNX / ultralytics, démonstration sur photos réelles) ; correction : noms des classes lus dans le bloc `onnx` des métriques ;
+- `vericlaim.eval.onnx_backend` : le modèle VehiDE change le cas officiel 001 (dommage du dessin non vu, revue humaine) et fait passer le dev de 100 % à 67 % de dossiers correctement décidés ; il voit le dommage sur 18 des 20 photos réelles contre 6 pour le détecteur de base ; 22,8 ms par passe avant sur notre machine. D-20 : détecteur par défaut conservé, aussi sur Streamlit Cloud ; les cas « photo réelle » de la démo passent seuls par le modèle VehiDE ;
+- validateur : une valeur vide ou blanche ne soutient plus une phrase au niveau 3 (0 décision changée sur 200 en dev) ;
+- gel du code : `python tasks.py freeze --seed 20261209` lancé une fois, sur le commit 7e84fc7. Test final : 93,3 % correctement décidés (IC 95 % : 90,3 % à 96,0 %), 72,2 % sur les perturbations réservées ; revue fraude précision 1,00, rappel 0,90 ; 1 décision automatique fausse (montant gonflé sous le seuil, mécanisme déjà connu) ; les devis au montant en toutes lettres (perturbation nouvelle) ne sont presque jamais lus, échec sûr en revue humaine. Dev, test vu et cas officiels inchangés après régénération ;
+- rapport (sections 3 à 7), fiche modèle et README lisent le split final ; heure du gel tirée de `git log` ; rapport et diapositives regénérés et versionnés ; README : questions de soutenance et checklist de rendu.
+
+**Après le gel** : aucune règle, aucun seuil ni aucun code mesuré par le banc n'a changé. Les modifications suivantes ne touchent que la documentation, le rendu et les diapositives.
+
+**Bloquants** : aucun.
