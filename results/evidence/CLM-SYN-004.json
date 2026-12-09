@@ -96,7 +96,12 @@
       "attributes": {
         "field": "estimate_amount",
         "amount_eur": 1850.0,
-        "reference": "DEV-001"
+        "reference": "DEV-001",
+        "extraction": {
+          "label": "Montant total TTC",
+          "amount_kind": "ttc",
+          "currency": "EUR"
+        }
       }
     },
     {
@@ -107,7 +112,13 @@
       "confidence": 0.99,
       "attributes": {
         "field": "estimate_date",
-        "estimate_date": "2026-11-18"
+        "estimate_date": "2026-11-18",
+        "extraction": {
+          "label": "Date du devis",
+          "format": "iso",
+          "raw": "2026-11-18",
+          "ambiguous": false
+        }
       }
     },
     {
@@ -118,7 +129,10 @@
       "confidence": 0.95,
       "attributes": {
         "field": "estimate_zone",
-        "zone": "aile avant gauche et portiere avant gauche"
+        "zone": "aile avant gauche et portiere avant gauche",
+        "extraction": {
+          "label": "Zone"
+        }
       }
     }
   ],
