@@ -198,3 +198,14 @@
 Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une exécution à blanc sur un faux VehiDE contenant un JPEG tronqué volontairement, et par des tests.
 
 **Bloquants** : relancer le carnet sur Kaggle.
+
+## Mer. 9 déc., 16:10 — perturbations de devis réservées, PDF allégé, lecture de la recherche de clauses (Saadblkk)
+
+**Fait** :
+- les deux mises en page de devis réservées au gel (D-16) sont écrites dans `src/vericlaim/eval/freeze_slots.py` : `estimate_ht_table_signed_date` (devis de garage en tableau hors taxes, TVA 20 %, total TTC ; date du devis seulement dans la ligne « Fait à ..., le 5 janvier 2026 », à côté d'une date de première mise en circulation) et `estimate_letter_amount_in_words` (lettre de chiffrage d'un expert, montant en toutes lettres puis en chiffres, date en toutes lettres avec le jour de la semaine). Elles copient des usages réels de devis français. Pour rester aveugle, je n'ai lu que le docstring de l'agent document, jamais son code, et je n'ai fait tourner ni le pipeline ni l'agent sur ces formats : leur effet ne sera connu qu'à l'évaluation du split final. Seuls les tests de `tests/test_freeze.py` (contrat des emplacements, pas extraction) ont été lancés ;
+- `report/report.pdf` passe de 10 Mo à environ 0,35 Mo : seules les glyphes utilisées des polices sont embarquées (`subset_fonts`), même contenu, 19 pages ;
+- D-17 et les limites du rapport expliquent pourquoi l'hybride fait moins bien que le dense seul sur les questions libres : BM25 tire la plupart de ses erreurs vers la clause C-05, et la normalisation par le maximum lui donne tout son poids. Ce n'est pas une question de langue (contrat, requêtes et modèle en anglais). Aucun réglage sur les 15 requêtes ; les décisions utilisent des requêtes fixes par thème.
+
+**Prochaine étape** : gel jeudi 14:00 (`python tasks.py freeze --seed <n>`), étiquetage à l'aveugle L01 à L08.
+
+**Bloquants** : aucun.

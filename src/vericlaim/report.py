@@ -417,11 +417,36 @@ def s_models_reasoning(ret: dict | None) -> str:
         ["Composant", "Technique", "Nature"], rows
     )
     if ret:
-        out += "<h3>Recherche de clauses (requêtes paraphrasées écrites à la main)</h3>" + table(
-            ["Mode", "Requêtes", "hit@1", "MRR"],
-            [[r["mode"], r["n"], num(r["hit_at_1"], 3), num(r["mrr"], 3)] for r in ret["runs"]],
+        out += (
+            "<h3>Recherche de clauses (requêtes paraphrasées écrites à la main)</h3>"
+            + table(
+                ["Mode", "Requêtes", "hit@1", "MRR"],
+                [[r["mode"], r["n"], num(r["hit_at_1"], 3), num(r["mrr"], 3)] for r in ret["runs"]],
+            )
+            + retrieval_reading(ret)
         )
     return out
+
+
+def retrieval_reading(ret: dict) -> str:
+    """Why the hybrid ranks below dense alone, with the counts read from results/retrieval.json."""
+    bm25 = next((r for r in ret["runs"] if r["mode"] == "bm25"), None)
+    if not bm25 or not bm25["misses"]:
+        return ""
+    got = [m["got"] for m in bm25["misses"]]
+    top = max(sorted(set(got)), key=got.count)
+    return (
+        "<p><b>Lecture.</b> Le contrat et les requêtes sont en anglais, comme le modèle bge-small-en : "
+        "l'écart ne vient pas d'une langue différente. Il vient de BM25 : sur "
+        f"{len(got)} requêtes mal classées par BM25, {got.count(top)} renvoient la même clause, {top}, "
+        "dont les mots génériques (réparation, montant, client) apparaissent dans presque toutes les "
+        "questions. Les scores étant normalisés par leur maximum, ce faux positif reçoit le score BM25 "
+        "complet et, avec <code>alpha = 0,5</code>, il l'emporte souvent sur le bon choix du dense. "
+        "Nous ne réglons pas <code>alpha</code> sur 15 requêtes écrites par une seule personne (D-17) ; "
+        "les décisions n'en dépendent pas, car l'arbitre interroge le contrat avec des requêtes fixes par "
+        "thème, sur lesquelles les trois modes trouvent la bonne clause. Piste : fusion par rangs (RRF) "
+        "ou poids choisi sur un jeu de requêtes indépendant, plus grand.</p>"
+    )
 
 
 def s_limits_reasoning() -> str:
@@ -429,7 +454,9 @@ def s_limits_reasoning() -> str:
     return (
         "<h3>Limites côté raisonnement</h3><ul>"
         "<li>Validateur de citations lexical : il vérifie l'ancrage d'une phrase dans sa preuve, pas sa vérité logique.</li>"
-        "<li>Recherche de clauses mesurée sur 15 requêtes écrites par une seule personne ; contrat anglais de 5 clauses.</li>"
+        "<li>Recherche de clauses mesurée sur 15 requêtes écrites par une seule personne ; contrat anglais de 5 clauses. "
+        "Sur ces questions libres, l'hybride fait moins bien que le dense seul (BM25 tiré vers une clause générique) ; "
+        "sans effet sur les décisions, qui utilisent des requêtes fixes par thème.</li>"
         "<li>Reformulation par LLM local non mesurée avec un vrai modèle tant qu'Ollama n'est pas installé.</li></ul>"
     )
 
@@ -869,7 +896,8 @@ def render(html_text: str, out: Path = OUT_PDF) -> Path:
             color=(0.4, 0.4, 0.4),
         )
     doc.set_metadata({"title": "VeriClaim - rapport TwinNeurons", "author": "TwinNeurons"})
-    doc.save(str(out))
+    doc.subset_fonts()  # embed only the glyphs used: full fonts made the file about 10 MB
+    doc.save(str(out), garbage=4, deflate=True)
     doc.close()
     return out
 
