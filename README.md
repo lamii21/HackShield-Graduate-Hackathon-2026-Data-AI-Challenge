@@ -5,6 +5,8 @@ Le système reçoit un dossier, analyse trois modalités (formulaire, devis, pho
 
 ## Démarrage rapide
 
+Prérequis : **Python 3.12 ou plus récent** (minimum imposé par numpy 2.5 ; testé avec Python 3.13 sous Windows). Versions des dépendances épinglées dans `requirements.txt`.
+
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
