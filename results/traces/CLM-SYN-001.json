@@ -1,7 +1,7 @@
 {
   "claim_id": "CLM-SYN-001",
-  "run_id": "7aa2afe5de91",
-  "started_at": "2026-12-09T12:06:45.458320Z",
+  "run_id": "abad2d10dc76",
+  "started_at": "2026-12-09T13:19:03.799383Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
@@ -21,7 +21,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.55,
+      "duration_ms": 1.01,
       "input_refs": [
         "claims.json",
         "../sample-claim/damage-left-side.svg",
@@ -35,7 +35,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.47,
+      "duration_ms": 1.91,
       "input_refs": [
         "claims.json",
         "policy:POL-SYN-AUTO-001"
@@ -59,7 +59,7 @@
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 1.55,
+      "duration_ms": 1.9,
       "input_refs": [
         "../sample-claim/repair-estimate.txt"
       ],
@@ -78,7 +78,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 163.62,
+      "duration_ms": 281.8,
       "input_refs": [
         "../sample-claim/damage-left-side.svg",
         "history:image-index"
@@ -118,7 +118,7 @@
     {
       "stage": "fraud_aggregator",
       "status": "ok",
-      "duration_ms": 0.06,
+      "duration_ms": 0.32,
       "input_refs": [
         "evidence_store"
       ],
@@ -134,7 +134,7 @@
     {
       "stage": "consistency_auditor",
       "status": "ok",
-      "duration_ms": 0.01,
+      "duration_ms": 0.02,
       "input_refs": [
         "evidence_store"
       ],
@@ -149,7 +149,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 0.43,
+      "duration_ms": 0.57,
       "input_refs": [
         "evidence_store"
       ],
@@ -212,7 +212,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.27,
+      "duration_ms": 0.35,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -242,7 +242,7 @@
     {
       "stage": "routing",
       "status": "ok",
-      "duration_ms": 0.01,
+      "duration_ms": 0.02,
       "input_refs": [
         "decision"
       ],
@@ -258,7 +258,7 @@
     {
       "stage": "letter_writer",
       "status": "ok",
-      "duration_ms": 0.01,
+      "duration_ms": 0.02,
       "input_refs": [
         "decision"
       ],
@@ -369,5 +369,5 @@
     },
     "review": null
   },
-  "total_ms": 167.09
+  "total_ms": 289.12
 }

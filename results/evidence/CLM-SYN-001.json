@@ -34,7 +34,10 @@
         "field": "incident_description",
         "description": "Lateral impact while parking.",
         "declared_severity": "unspecified",
-        "declared_zone": "side"
+        "declared_zone": "side",
+        "declared_zones": [
+          "side"
+        ]
       }
     },
     {
@@ -162,7 +165,8 @@
         ],
         "backend": "heuristic-colour-v1",
         "pixel_sha": "e8fdea70d314cab8",
-        "dhash": "0661960f3b33b245"
+        "dhash": "0661960f3b33b245",
+        "declared_view": null
       }
     }
   ],
