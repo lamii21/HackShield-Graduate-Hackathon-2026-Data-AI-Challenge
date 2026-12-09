@@ -15,9 +15,11 @@ from . import intake, pipeline
 
 def _print(result) -> None:
     d = result["decision"]
-    print(f"{d.claim_id:<14} decision={d.decision:<12} route={d.route:<13} "
-          f"fraud={d.fraud_score:<6g} ({d.fraud_risk:<7}) amount={d.eligible_amount_eur} "
-          f"citations={d.citations}")
+    print(
+        f"{d.claim_id:<14} decision={d.decision:<12} route={d.route:<13} "
+        f"fraud={d.fraud_score:<6g} ({d.fraud_risk:<7}) amount={d.eligible_amount_eur} "
+        f"citations={d.citations}"
+    )
 
 
 def main() -> None:

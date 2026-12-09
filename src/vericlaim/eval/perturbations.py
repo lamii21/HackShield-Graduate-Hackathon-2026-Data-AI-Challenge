@@ -34,8 +34,11 @@ def _copy_attachments(raw: dict[str, Any], tmp: Path) -> dict[str, Any]:
 
 def remove_estimate(raw, tmp):
     rec = _copy_attachments(raw, tmp)
-    rec["attachments"] = [a for a in rec["attachments"]
-                          if not str(a if isinstance(a, str) else a["path"]).endswith((".txt", ".pdf"))]
+    rec["attachments"] = [
+        a
+        for a in rec["attachments"]
+        if not str(a if isinstance(a, str) else a["path"]).endswith((".txt", ".pdf"))
+    ]
     return rec, {"route": "human_review", "decision": "undetermined", "citations": ["C-03"]}
 
 
@@ -54,8 +57,12 @@ def estimate_before_incident(raw, tmp):
         name = a if isinstance(a, str) else a["path"]
         if name.endswith(".txt"):
             p = tmp / name
-            p.write_text(p.read_text(encoding="utf-8").replace(
-                "Date du devis: 2026-11-18", "Date du devis: 2026-10-01"), encoding="utf-8")
+            p.write_text(
+                p.read_text(encoding="utf-8").replace(
+                    "Date du devis: 2026-11-18", "Date du devis: 2026-10-01"
+                ),
+                encoding="utf-8",
+            )
     rec["estimated_amount_eur"] = 9000
     return rec, {"route": "fraud_review", "decision": "undetermined", "citations": ["C-04"]}
 

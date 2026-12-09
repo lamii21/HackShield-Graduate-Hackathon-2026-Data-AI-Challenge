@@ -142,20 +142,40 @@ def validate(claim: ClaimFile) -> list[PipelineError]:
     """Business validation. Returns non-fatal errors; the pipeline keeps running."""
     errors: list[PipelineError] = []
     if not claim.claim_id:
-        errors.append(PipelineError(stage="intake", state=ErrorState.INVALID_INPUT,
-                                    message="Missing claim_id."))
+        errors.append(
+            PipelineError(stage="intake", state=ErrorState.INVALID_INPUT, message="Missing claim_id.")
+        )
     if claim.domain != "auto":
-        errors.append(PipelineError(stage="intake", state=ErrorState.INVALID_INPUT,
-                                    message=f"Unsupported domain '{claim.domain}'."))
+        errors.append(
+            PipelineError(
+                stage="intake",
+                state=ErrorState.INVALID_INPUT,
+                message=f"Unsupported domain '{claim.domain}'.",
+            )
+        )
     if claim.policy is None:
-        errors.append(PipelineError(stage="intake", state=ErrorState.INVALID_INPUT,
-                                    message="No policy found for this claim."))
+        errors.append(
+            PipelineError(
+                stage="intake", state=ErrorState.INVALID_INPUT, message="No policy found for this claim."
+            )
+        )
     for att in claim.attachments:
         if att.kind == "unknown":
-            errors.append(PipelineError(stage="intake", state=ErrorState.INVALID_INPUT,
-                                        message="Unsupported file type.", source_ref=att.ref))
+            errors.append(
+                PipelineError(
+                    stage="intake",
+                    state=ErrorState.INVALID_INPUT,
+                    message="Unsupported file type.",
+                    source_ref=att.ref,
+                )
+            )
         elif not att.exists:
-            errors.append(PipelineError(stage="intake", state=ErrorState.INVALID_INPUT,
-                                        message="Attachment listed but file not found.",
-                                        source_ref=att.ref))
+            errors.append(
+                PipelineError(
+                    stage="intake",
+                    state=ErrorState.INVALID_INPUT,
+                    message="Attachment listed but file not found.",
+                    source_ref=att.ref,
+                )
+            )
     return errors

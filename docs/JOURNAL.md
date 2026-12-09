@@ -6,3 +6,38 @@
 - Socle livré : schémas, intake (2 formats), agents formulaire / document / image (base), recherche de clauses BM25, signaux de fraude, auditeur de cohérence, arbitre aveugle + validateur de citations, orchestrateur avec traces, démo Streamlit, banc d'évaluation.
 - Résultat : 4/4 cas officiels conformes, 5/5 perturbations gérées, 18 tests verts.
 - Prochaines étapes : modèle VehiDE pour l'agent image, PDF réels pour l'agent document, générateur de jeux dev/test, recherche dense, métriques détaillées, rapport PDF.
+
+## Mer. 9 déc., 07:10 — plan validé (lamii21)
+
+**Sujet en une phrase** : transformer un dossier de sinistre auto (formulaire, devis, photos) en décision traçable (couvert / non couvert / revue), avec un score de risque de fraude explicable et un projet de lettre ; chaque affirmation cite une preuve vérifiable et les cas ambigus ou à risque vont à un humain.
+
+**Évaluation visée** : grille sur 100 (fonctionnement 25, multimodal 20, fraude et décision 15, rigueur de l'évaluation 15, traçabilité 10, code et documentation 10, démo 5). Points clés pour la tranche haute : conflits entre modalités détectés, score de fraude mesuré avec faux positifs discutés, split de test séparé, perturbations, erreurs par étape, arbitre aveugle, sortie rejetée si une citation est invalide.
+
+**Constats sur le socle** : poids et seuils de fraude trop proches des 4 cas visibles (CLM-SYN-003 à 0,65 pour un seuil « élevé » à 0,60) ; agent image limité à un détecteur de couleur ; pièces jointes réutilisées entre dossiers (001 et 003 partagent photo et devis) ; l'arbitre lit les identifiants de preuve par préfixe et analyse des chaînes de caractères ; le validateur de citations ne se déclenche que dans les tests.
+
+**Approche retenue : A** (cœur déterministe à règles + perception mesurée).
+- L'arbitre reste un moteur de règles aveugle : aucun modèle de langage ne décide.
+- L'apprentissage automatique là où il se mesure : détecteur YOLO entraîné sur VehiDE, recherche hybride BM25 + dense, calibration du score de fraude.
+- Un LLM local (Ollama) sert seulement à l'extraction de documents difficiles, derrière une validation de schéma, avec repli sur les règles.
+- **C en objectif secondaire jeudi** (Saadblkk) : un LLM reformule l'explication, le validateur de citations rejette et fait régénérer. **B rejetée** (arbitre LLM : trop risqué, non déterministe, lent).
+
+**Décisions** :
+- Outils : PyMuPDF pour les SVG, les PDF de devis et le rapport PDF ; `requirements-vision.txt` optionnel (torch CUDA, ultralytics, kagglehub) ; fastembed + BM25 ; appels REST directs à Ollama. Condition : tests et démo fonctionnent hors ligne, sans Ollama et sans téléchargement de modèle (replis BM25 et gabarits).
+- Dépendances épinglées ; `requires-python` fixé au vrai minimum, vérifié dans un environnement neuf.
+- Images : suppression des balises `<text>`, `<title>` et `<desc>` des SVG avant rastérisation. Entraînement VehiDE local (RTX A2000 8 Go), limité dans le temps, mAP rapportée sur un split VehiDE réservé.
+- Signal « image dupliquée » avec historique des dossiers trié par date, sans CLM-DEMO-001 (copie de démonstration de 001) : seul 003 est signalé.
+- Poids de fraude documentés comme des a priori justifiés, réglés sur le split dev uniquement, chiffres finaux sur le split test. La route de 003 vient du statut « inconsistent », mais son étiquette « élevé » dépend du seuil 0,60.
+- Jeu Kaggle de fraude (CC0) : composant optionnel mesuré, sans les colonnes Sex, Age et MaritalStatus (justifié dans la fiche modèle).
+- Cas étiquetés à la main : chacun en écrit environ 8, l'autre les étiquette à l'aveugle, taux d'accord rapporté.
+
+**Répartition** :
+- lamii21 (perception et risque) : intake, agents formulaire / document (+ PDF) / image (+ VehiDE), agrégateur de fraude (+ modèle optionnel), générateur de cas, rapport qualité des données, fiche modèle.
+- Saadblkk (raisonnement et produit) : orchestrateur, recherche de clauses, auditeur de cohérence, arbitre + validateur + routage, lettre, interface Streamlit (portail de revue, tableau de bord), `tasks.py` multiplateforme, `make report`, `docs/ARCHITECTURE.md`.
+- Ensemble : `schemas.py`, banc d'évaluation (splits dev/test), cas étiquetés à la main, rapport, démo.
+- lamii21 a monté le socle avant la répartition.
+
+**Priorités** : migration du schéma → entraînement VehiDE en arrière-plan → banc d'évaluation (générateur, splits dev/test, cas manuels, erreurs par étape) → agent image YOLO → vrais PDF de devis → rapport qualité et fiche modèle.
+
+**Bloquants** : heure limite exacte à confirmer avec les organisateurs (hypothèse : jeu. 10 déc., 23:59). Téléchargement VehiDE en cours.
+
+**Meilleur résultat actuel** : 4/4 cas officiels, 5/5 perturbations, 18 tests verts (labels de développement visibles, pas encore de split de test).
