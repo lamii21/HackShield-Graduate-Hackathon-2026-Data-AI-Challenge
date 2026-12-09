@@ -1,17 +1,46 @@
 {
   "claim_id": "CLM-SYN-003",
+  "run_id": "a7eae348f5dc",
+  "started_at": "2026-12-09T07:37:46.542713Z",
+  "config": {
+    "version": "0.1.0",
+    "image_backend": "heuristic",
+    "retrieval": "bm25",
+    "fraud_method": "noisy-or-v1",
+    "fraud_thresholds": {
+      "low_max": 0.3,
+      "high_min": 0.6
+    },
+    "amount_mismatch_ratio": 1.5,
+    "new_policy_days": 180,
+    "late_report_days": 30,
+    "min_key_evidence_confidence": 0.6,
+    "seed": 42
+  },
   "stages": [
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.21,
-      "errors": []
+      "duration_ms": 0.5,
+      "input_refs": [
+        "claims.json",
+        "../sample-claim/damage-left-side.svg",
+        "../sample-claim/repair-estimate.txt"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
     },
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.75,
-      "evidence_ids": [
+      "duration_ms": 0.41,
+      "input_refs": [
+        "claims.json",
+        "policy:POL-SYN-AUTO-003"
+      ],
+      "output_refs": [
         "ev-form-incident-date",
         "ev-form-incident-type",
         "ev-form-description",
@@ -20,88 +49,405 @@
         "ev-policy-deductible",
         "ev-policy-period"
       ],
-      "errors": []
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "rules-v1",
+        "counters": {}
+      }
     },
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 7.06,
-      "evidence_ids": [
-        "ev-doc1-amount",
-        "ev-doc1-date",
-        "ev-doc1-zone"
+      "duration_ms": 0.49,
+      "input_refs": [
+        "../sample-claim/repair-estimate.txt"
       ],
-      "errors": []
+      "output_refs": [
+        "ev-pdf-repair-estimate-amount",
+        "ev-pdf-repair-estimate-date",
+        "ev-pdf-repair-estimate-zone"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "regex-v1",
+        "counters": {}
+      }
     },
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 37.55,
-      "evidence_ids": [
-        "ev-img-damage-left-side"
+      "duration_ms": 31.42,
+      "input_refs": [
+        "../sample-claim/damage-left-side.svg"
       ],
-      "errors": []
+      "output_refs": [
+        "ev-image-damage-left-side"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "heuristic-colour-v1",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "evidence_store",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "input_refs": [],
+      "output_refs": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period",
+        "ev-pdf-repair-estimate-amount",
+        "ev-pdf-repair-estimate-date",
+        "ev-pdf-repair-estimate-zone",
+        "ev-image-damage-left-side"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {}
     },
     {
       "stage": "fraud_aggregator",
-      "duration_ms": 0.06,
-      "score": 0.6519,
-      "signals": [
-        {
-          "code": "estimate_before_incident",
-          "weight": 0.35,
-          "reason": "Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25).",
-          "evidence_ids": [
-            "ev-doc1-date",
-            "ev-form-incident-date"
-          ]
-        },
-        {
-          "code": "amount_mismatch",
-          "weight": 0.3,
-          "reason": "Montant declare 9800 EUR vs devis 1850 EUR (x5.3).",
-          "evidence_ids": [
-            "ev-form-declared-amount",
-            "ev-doc1-amount"
-          ]
-        },
-        {
-          "code": "severity_mismatch",
-          "weight": 0.15,
-          "reason": "Gravite declaree 'severe', gravite observee 'moderate'.",
-          "evidence_ids": [
-            "ev-form-description",
-            "ev-img-damage-left-side"
-          ]
-        },
-        {
-          "code": "recent_policy",
-          "weight": 0.1,
-          "reason": "Incident 177 jours apres la souscription.",
-          "evidence_ids": [
-            "ev-policy-period"
-          ]
-        }
-      ]
+      "status": "ok",
+      "duration_ms": 0.1,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "score": 0.6519,
+        "method": "noisy-or-v1",
+        "signals": [
+          {
+            "code": "estimate_before_incident",
+            "weight": 0.35,
+            "contribution": 0.1874,
+            "material": true,
+            "reason": "Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25).",
+            "evidence_ids": [
+              "ev-pdf-repair-estimate-date",
+              "ev-form-incident-date"
+            ]
+          },
+          {
+            "code": "amount_mismatch",
+            "weight": 0.3,
+            "contribution": 0.1491,
+            "material": true,
+            "reason": "Montant declare 9800 EUR vs devis 1850 EUR (x5.3).",
+            "evidence_ids": [
+              "ev-form-declared-amount",
+              "ev-pdf-repair-estimate-amount"
+            ]
+          },
+          {
+            "code": "severity_mismatch",
+            "weight": 0.15,
+            "contribution": 0.0614,
+            "material": false,
+            "reason": "Gravite declaree 'severe', gravite observee 'moderate'.",
+            "evidence_ids": [
+              "ev-form-description",
+              "ev-image-damage-left-side"
+            ]
+          },
+          {
+            "code": "recent_policy",
+            "weight": 0.1,
+            "contribution": 0.0386,
+            "material": false,
+            "reason": "Incident 177 jours apres la souscription.",
+            "evidence_ids": [
+              "ev-policy-period"
+            ]
+          }
+        ]
+      }
     },
     {
       "stage": "consistency_auditor",
+      "status": "ok",
       "duration_ms": 0.02,
-      "status": "inconsistent",
-      "issues": [
-        "estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25). [ev-doc1-date, ev-form-incident-date]",
-        "amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3). [ev-form-declared-amount, ev-doc1-amount]",
-        "severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'. [ev-form-description, ev-img-damage-left-side]"
-      ]
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "status": "inconsistent",
+        "issues": [
+          {
+            "code": "estimate_before_incident",
+            "severity": "material",
+            "description": "Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25).",
+            "evidence_ids": [
+              "ev-pdf-repair-estimate-date",
+              "ev-form-incident-date"
+            ]
+          },
+          {
+            "code": "amount_mismatch",
+            "severity": "material",
+            "description": "Montant declare 9800 EUR vs devis 1850 EUR (x5.3).",
+            "evidence_ids": [
+              "ev-form-declared-amount",
+              "ev-pdf-repair-estimate-amount"
+            ]
+          },
+          {
+            "code": "severity_mismatch",
+            "severity": "minor",
+            "description": "Gravite declaree 'severe', gravite observee 'moderate'.",
+            "evidence_ids": [
+              "ev-form-description",
+              "ev-image-damage-left-side"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "contract_reasoner",
+      "status": "ok",
+      "duration_ms": 0.37,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "hits": [
+          {
+            "tag": "collision",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 4.6311
+          },
+          {
+            "tag": "exclusion",
+            "clause_id": "C-02",
+            "rank": 1,
+            "score": 5.0251
+          },
+          {
+            "tag": "evidence",
+            "clause_id": "C-03",
+            "rank": 1,
+            "score": 4.6185
+          },
+          {
+            "tag": "fraud",
+            "clause_id": "C-04",
+            "rank": 1,
+            "score": 2.9147
+          },
+          {
+            "tag": "deductible",
+            "clause_id": "C-05",
+            "rank": 1,
+            "score": 5.5149
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 2.1829
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-02",
+            "rank": 2,
+            "score": 1.789
+          }
+        ]
+      }
     },
     {
       "stage": "arbiter",
-      "duration_ms": 0.53,
-      "attempts": 1,
-      "rejected_citations": [],
-      "route": "fraud_review",
-      "decision": "undetermined"
+      "status": "ok",
+      "duration_ms": 0.11,
+      "input_refs": [
+        "evidence_store",
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "output_refs": [
+        "C-01",
+        "C-04",
+        "ev-form-declared-amount",
+        "ev-form-description",
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-image-damage-left-side",
+        "ev-pdf-repair-estimate-amount",
+        "ev-pdf-repair-estimate-date"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "rule": "R5-fraud-review",
+        "decision": "undetermined",
+        "route": "fraud_review"
+      }
+    },
+    {
+      "stage": "routing",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "route_before": "fraud_review",
+        "route": "fraud_review",
+        "state": "needs_human_review"
+      }
+    },
+    {
+      "stage": "letter_writer",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
     }
   ],
-  "total_ms": 39.97
+  "decision": {
+    "claim_id": "CLM-SYN-003",
+    "decision": "undetermined",
+    "route": "fraud_review",
+    "fraud_score": 0.6519,
+    "fraud_risk": "high",
+    "fraud_signals": [
+      "estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25).",
+      "amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3).",
+      "severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'.",
+      "recent_policy: Incident 177 jours apres la souscription."
+    ],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-01",
+      "C-04",
+      "ev-form-declared-amount",
+      "ev-form-description",
+      "ev-form-incident-date",
+      "ev-form-incident-type",
+      "ev-image-damage-left-side",
+      "ev-pdf-repair-estimate-amount",
+      "ev-pdf-repair-estimate-date"
+    ],
+    "confidence": 0.8,
+    "needs_human_review": true,
+    "explanation": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.6519) : estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25) ; amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3) ; severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'. Un signal n'est pas une preuve de fraude : revue fraude requise.",
+    "statements": [
+      {
+        "text": "Sinistre collision avec contradictions materielles entre les pieces (score de risque 0.6519) : estimate_before_incident: Le devis (2026-11-18) est anterieur a l'incident declare (2026-11-25) ; amount_mismatch: Montant declare 9800 EUR vs devis 1850 EUR (x5.3) ; severity_mismatch: Gravite declaree 'severe', gravite observee 'moderate'. Un signal n'est pas une preuve de fraude : revue fraude requise.",
+        "citations": [
+          "ev-form-incident-type",
+          "C-01",
+          "C-04",
+          "ev-form-declared-amount",
+          "ev-form-description",
+          "ev-form-incident-date",
+          "ev-image-damage-left-side",
+          "ev-pdf-repair-estimate-amount",
+          "ev-pdf-repair-estimate-date"
+        ]
+      }
+    ],
+    "errors": [],
+    "letter": "Objet : votre dossier CLM-SYN-003\n\nMadame, Monsieur,\n\nVotre dossier est en cours d'examen par un gestionnaire. Nous reviendrons vers vous rapidement.\n\nCordialement,\nService sinistres (projet de lettre)",
+    "state": "needs_human_review",
+    "rule": "R5-fraud-review",
+    "citation_report": {
+      "checks": [
+        {
+          "statement_index": 0,
+          "citation": "ev-form-incident-type",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "C-01",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "C-04",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "ev-form-declared-amount",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "ev-form-description",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "ev-form-incident-date",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "ev-image-damage-left-side",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "ev-pdf-repair-estimate-amount",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "ev-pdf-repair-estimate-date",
+          "level_failed": null,
+          "message": ""
+        }
+      ],
+      "attempts": 1,
+      "rejected_attempts": 0
+    },
+    "review": null
+  },
+  "total_ms": 33.85
 }

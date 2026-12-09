@@ -1,8 +1,11 @@
 """Contract reasoner: section-aware clause parsing + lexical retrieval (BM25).
 
 Clauses are chunked by section (one chunk = one clause) because the meaning of an
-insurance contract lives at clause level. Dense retrieval and a reranker can be
-added later; the retrieval interface stays the same.
+insurance contract lives at clause level. Retrieval runs *before* the arbiter:
+``retrieve`` executes one tagged query per decision topic (plus a free query built
+from the declared incident) and returns ``RetrievedClause`` objects. The arbiter
+receives these clause texts, never the retriever or the contract file. Dense
+retrieval and a reranker can be added behind the same interface.
 """
 
 from __future__ import annotations
@@ -14,7 +17,17 @@ from pathlib import Path
 from rank_bm25 import BM25Okapi
 
 from . import config
-from .schemas import Clause
+from .schemas import Clause, EvidenceStore, RetrievedClause
+
+# One query per decision topic: clause ids are found by search, never hardcoded.
+QUERIES: dict[str, str] = {
+    "collision": "collision damage covered policy effective dates consistent",
+    "exclusion": "mechanical failure excluded",
+    "evidence": "missing evidence description damage human review",
+    "fraud": "material contradictions fraud review",
+    "deductible": "deductible subtracted eligible repair amount",
+}
+FREE_QUERY_HITS = 2
 
 CLAUSE_HEADER = re.compile(r"^##\s+Clause\s+(?P<id>C-\d+)\s+-\s+(?P<title>.+)$", re.MULTILINE)
 _TOKEN = re.compile(r"[a-z0-9_]+")
@@ -58,4 +71,42 @@ class ClauseRetriever:
 
 @lru_cache(maxsize=1)
 def default_retriever() -> ClauseRetriever:
+    """Retriever over the synthetic contract, built once per process."""
     return ClauseRetriever(parse_clauses())
+
+
+def _hits(retriever: ClauseRetriever, tag: str, query: str, k: int) -> list[RetrievedClause]:
+    return [
+        RetrievedClause(
+            clause=clause, query_tag=tag, query=query, score=round(s, 4), score_bm25=round(s, 4), rank=rank
+        )
+        for rank, (clause, s) in enumerate(retriever.search(query, k=k), start=1)
+    ]
+
+
+def retrieve(
+    store: EvidenceStore, retriever: ClauseRetriever | None = None, k: int = 1
+) -> list[RetrievedClause]:
+    """Retrieve the clauses the arbiter may cite for this claim.
+
+    Args:
+        store: The validated EvidenceStore (used only to build the free query).
+        retriever: Clause retriever; the default contract when None.
+        k: Hits kept per tagged query.
+
+    Returns:
+        Tagged hits (collision, exclusion, evidence, fraud, deductible) and the
+        ``free`` hits for the declared incident type and description.
+    """
+    retriever = retriever or default_retriever()
+    hits = [h for tag, query in QUERIES.items() for h in _hits(retriever, tag, query, k)]
+    itype, desc = store.first("incident_type"), store.first("incident_description")
+    free = " ".join(
+        [
+            str(itype.attributes.get("incident_type", "")).replace("_", " ") if itype else "",
+            str(desc.attributes.get("description", "")) if desc else "",
+        ]
+    ).strip()
+    if free:
+        hits += _hits(retriever, "free", free, FREE_QUERY_HITS)
+    return hits

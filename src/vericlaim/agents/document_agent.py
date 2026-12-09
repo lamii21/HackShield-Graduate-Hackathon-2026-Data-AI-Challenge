@@ -2,6 +2,9 @@
 
 Baseline = robust regex extraction with field validation. An optional local LLM
 extractor can be plugged in later, behind the same validation and fallback.
+
+Evidence ids: ``ev-pdf-<document-slug>-amount|date|zone``; fields: ``estimate_amount``,
+``estimate_date``, ``estimate_zone``.
 """
 
 from __future__ import annotations
@@ -11,6 +14,9 @@ from datetime import date
 from pathlib import Path
 
 from ..schemas import AgentResult, Attachment, ClaimFile, ErrorState, Evidence, PipelineError
+from .ids import unique_slugs
+
+BACKEND = "regex-v1"
 
 FIELD_PATTERNS = {
     "reference": r"R[ée]f[ée]rence\s*:\s*(?P<v>[A-Z0-9-]+)",
@@ -57,8 +63,8 @@ def extract_fields(text: str) -> dict[str, object]:
     return fields
 
 
-def _analyse(att: Attachment, idx: int) -> AgentResult:
-    tag = f"ev-doc{idx}"
+def _analyse(att: Attachment, doc_slug: str) -> AgentResult:
+    tag = f"ev-pdf-{doc_slug}"
     try:
         text = read_text(att.path)
     except Exception as exc:  # unreadable/corrupt file -> named state, never a crash
@@ -95,7 +101,11 @@ def _analyse(att: Attachment, idx: int) -> AgentResult:
                 source_ref=f"{name}#Montant total TTC",
                 claim=f"Le devis de reparation indique un montant de {fields['amount_eur']:g} EUR TTC.",
                 confidence=0.99,
-                attributes={"amount_eur": fields["amount_eur"], "reference": fields.get("reference")},
+                attributes={
+                    "field": "estimate_amount",
+                    "amount_eur": fields["amount_eur"],
+                    "reference": fields.get("reference"),
+                },
             )
         )
     if "estimate_date" in fields:
@@ -106,7 +116,7 @@ def _analyse(att: Attachment, idx: int) -> AgentResult:
                 source_ref=f"{name}#Date du devis",
                 claim=f"Le devis est date du {fields['estimate_date']}.",
                 confidence=0.99,
-                attributes={"estimate_date": fields["estimate_date"]},
+                attributes={"field": "estimate_date", "estimate_date": fields["estimate_date"]},
             )
         )
     if "zone" in fields:
@@ -117,18 +127,25 @@ def _analyse(att: Attachment, idx: int) -> AgentResult:
                 source_ref=f"{name}#Zone",
                 claim=f"Le devis porte sur la zone : {fields['zone']}.",
                 confidence=0.95,
-                attributes={"zone": fields["zone"]},
+                attributes={"field": "estimate_zone", "zone": fields["zone"]},
             )
         )
     return result
 
 
 def run(claim: ClaimFile) -> AgentResult:
-    """Analyse every document attachment of the claim."""
-    out = AgentResult(agent="document_agent")
+    """Analyse every document attachment of the claim.
+
+    Args:
+        claim: The normalised claim.
+
+    Returns:
+        Evidence per document, extraction errors, the documents read and the backend.
+    """
     docs = [a for a in claim.attachments if a.kind == "document" and a.exists]
-    for idx, att in enumerate(docs, start=1):
-        r = _analyse(att, idx)
+    out = AgentResult(agent="document_agent", input_refs=[a.ref for a in docs], backend=BACKEND)
+    for att, doc_slug in zip(docs, unique_slugs([a.path for a in docs]), strict=True):
+        r = _analyse(att, doc_slug)
         out.evidences += r.evidences
         out.errors += r.errors
     return out

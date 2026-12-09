@@ -9,6 +9,7 @@
       "claim": "La date du sinistre declaree est le 2026-11-17.",
       "confidence": 1.0,
       "attributes": {
+        "field": "incident_date",
         "incident_date": "2026-11-17"
       }
     },
@@ -19,6 +20,7 @@
       "claim": "Le type de sinistre declare est 'collision'.",
       "confidence": 1.0,
       "attributes": {
+        "field": "incident_type",
         "incident_type": "collision"
       }
     },
@@ -29,6 +31,7 @@
       "claim": "Description declaree : Lateral impact while parking.",
       "confidence": 0.9,
       "attributes": {
+        "field": "incident_description",
         "description": "Lateral impact while parking.",
         "declared_severity": "unspecified",
         "declared_zone": "side"
@@ -41,6 +44,7 @@
       "claim": "Le montant declare par l'assure est de 1850 EUR.",
       "confidence": 1.0,
       "attributes": {
+        "field": "declared_amount",
         "amount_eur": 1850.0
       }
     },
@@ -51,6 +55,7 @@
       "claim": "La police POL-SYN-AUTO-001 couvre : collision_damage, theft, glass.",
       "confidence": 1.0,
       "attributes": {
+        "field": "policy_coverage",
         "policy_id": "POL-SYN-AUTO-001",
         "coverage": [
           "collision_damage",
@@ -66,6 +71,7 @@
       "claim": "La franchise de la police est de 300 EUR.",
       "confidence": 1.0,
       "attributes": {
+        "field": "policy_deductible",
         "deductible_eur": 300.0
       }
     },
@@ -76,6 +82,7 @@
       "claim": "La police est active du 2026-01-01 au 2026-12-31 ; l'incident est dans cette periode.",
       "confidence": 1.0,
       "attributes": {
+        "field": "policy_period",
         "effective_from": "2026-01-01",
         "effective_to": "2026-12-31",
         "incident_in_period": true,
@@ -83,43 +90,47 @@
       }
     },
     {
-      "evidence_id": "ev-doc1-amount",
+      "evidence_id": "ev-pdf-repair-estimate-amount",
       "source_type": "pdf",
       "source_ref": "repair-estimate.txt#Montant total TTC",
       "claim": "Le devis de reparation indique un montant de 1850 EUR TTC.",
       "confidence": 0.99,
       "attributes": {
+        "field": "estimate_amount",
         "amount_eur": 1850.0,
         "reference": "DEV-001"
       }
     },
     {
-      "evidence_id": "ev-doc1-date",
+      "evidence_id": "ev-pdf-repair-estimate-date",
       "source_type": "pdf",
       "source_ref": "repair-estimate.txt#Date du devis",
       "claim": "Le devis est date du 2026-11-18.",
       "confidence": 0.99,
       "attributes": {
+        "field": "estimate_date",
         "estimate_date": "2026-11-18"
       }
     },
     {
-      "evidence_id": "ev-doc1-zone",
+      "evidence_id": "ev-pdf-repair-estimate-zone",
       "source_type": "pdf",
       "source_ref": "repair-estimate.txt#Zone",
       "claim": "Le devis porte sur la zone : aile avant gauche et portiere avant gauche.",
       "confidence": 0.95,
       "attributes": {
+        "field": "estimate_zone",
         "zone": "aile avant gauche et portiere avant gauche"
       }
     },
     {
-      "evidence_id": "ev-img-damage-left-side",
+      "evidence_id": "ev-image-damage-left-side",
       "source_type": "image",
       "source_ref": "../sample-claim/damage-left-side.svg",
       "claim": "L'image montre un dommage de gravite 'moderate' (1 zone(s) detectee(s)).",
       "confidence": 0.75,
       "attributes": {
+        "field": "damage",
         "damage_detected": true,
         "severity": "moderate",
         "detections": [
@@ -141,10 +152,13 @@
   ],
   "fraud": {
     "score": 0.0,
-    "signals": []
+    "signals": [],
+    "details": [],
+    "method": "noisy-or-v1"
   },
   "consistency": {
     "status": "consistent",
-    "issues": []
+    "issues": [],
+    "details": []
   }
 }

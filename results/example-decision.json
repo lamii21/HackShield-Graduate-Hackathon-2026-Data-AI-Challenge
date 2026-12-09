@@ -8,9 +8,9 @@
   "citations": [
     "C-01",
     "C-05",
-    "ev-doc1-amount",
     "ev-form-incident-type",
-    "ev-img-damage-left-side",
+    "ev-image-damage-left-side",
+    "ev-pdf-repair-estimate-amount",
     "ev-policy-coverage",
     "ev-policy-deductible",
     "ev-policy-period"

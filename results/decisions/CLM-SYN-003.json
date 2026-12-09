@@ -14,13 +14,13 @@
   "citations": [
     "C-01",
     "C-04",
-    "ev-doc1-amount",
-    "ev-doc1-date",
     "ev-form-declared-amount",
     "ev-form-description",
     "ev-form-incident-date",
     "ev-form-incident-type",
-    "ev-img-damage-left-side"
+    "ev-image-damage-left-side",
+    "ev-pdf-repair-estimate-amount",
+    "ev-pdf-repair-estimate-date"
   ],
   "confidence": 0.8,
   "needs_human_review": true,
@@ -32,15 +32,78 @@
         "ev-form-incident-type",
         "C-01",
         "C-04",
-        "ev-doc1-amount",
-        "ev-doc1-date",
         "ev-form-declared-amount",
         "ev-form-description",
         "ev-form-incident-date",
-        "ev-img-damage-left-side"
+        "ev-image-damage-left-side",
+        "ev-pdf-repair-estimate-amount",
+        "ev-pdf-repair-estimate-date"
       ]
     }
   ],
   "errors": [],
-  "letter": "Objet : votre dossier CLM-SYN-003\n\nMadame, Monsieur,\n\nVotre dossier est en cours d'examen par un gestionnaire. Nous reviendrons vers vous rapidement.\n\nCordialement,\nService sinistres (projet de lettre)"
+  "letter": "Objet : votre dossier CLM-SYN-003\n\nMadame, Monsieur,\n\nVotre dossier est en cours d'examen par un gestionnaire. Nous reviendrons vers vous rapidement.\n\nCordialement,\nService sinistres (projet de lettre)",
+  "state": "needs_human_review",
+  "rule": "R5-fraud-review",
+  "citation_report": {
+    "checks": [
+      {
+        "statement_index": 0,
+        "citation": "ev-form-incident-type",
+        "level_failed": null,
+        "message": ""
+      },
+      {
+        "statement_index": 0,
+        "citation": "C-01",
+        "level_failed": null,
+        "message": ""
+      },
+      {
+        "statement_index": 0,
+        "citation": "C-04",
+        "level_failed": null,
+        "message": ""
+      },
+      {
+        "statement_index": 0,
+        "citation": "ev-form-declared-amount",
+        "level_failed": null,
+        "message": ""
+      },
+      {
+        "statement_index": 0,
+        "citation": "ev-form-description",
+        "level_failed": null,
+        "message": ""
+      },
+      {
+        "statement_index": 0,
+        "citation": "ev-form-incident-date",
+        "level_failed": null,
+        "message": ""
+      },
+      {
+        "statement_index": 0,
+        "citation": "ev-image-damage-left-side",
+        "level_failed": null,
+        "message": ""
+      },
+      {
+        "statement_index": 0,
+        "citation": "ev-pdf-repair-estimate-amount",
+        "level_failed": null,
+        "message": ""
+      },
+      {
+        "statement_index": 0,
+        "citation": "ev-pdf-repair-estimate-date",
+        "level_failed": null,
+        "message": ""
+      }
+    ],
+    "attempts": 1,
+    "rejected_attempts": 0
+  },
+  "review": null
 }

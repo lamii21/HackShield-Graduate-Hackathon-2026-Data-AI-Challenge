@@ -1,17 +1,45 @@
 {
   "claim_id": "CLM-SYN-004",
+  "run_id": "e048dc2700e8",
+  "started_at": "2026-12-09T07:37:46.578832Z",
+  "config": {
+    "version": "0.1.0",
+    "image_backend": "heuristic",
+    "retrieval": "bm25",
+    "fraud_method": "noisy-or-v1",
+    "fraud_thresholds": {
+      "low_max": 0.3,
+      "high_min": 0.6
+    },
+    "amount_mismatch_ratio": 1.5,
+    "new_policy_days": 180,
+    "late_report_days": 30,
+    "min_key_evidence_confidence": 0.6,
+    "seed": 42
+  },
   "stages": [
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.11,
-      "errors": []
+      "duration_ms": 0.37,
+      "input_refs": [
+        "claims.json",
+        "../sample-claim/repair-estimate.txt"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
     },
     {
       "stage": "form_agent",
       "status": "ok",
       "duration_ms": 0.15,
-      "evidence_ids": [
+      "input_refs": [
+        "claims.json",
+        "policy:POL-SYN-AUTO-004"
+      ],
+      "output_refs": [
         "ev-form-incident-date",
         "ev-form-incident-type",
         "ev-form-description",
@@ -20,48 +48,279 @@
         "ev-policy-deductible",
         "ev-policy-period"
       ],
-      "errors": []
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "rules-v1",
+        "counters": {}
+      }
     },
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 0.23,
-      "evidence_ids": [
-        "ev-doc1-amount",
-        "ev-doc1-date",
-        "ev-doc1-zone"
+      "duration_ms": 0.39,
+      "input_refs": [
+        "../sample-claim/repair-estimate.txt"
       ],
-      "errors": []
+      "output_refs": [
+        "ev-pdf-repair-estimate-amount",
+        "ev-pdf-repair-estimate-date",
+        "ev-pdf-repair-estimate-zone"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "regex-v1",
+        "counters": {}
+      }
     },
     {
       "stage": "image_agent",
       "status": "ok",
+      "duration_ms": 0.03,
+      "input_refs": [],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "heuristic-colour-v1",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "evidence_store",
+      "status": "ok",
       "duration_ms": 0.02,
-      "evidence_ids": [],
-      "errors": []
+      "input_refs": [],
+      "output_refs": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period",
+        "ev-pdf-repair-estimate-amount",
+        "ev-pdf-repair-estimate-date",
+        "ev-pdf-repair-estimate-zone"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {}
     },
     {
       "stage": "fraud_aggregator",
-      "duration_ms": 0.03,
-      "score": 0.0,
-      "signals": []
+      "status": "ok",
+      "duration_ms": 0.04,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "score": 0.0,
+        "method": "noisy-or-v1",
+        "signals": []
+      }
     },
     {
       "stage": "consistency_auditor",
-      "duration_ms": 0.01,
-      "status": "ambiguous",
-      "issues": [
-        "type_document_mismatch: panne mecanique declaree mais devis de carrosserie [ev-form-incident-type, ev-doc1-zone]"
-      ]
+      "status": "ok",
+      "duration_ms": 0.02,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "status": "ambiguous",
+        "issues": [
+          {
+            "code": "type_document_mismatch",
+            "severity": "minor",
+            "description": "panne mecanique declaree mais devis de carrosserie",
+            "evidence_ids": [
+              "ev-form-incident-type",
+              "ev-pdf-repair-estimate-zone"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "contract_reasoner",
+      "status": "ok",
+      "duration_ms": 0.37,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "hits": [
+          {
+            "tag": "collision",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 4.6311
+          },
+          {
+            "tag": "exclusion",
+            "clause_id": "C-02",
+            "rank": 1,
+            "score": 5.0251
+          },
+          {
+            "tag": "evidence",
+            "clause_id": "C-03",
+            "rank": 1,
+            "score": 4.6185
+          },
+          {
+            "tag": "fraud",
+            "clause_id": "C-04",
+            "rank": 1,
+            "score": 2.9147
+          },
+          {
+            "tag": "deductible",
+            "clause_id": "C-05",
+            "rank": 1,
+            "score": 5.5149
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-02",
+            "rank": 1,
+            "score": 7.2722
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-01",
+            "rank": 2,
+            "score": 0.469
+          }
+        ]
+      }
     },
     {
       "stage": "arbiter",
-      "duration_ms": 0.11,
-      "attempts": 1,
-      "rejected_citations": [],
-      "route": "automatic",
-      "decision": "not_covered"
+      "status": "ok",
+      "duration_ms": 0.07,
+      "input_refs": [
+        "evidence_store",
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "output_refs": [
+        "C-02",
+        "ev-form-incident-type",
+        "ev-policy-coverage"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "rule": "R2-exclusion",
+        "decision": "not_covered",
+        "route": "automatic"
+      }
+    },
+    {
+      "stage": "routing",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "route_before": "automatic",
+        "route": "automatic",
+        "state": "ok"
+      }
+    },
+    {
+      "stage": "letter_writer",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
     }
   ],
-  "total_ms": 1.47
+  "decision": {
+    "claim_id": "CLM-SYN-004",
+    "decision": "not_covered",
+    "route": "automatic",
+    "fraud_score": 0.0,
+    "fraud_risk": "low",
+    "fraud_signals": [],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-02",
+      "ev-form-incident-type",
+      "ev-policy-coverage"
+    ],
+    "confidence": 0.95,
+    "needs_human_review": false,
+    "explanation": "Le sinistre de type mechanical_failure est exclu de la garantie collision_damage ; la police couvre third_party_liability.",
+    "statements": [
+      {
+        "text": "Le sinistre de type mechanical_failure est exclu de la garantie collision_damage ; la police couvre third_party_liability.",
+        "citations": [
+          "ev-form-incident-type",
+          "ev-policy-coverage",
+          "C-02"
+        ]
+      }
+    ],
+    "errors": [],
+    "letter": "Objet : votre dossier CLM-SYN-004\n\nMadame, Monsieur,\n\nApres examen, nous ne pouvons pas prendre en charge ce sinistre au titre de votre contrat.\n\nMotif : Le sinistre de type mechanical_failure est exclu de la garantie collision_damage ; la police couvre third_party_liability.\n\nReferences : C-02, ev-form-incident-type, ev-policy-coverage\n\nVous pouvez contester cette decision aupres de notre service.\n\nCordialement,\nService sinistres (projet de lettre)",
+    "state": "ok",
+    "rule": "R2-exclusion",
+    "citation_report": {
+      "checks": [
+        {
+          "statement_index": 0,
+          "citation": "ev-form-incident-type",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "ev-policy-coverage",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "C-02",
+          "level_failed": null,
+          "message": ""
+        }
+      ],
+      "attempts": 1,
+      "rejected_attempts": 0
+    },
+    "review": null
+  },
+  "total_ms": 2.21
 }
