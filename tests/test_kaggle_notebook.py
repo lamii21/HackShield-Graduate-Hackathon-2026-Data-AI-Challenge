@@ -1,0 +1,94 @@
+"""The Kaggle training notebook: well-formed, stripped, and converting boxes like the repository module."""
+
+import ast
+import json
+import random
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+import pytest
+
+from vericlaim.vision import vehide
+
+NOTEBOOK = Path(__file__).resolve().parents[1] / "notebooks" / "vehide_train_kaggle.ipynb"
+
+
+@pytest.fixture(scope="module")
+def notebook() -> dict:
+    return json.loads(NOTEBOOK.read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def helpers(notebook) -> dict:
+    """Namespace after running only the notebook's pure conversion-helper cell."""
+    cell = next(
+        "".join(c["source"])
+        for c in notebook["cells"]
+        if c["cell_type"] == "code" and "def region_to_box" in "".join(c["source"])
+    )
+    ns: dict[str, Any] = {"dataclass": dataclass, "field": field, "random": random, "Any": Any}
+    exec(compile(cell, "notebook-helpers", "exec"), ns)
+    return ns
+
+
+def test_notebook_is_valid_and_stripped(notebook):
+    assert notebook["nbformat"] == 4
+    code = [c for c in notebook["cells"] if c["cell_type"] == "code"]
+    assert code
+    for cell in code:
+        assert cell["outputs"] == [] and cell["execution_count"] is None
+        ast.parse("".join(cell["source"]))
+
+
+def test_notebook_keeps_test_split_out_of_training(notebook):
+    text = "".join("".join(c["source"]) for c in notebook["cells"])
+    assert '"test": official["val"]' in text  # official val annotations = held-out test split
+    assert "time=TRAIN_HOURS" in text and "opset=ONNX_OPSET" in text
+    assert 'OUT_DIR = Path("/kaggle/working/vehide_outputs")' in text
+    assert 'WORK_DIR = Path("/tmp/vericlaim")' in text  # the converted dataset is not kept as output
+
+
+REGIONS = [
+    {"all_x": [10, 30, 30, 10], "all_y": [5, 5, 25, 25], "class": "tray_son"},
+    {"all_x": [1], "all_y": []},
+    {
+        "shape_attributes": {"name": "polygon", "all_points_x": [1, 9, 4], "all_points_y": [2, 3, 8]},
+        "region_attributes": {"class": "mop_lom"},
+    },
+    {
+        "shape_attributes": {"name": "rect", "x": 90, "y": 40, "width": 30, "height": 30},
+        "region_attributes": {"label": "rach"},
+    },
+    {"shape_attributes": {"name": "ellipse", "cx": 5, "cy": 5, "rx": 2, "ry": 3}, "region_attributes": {}},
+    {"shape_attributes": {"name": "point", "cx": 1, "cy": 1}, "region_attributes": {"class": "x"}},
+]
+
+
+@pytest.mark.parametrize("region", REGIONS)
+def test_region_conversion_matches_module(helpers, region):
+    mine, ref = helpers["region_to_box"](region), vehide.region_to_box(region)
+    assert (mine is None) == (ref is None)
+    if ref is not None:
+        assert (mine.label, mine.x0, mine.y0, mine.x1, mine.y1) == (ref.label, ref.x0, ref.y0, ref.x1, ref.y1)
+        assert helpers["to_yolo_line"](mine, 3, 100, 50) == vehide.to_yolo_line(ref, 3, 100, 50)
+
+
+def test_parse_and_split_match_module(helpers):
+    doc = {f"img{i}.jpg": {"name": f"img{i}.jpg", "regions": REGIONS[:2]} for i in range(40)}
+    mine, skipped = helpers["parse_via"](doc)
+    ref, ref_skipped = vehide.parse_via(doc)
+    assert skipped == ref_skipped == 40
+    assert [r.filename for r in mine] == [r.filename for r in ref]
+    train, val = helpers["split_train_val"](mine, 0.1, 42)
+    ref_train, ref_val = vehide.split_train_val(ref, 0.1, 42)
+    assert [r.filename for r in val] == [r.filename for r in ref_val] and len(val) == 4
+    assert [r.filename for r in train] == [r.filename for r in ref_train]
+
+
+def test_frame_vote(helpers):
+    box = helpers["Box"]
+    # Stored 1200x800 image, displayed 800x1200 after a 90-degree EXIF rotation.
+    assert helpers["frame_vote"]([box("d", 10, 900, 790, 1190)], 1200, 800) == "displayed"
+    assert helpers["frame_vote"]([box("d", 900, 10, 1190, 790)], 1200, 800) == "stored"
+    assert helpers["frame_vote"]([box("d", 10, 10, 50, 50)], 1200, 800) == "both"
