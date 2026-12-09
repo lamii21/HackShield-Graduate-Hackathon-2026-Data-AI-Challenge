@@ -1,0 +1,45 @@
+{
+  "split": "final",
+  "generator": "gen-v1",
+  "seed": 20261209,
+  "n": 300,
+  "scenarios": {
+    "ambiguous_no_visible_damage": 16,
+    "ambiguous_severity_mismatch": 19,
+    "covered_clean": 105,
+    "covered_weak_signals": 21,
+    "excluded_mechanical": 19,
+    "fraud_amount_inflated": 16,
+    "fraud_combined": 10,
+    "fraud_estimate_before_incident": 31,
+    "missing_estimate": 20,
+    "missing_photo": 14,
+    "outside_period": 13,
+    "uncovered_peril": 16
+  },
+  "perturbations": {
+    "blank_photos": 13,
+    "corrupt_estimate": 9,
+    "estimate_english": 9,
+    "estimate_ht_table_signed_date": 17,
+    "estimate_layout_variant": 11,
+    "estimate_letter_amount_in_words": 12,
+    "malformed_date": 15,
+    "missing_file_listed": 9,
+    "none": 182,
+    "photo_jpeg_noisy": 11,
+    "red_vehicle": 12
+  },
+  "routes": {
+    "automatic": 146,
+    "fraud_review": 51,
+    "human_review": 103
+  },
+  "fraud_patterns": 57,
+  "sha256": {
+    "claims.json": "417768766e65190b",
+    "labels.json": "5ae50d6bb287eff9",
+    "policies.json": "3a66e531cdf34431"
+  },
+  "frozen_commit": "7e84fc75ce1a45b4bbefb8463ea269081d5b4db6"
+}

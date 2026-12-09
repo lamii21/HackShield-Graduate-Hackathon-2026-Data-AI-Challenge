@@ -1,0 +1,342 @@
+{
+  "claim_id": "CLM-GEN-FINAL-0273",
+  "run_id": "d8e702a8ab69",
+  "started_at": "2026-12-09T21:48:24.979116Z",
+  "config": {
+    "version": "0.1.0",
+    "image_backend": "heuristic",
+    "retrieval": "bm25",
+    "explainer": "off",
+    "fraud_method": "noisy-or-v2",
+    "fraud_thresholds": {
+      "low_max": 0.3,
+      "high_min": 0.6
+    },
+    "amount_mismatch_ratio": 1.5,
+    "new_policy_days": 180,
+    "late_report_days": 30,
+    "min_key_evidence_confidence": 0.6,
+    "seed": 42
+  },
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "ok",
+      "duration_ms": 0.84,
+      "input_refs": [
+        "claims.json",
+        "files/CLM-GEN-FINAL-0273/photo-rear.svg",
+        "files/CLM-GEN-FINAL-0273/repair-estimate.pdf"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    },
+    {
+      "stage": "form_agent",
+      "status": "ok",
+      "duration_ms": 0.19,
+      "input_refs": [
+        "claims.json",
+        "policy:POL-GEN-FINAL-0273"
+      ],
+      "output_refs": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-form-declared-at",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "rules-v1",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "document_agent",
+      "status": "error",
+      "duration_ms": 2.27,
+      "input_refs": [
+        "files/CLM-GEN-FINAL-0273/repair-estimate.pdf"
+      ],
+      "output_refs": [
+        "ev-pdf-repair-estimate-date",
+        "ev-pdf-repair-estimate-zone"
+      ],
+      "retries": 0,
+      "errors": [
+        {
+          "stage": "document_agent",
+          "state": "extraction_failed",
+          "message": "Partial extraction, missing field(s): amount_eur",
+          "source_ref": "files/CLM-GEN-FINAL-0273/repair-estimate.pdf"
+        }
+      ],
+      "details": {
+        "backend": "rules-v2",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "image_agent",
+      "status": "ok",
+      "duration_ms": 35.75,
+      "input_refs": [
+        "files/CLM-GEN-FINAL-0273/photo-rear.svg",
+        "history:image-index"
+      ],
+      "output_refs": [
+        "ev-image-photo-rear"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "heuristic-colour-v1",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "evidence_store",
+      "status": "ok",
+      "duration_ms": 0.03,
+      "input_refs": [],
+      "output_refs": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-form-declared-at",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period",
+        "ev-pdf-repair-estimate-date",
+        "ev-pdf-repair-estimate-zone",
+        "ev-image-photo-rear"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    },
+    {
+      "stage": "fraud_aggregator",
+      "status": "ok",
+      "duration_ms": 0.14,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "score": 0.3,
+        "method": "noisy-or-v2",
+        "signals": [
+          {
+            "code": "incident_outside_policy_period",
+            "weight": 0.3,
+            "contribution": 0.3,
+            "material": false,
+            "reason": "L'incident se situe hors de la periode de validite de la police.",
+            "evidence_ids": [
+              "ev-policy-period"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "consistency_auditor",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "status": "consistent",
+        "issues": []
+      }
+    },
+    {
+      "stage": "contract_reasoner",
+      "status": "ok",
+      "duration_ms": 0.42,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "hits": [
+          {
+            "tag": "collision",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 4.6311
+          },
+          {
+            "tag": "exclusion",
+            "clause_id": "C-02",
+            "rank": 1,
+            "score": 5.0251
+          },
+          {
+            "tag": "evidence",
+            "clause_id": "C-03",
+            "rank": 1,
+            "score": 4.6185
+          },
+          {
+            "tag": "fraud",
+            "clause_id": "C-04",
+            "rank": 1,
+            "score": 2.9147
+          },
+          {
+            "tag": "deductible",
+            "clause_id": "C-05",
+            "rank": 1,
+            "score": 5.5149
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 0.938
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-02",
+            "rank": 2,
+            "score": 0.8389
+          }
+        ]
+      }
+    },
+    {
+      "stage": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.07,
+      "input_refs": [
+        "evidence_store",
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "output_refs": [
+        "C-01",
+        "ev-policy-period"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "rule": "R3-outside-period",
+        "decision": "not_covered",
+        "route": "automatic"
+      }
+    },
+    {
+      "stage": "routing",
+      "status": "warning",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "route_before": "automatic",
+        "route": "human_review",
+        "state": "extraction_failed"
+      }
+    },
+    {
+      "stage": "letter_writer",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    }
+  ],
+  "decision": {
+    "claim_id": "CLM-GEN-FINAL-0273",
+    "decision": "not_covered",
+    "route": "human_review",
+    "fraud_score": 0.3,
+    "fraud_risk": "medium",
+    "fraud_signals": [
+      "incident_outside_policy_period: L'incident se situe hors de la periode de validite de la police."
+    ],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-01",
+      "ev-policy-period"
+    ],
+    "confidence": 0.9,
+    "needs_human_review": true,
+    "explanation": "L'incident est hors de la periode de la police (2026-10-25 - 2027-10-24). Proposition a confirmer par un gestionnaire : extraction_failed (files/CLM-GEN-FINAL-0273/repair-estimate.pdf).",
+    "statements": [
+      {
+        "text": "L'incident est hors de la periode de la police (2026-10-25 - 2027-10-24).",
+        "citations": [
+          "ev-policy-period",
+          "C-01"
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "stage": "document_agent",
+        "state": "extraction_failed",
+        "message": "Partial extraction, missing field(s): amount_eur",
+        "source_ref": "files/CLM-GEN-FINAL-0273/repair-estimate.pdf"
+      }
+    ],
+    "letter": "Objet : votre dossier CLM-GEN-FINAL-0273\n\nMadame, Monsieur,\n\nApres examen, nous ne pouvons pas prendre en charge ce sinistre au titre de votre contrat.\n\nMotif : L'incident est hors de la periode de la police (2026-10-25 - 2027-10-24). Proposition a confirmer par un gestionnaire : extraction_failed (files/CLM-GEN-FINAL-0273/repair-estimate.pdf).\n\nReferences : C-01, ev-policy-period\n\nVous pouvez contester cette decision aupres de notre service.\n\nCordialement,\nService sinistres (projet de lettre)",
+    "state": "extraction_failed",
+    "rule": "R3-outside-period",
+    "citation_report": {
+      "checks": [
+        {
+          "statement_index": 0,
+          "citation": "ev-policy-period",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "C-01",
+          "level_failed": null,
+          "message": ""
+        }
+      ],
+      "attempts": 1,
+      "rejected_attempts": 0
+    },
+    "review": null
+  },
+  "total_ms": 38.66
+}

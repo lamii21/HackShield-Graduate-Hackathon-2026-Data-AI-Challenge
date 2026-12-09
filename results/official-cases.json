@@ -20,7 +20,7 @@
     "eligible_amount_eur": 1550.0,
     "state": "ok",
     "rule": "R7-covered",
-    "latency_ms": 181.66,
+    "latency_ms": 169.07,
     "invalid_citations": 0
   },
   {
@@ -43,7 +43,7 @@
     "eligible_amount_eur": null,
     "state": "needs_human_review",
     "rule": "R4-missing-evidence",
-    "latency_ms": 41.66,
+    "latency_ms": 34.97,
     "invalid_citations": 0
   },
   {
@@ -67,7 +67,7 @@
     "eligible_amount_eur": null,
     "state": "needs_human_review",
     "rule": "R5-fraud-review",
-    "latency_ms": 43.88,
+    "latency_ms": 36.68,
     "invalid_citations": 0
   },
   {
@@ -90,7 +90,7 @@
     "eligible_amount_eur": null,
     "state": "ok",
     "rule": "R2-exclusion",
-    "latency_ms": 2.6,
+    "latency_ms": 2.72,
     "invalid_citations": 0
   }
 ]

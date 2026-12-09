@@ -1,7 +1,7 @@
 {
   "claim_id": "CLM-GEN-TEST-0001",
-  "run_id": "55096af0f156",
-  "started_at": "2026-12-09T18:40:28.011528Z",
+  "run_id": "b24d9ca2e0f1",
+  "started_at": "2026-12-09T21:53:16.022140Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
@@ -22,7 +22,7 @@
     {
       "stage": "intake",
       "status": "error",
-      "duration_ms": 2.89,
+      "duration_ms": 0.94,
       "input_refs": [
         "claims.json"
       ],
@@ -78,5 +78,5 @@
     "citation_report": null,
     "review": null
   },
-  "total_ms": 3.2
+  "total_ms": 1.14
 }

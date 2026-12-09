@@ -1,0 +1,351 @@
+{
+  "claim_id": "CLM-GEN-FINAL-0101",
+  "run_id": "ba8256554b4d",
+  "started_at": "2026-12-09T21:48:24.132851Z",
+  "config": {
+    "version": "0.1.0",
+    "image_backend": "heuristic",
+    "retrieval": "bm25",
+    "explainer": "off",
+    "fraud_method": "noisy-or-v2",
+    "fraud_thresholds": {
+      "low_max": 0.3,
+      "high_min": 0.6
+    },
+    "amount_mismatch_ratio": 1.5,
+    "new_policy_days": 180,
+    "late_report_days": 30,
+    "min_key_evidence_confidence": 0.6,
+    "seed": 42
+  },
+  "stages": [
+    {
+      "stage": "intake",
+      "status": "ok",
+      "duration_ms": 0.55,
+      "input_refs": [
+        "claims.json",
+        "files/CLM-GEN-FINAL-0101/photo-rear.svg",
+        "files/CLM-GEN-FINAL-0101/repair-estimate.txt"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    },
+    {
+      "stage": "form_agent",
+      "status": "ok",
+      "duration_ms": 0.21,
+      "input_refs": [
+        "claims.json",
+        "policy:POL-GEN-FINAL-0101"
+      ],
+      "output_refs": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-form-declared-at",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "rules-v1",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "document_agent",
+      "status": "error",
+      "duration_ms": 0.91,
+      "input_refs": [
+        "files/CLM-GEN-FINAL-0101/repair-estimate.txt"
+      ],
+      "output_refs": [
+        "ev-pdf-repair-estimate-date"
+      ],
+      "retries": 0,
+      "errors": [
+        {
+          "stage": "document_agent",
+          "state": "extraction_failed",
+          "message": "Partial extraction, missing field(s): amount_eur",
+          "source_ref": "files/CLM-GEN-FINAL-0101/repair-estimate.txt"
+        }
+      ],
+      "details": {
+        "backend": "rules-v2",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "image_agent",
+      "status": "ok",
+      "duration_ms": 33.75,
+      "input_refs": [
+        "files/CLM-GEN-FINAL-0101/photo-rear.svg",
+        "history:image-index"
+      ],
+      "output_refs": [
+        "ev-image-photo-rear"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "backend": "heuristic-colour-v1",
+        "counters": {}
+      }
+    },
+    {
+      "stage": "evidence_store",
+      "status": "ok",
+      "duration_ms": 0.02,
+      "input_refs": [],
+      "output_refs": [
+        "ev-form-incident-date",
+        "ev-form-incident-type",
+        "ev-form-description",
+        "ev-form-declared-amount",
+        "ev-form-declared-at",
+        "ev-policy-coverage",
+        "ev-policy-deductible",
+        "ev-policy-period",
+        "ev-pdf-repair-estimate-date",
+        "ev-image-photo-rear"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    },
+    {
+      "stage": "fraud_aggregator",
+      "status": "ok",
+      "duration_ms": 0.08,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "score": 0.6,
+        "method": "noisy-or-v2",
+        "signals": [
+          {
+            "code": "estimate_before_incident",
+            "weight": 0.35,
+            "contribution": 0.6,
+            "material": true,
+            "reason": "Le devis (2026-08-01) est anterieur a l'incident declare (2026-09-30).",
+            "evidence_ids": [
+              "ev-pdf-repair-estimate-date",
+              "ev-form-incident-date"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "consistency_auditor",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "status": "inconsistent",
+        "issues": [
+          {
+            "code": "estimate_before_incident",
+            "severity": "material",
+            "description": "Le devis (2026-08-01) est anterieur a l'incident declare (2026-09-30).",
+            "evidence_ids": [
+              "ev-pdf-repair-estimate-date",
+              "ev-form-incident-date"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "contract_reasoner",
+      "status": "ok",
+      "duration_ms": 0.45,
+      "input_refs": [
+        "evidence_store"
+      ],
+      "output_refs": [
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "hits": [
+          {
+            "tag": "collision",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 4.6311
+          },
+          {
+            "tag": "exclusion",
+            "clause_id": "C-02",
+            "rank": 1,
+            "score": 5.0251
+          },
+          {
+            "tag": "evidence",
+            "clause_id": "C-03",
+            "rank": 1,
+            "score": 4.6185
+          },
+          {
+            "tag": "fraud",
+            "clause_id": "C-04",
+            "rank": 1,
+            "score": 2.9147
+          },
+          {
+            "tag": "deductible",
+            "clause_id": "C-05",
+            "rank": 1,
+            "score": 5.5149
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-01",
+            "rank": 1,
+            "score": 0.938
+          },
+          {
+            "tag": "free",
+            "clause_id": "C-02",
+            "rank": 2,
+            "score": 0.8389
+          }
+        ]
+      }
+    },
+    {
+      "stage": "arbiter",
+      "status": "ok",
+      "duration_ms": 0.08,
+      "input_refs": [
+        "evidence_store",
+        "clause:C-01",
+        "clause:C-02",
+        "clause:C-03",
+        "clause:C-04",
+        "clause:C-05"
+      ],
+      "output_refs": [
+        "C-03",
+        "ev-form-incident-type"
+      ],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "rule": "R4-missing-evidence",
+        "decision": "undetermined",
+        "route": "human_review"
+      }
+    },
+    {
+      "stage": "routing",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {
+        "route_before": "human_review",
+        "route": "human_review",
+        "state": "extraction_failed"
+      }
+    },
+    {
+      "stage": "letter_writer",
+      "status": "ok",
+      "duration_ms": 0.01,
+      "input_refs": [
+        "decision"
+      ],
+      "output_refs": [],
+      "retries": 0,
+      "errors": [],
+      "details": {}
+    }
+  ],
+  "decision": {
+    "claim_id": "CLM-GEN-FINAL-0101",
+    "decision": "undetermined",
+    "route": "human_review",
+    "fraud_score": 0.6,
+    "fraud_risk": "unknown",
+    "fraud_signals": [
+      "estimate_before_incident: Le devis (2026-08-01) est anterieur a l'incident declare (2026-09-30)."
+    ],
+    "eligible_amount_eur": null,
+    "citations": [
+      "C-03",
+      "ev-form-incident-type"
+    ],
+    "confidence": 0.6,
+    "needs_human_review": true,
+    "explanation": "Pieces manquantes ou inexploitables : devis de reparation exploitable. Une piece manquante ne prouve pas une fraude ; le dossier (collision) va en revue humaine.",
+    "statements": [
+      {
+        "text": "Pieces manquantes ou inexploitables : devis de reparation exploitable. Une piece manquante ne prouve pas une fraude ; le dossier (collision) va en revue humaine.",
+        "citations": [
+          "ev-form-incident-type",
+          "C-03"
+        ]
+      }
+    ],
+    "errors": [
+      {
+        "stage": "document_agent",
+        "state": "extraction_failed",
+        "message": "Partial extraction, missing field(s): amount_eur",
+        "source_ref": "files/CLM-GEN-FINAL-0101/repair-estimate.txt"
+      }
+    ],
+    "letter": "Objet : votre dossier CLM-GEN-FINAL-0101\n\nMadame, Monsieur,\n\nVotre dossier est en cours d'examen par un gestionnaire. Nous reviendrons vers vous rapidement ; merci de nous transmettre les pieces manquantes si besoin.\n\nCordialement,\nService sinistres (projet de lettre)",
+    "state": "extraction_failed",
+    "rule": "R4-missing-evidence",
+    "citation_report": {
+      "checks": [
+        {
+          "statement_index": 0,
+          "citation": "ev-form-incident-type",
+          "level_failed": null,
+          "message": ""
+        },
+        {
+          "statement_index": 0,
+          "citation": "C-03",
+          "level_failed": null,
+          "message": ""
+        }
+      ],
+      "attempts": 1,
+      "rejected_attempts": 0
+    },
+    "review": null
+  },
+  "total_ms": 36.08
+}

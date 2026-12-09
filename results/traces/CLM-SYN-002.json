@@ -1,7 +1,7 @@
 {
   "claim_id": "CLM-SYN-002",
-  "run_id": "768358ade1c0",
-  "started_at": "2026-12-09T18:36:50.188523Z",
+  "run_id": "8082eb5444d5",
+  "started_at": "2026-12-09T21:48:32.939162Z",
   "config": {
     "version": "0.1.0",
     "image_backend": "heuristic",
@@ -22,7 +22,7 @@
     {
       "stage": "intake",
       "status": "ok",
-      "duration_ms": 0.33,
+      "duration_ms": 0.37,
       "input_refs": [
         "claims.json",
         "../sample-claim/damage-front-bumper.svg"
@@ -35,7 +35,7 @@
     {
       "stage": "form_agent",
       "status": "ok",
-      "duration_ms": 0.32,
+      "duration_ms": 0.34,
       "input_refs": [
         "claims.json",
         "policy:POL-SYN-AUTO-002"
@@ -59,7 +59,7 @@
     {
       "stage": "document_agent",
       "status": "ok",
-      "duration_ms": 0.01,
+      "duration_ms": 0.02,
       "input_refs": [],
       "output_refs": [],
       "retries": 0,
@@ -72,7 +72,7 @@
     {
       "stage": "image_agent",
       "status": "ok",
-      "duration_ms": 39.52,
+      "duration_ms": 32.31,
       "input_refs": [
         "../sample-claim/damage-front-bumper.svg",
         "history:image-index"
@@ -90,7 +90,7 @@
     {
       "stage": "evidence_store",
       "status": "ok",
-      "duration_ms": 0.02,
+      "duration_ms": 0.03,
       "input_refs": [],
       "output_refs": [
         "ev-form-incident-date",
@@ -109,7 +109,7 @@
     {
       "stage": "fraud_aggregator",
       "status": "ok",
-      "duration_ms": 0.08,
+      "duration_ms": 0.12,
       "input_refs": [
         "evidence_store"
       ],
@@ -162,7 +162,7 @@
     {
       "stage": "contract_reasoner",
       "status": "ok",
-      "duration_ms": 0.39,
+      "duration_ms": 0.44,
       "input_refs": [
         "evidence_store"
       ],
@@ -225,7 +225,7 @@
     {
       "stage": "arbiter",
       "status": "ok",
-      "duration_ms": 0.07,
+      "duration_ms": 0.08,
       "input_refs": [
         "evidence_store",
         "clause:C-01",
@@ -325,5 +325,5 @@
     },
     "review": null
   },
-  "total_ms": 41.66
+  "total_ms": 34.97
 }
