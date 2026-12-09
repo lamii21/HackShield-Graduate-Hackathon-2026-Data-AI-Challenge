@@ -118,7 +118,6 @@
 
 **Bloquants** : aucun.
 
-
 ## Mer. 9 déc., 14:00 — fiche modèle (lamii21)
 
 **Fait** : `docs/MODEL_CARD.md` (détecteur de dommages et score de fraude : usage prévu et exclu, données, métriques, modes d'échec, équité, limites dont la vue déclarée de D-15). Écrite comme un gabarit (`docs/templates/`) rendu par `make docs` (aussi lancé par `make eval`) : chaque chiffre est lu dans `results/` ou `config.py`, une valeur absente fait échouer le rendu, sauf les valeurs VehiDE marquées « à compléter » jusqu'à l'import Kaggle. Le même moteur rendra les sections du rapport.
@@ -126,6 +125,33 @@
 **Ce qui a échoué et pourquoi** : en rédigeant la fiche, un écart est apparu : l'entraînement redresse les images selon leur balise EXIF, l'inférence ne le faisait pas. `load_rgb` applique maintenant l'orientation ; métriques du banc inchangées (images générées sans balise).
 
 **Prochaine étape** : analyse d'erreurs (`results/error_examples.md`).
+
+## Mer. 9 déc., 14:25 — raisonnement et produit (Saadblkk)
+
+**Fait** :
+- `tasks.py` : lanceur de tâches multiplateforme (`python tasks.py help`), utilisable sous Windows sans `make` ; le `Makefile` lui transmet ses cibles.
+- Recherche de clauses hybride BM25 + dense (fastembed bge-small) en option, BM25 par défaut, repli automatique (D-17). Sur 15 requêtes paraphrasées : hit@1 0,267 (BM25), 0,400 (hybride), 0,600 (dense seul).
+- `citations.py` (validateur à 3 niveaux, extrait de l'arbitre ; le niveau 3 rejette désormais une preuve sans valeur) et `router.py` (table règle → décision et routage, règle de sécurité). Métriques dev / test inchangées.
+- Démonstration : cas dégradés, portail de revue (la décision du gestionnaire est ajoutée à la trace), tableau de bord d'évaluation ; tests de fumée Streamlit sur chaque page.
+- `docs/ARCHITECTURE.md` (architecture réellement implémentée) et `python tasks.py report` → `report/report.pdf`, généré depuis `results/`.
+
+**Ce qui a échoué et pourquoi** : le premier test du portail utilisait `switch_page`, qui ne change pas de page quand les pages sont des fonctions : le test passait sans rien vérifier. Chaque page est maintenant testée directement.
+
+**Prochaine étape** : étiquetage à l'aveugle des cas L01 à L08, puis mes propres cas S01 et suivants ; règle de cohérence de zone une fois l'interface de l'agent image convenue.
+
+**Bloquants** : aucun.
+
+## Mer. 9 déc., 14:45 — intégration avec la cohérence de zone, documents de démo (Saadblkk)
+
+**Fait** :
+- Fusion de la branche d'équipe (cohérence de zone de lamii21) ; nos deux décisions portaient le numéro D-15 : la sienne le garde, les miennes deviennent D-17 (recherche de clauses) et D-18 (reformulation par LLM local), lamii21 ayant ensuite pris D-16 pour le gel du split test.
+- `zone_mismatch` ajouté aux contradictions mineures de l'auditeur de cohérence, comme proposé dans D-15.
+- Option C : reformulation des phrases par un LLM local (Ollama), bornée par le validateur de citations, désactivée par défaut (D-18).
+- `docs/DEMO.md` (script en 7 minutes), `docs/TEAM.md`, sections Démonstration et Équipe du README ; architecture et limites du rapport mises à jour pour la cohérence de zone.
+
+**Ce qui a échoué et pourquoi** : ajouter `zone_mismatch` à l'auditeur a fait chuter les variantes « déclaration ailleurs » de lamii21 de 152 à 130 routages attendus. Cause : la phrase de revue fraude de l'arbitre citait la preuve « zone du devis » sans en énoncer la valeur, donc le validateur (niveau 3) la rejetait et le dossier tombait en repli de revue humaine. La phrase énonce maintenant la valeur de chaque preuve citée qu'elle ne mentionnait pas ; toutes les métriques dev / test et la mesure de zone sont revenues identiques. Un test de non-régression couvre ce cas.
+
+**Prochaine étape** : étiquetage à l'aveugle L01 à L08, mes cas S01 et suivants, captures d'écran de la démo, mesure de l'option C si Ollama est installé.
 
 **Bloquants** : aucun.
 
@@ -150,3 +176,11 @@
 **Ce qui a échoué et pourquoi** : la relecture a corrigé des affirmations inexactes du brouillon (le routage en revue fraude vient aussi d'un risque élevé, règle R5 ; la cause d'un `extraction_failed`) et retiré une phrase qui aurait affirmé « valeurs recommandées identiques aux valeurs actuelles » sans la calculer.
 
 **Bloquants** : intégration des sections dans `make report` (Saadblkk).
+
+## Mer. 9 déc., 15:12 — intégration des sections du rapport (Saadblkk)
+
+**Fait** : fusion de `Saadblkk/reasoning-product` dans `BRANCH_TwinNeurons`. Bloquant de lamii21 levé : `python tasks.py report` intègre les sept sections rendues dans `report/sections/` (données, modèles, image, fraude, protocole, temps et coût, limites) à la place de mes versions de ces thèmes, et les complète côté raisonnement (modèles et limites du raisonnement, durée par étape) ; numérotation recalculée pour tout le document ; si une section manque, le rapport reprend la version intégrée. Cibles `errors` et `freeze` de lamii21 reprises dans `tasks.py` (`python tasks.py freeze --seed <n>`). Le portail de revue n'affiche que les dossiers de démonstration : les traces d'erreurs du split test (`results/traces/CLM-GEN-TEST-*`) restent hors de la démo. Décisions renumérotées : D-17 (recherche de clauses), D-18 (reformulation par LLM local).
+
+**Prochaine étape** : étiquetage à l'aveugle L01 à L08, mes cas S01 et suivants, captures d'écran de la démo.
+
+**Bloquants** : aucun.

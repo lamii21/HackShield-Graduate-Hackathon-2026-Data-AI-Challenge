@@ -18,7 +18,7 @@ from typing import Any
 
 from pydantic import ValidationError
 
-from . import __version__, arbiter, config, consistency, contract, fraud, letter
+from . import __version__, arbiter, config, consistency, contract, explain, fraud, letter, router
 from .agents import document_agent, form_agent, image_agent
 from .contract import ClauseRetriever, default_retriever
 from .intake import IntakeError, normalise, validate
@@ -30,7 +30,6 @@ from .schemas import (
     EvidenceStore,
     PipelineError,
     StageTrace,
-    dominant_state,
 )
 
 SPECIALISTS = {
@@ -44,12 +43,18 @@ def _ms(t0: float) -> float:
     return round((time.perf_counter() - t0) * 1000, 2)
 
 
-def run_config() -> dict[str, Any]:
-    """Settings that influence a decision, stored in every trace for replay."""
+def run_config(retrieval: str = "bm25", explainer: str = "off") -> dict[str, Any]:
+    """Settings that influence a decision, stored in every trace for replay.
+
+    Args:
+        retrieval: Mode of the clause retriever used for this run (``ClauseRetriever.mode``).
+        explainer: LLM that rephrases the decision sentences, or ``off``.
+    """
     return {
         "version": __version__,
         "image_backend": config.IMAGE_BACKEND,
-        "retrieval": "bm25",
+        "retrieval": retrieval,
+        "explainer": explainer,
         "fraud_method": fraud.METHOD,
         "fraud_thresholds": {"low_max": config.FRAUD_LOW_MAX, "high_min": config.FRAUD_HIGH_MIN},
         "amount_mismatch_ratio": config.AMOUNT_MISMATCH_RATIO,
@@ -80,10 +85,11 @@ def _run_agent(name: str, fn, claim) -> AgentResult:
 
 
 def _failed_decision(claim_id: str, rule: str, errors: list[PipelineError]) -> Decision:
+    decision, route = router.outcome(rule)
     return Decision(
         claim_id=claim_id,
-        decision="undetermined",
-        route="human_review",
+        decision=decision,
+        route=route,
         fraud_score=0.0,
         fraud_risk="unknown",
         confidence=0.0,
@@ -92,33 +98,6 @@ def _failed_decision(claim_id: str, rule: str, errors: list[PipelineError]) -> D
         + " ".join(e.message for e in errors),
         rule=rule,
     )
-
-
-def _finalize(decision: Decision, upstream: list[PipelineError]) -> tuple[Decision, bool]:
-    """Merge upstream errors, apply the safety rule and set the named state.
-
-    Safety rule: never decide automatically when a stage reported a failure; the
-    decision is kept as a proposal for a human. Any non-automatic route without a
-    more severe error gets the ``needs_human_review`` state.
-
-    Returns:
-        The decision and whether the safety rule downgraded its route.
-    """
-    decision.errors = upstream + decision.errors
-    downgraded = decision.route == "automatic" and bool(upstream)
-    if downgraded:
-        decision.route = "human_review"
-        decision.needs_human_review = True
-        decision.explanation += (
-            " Proposition a confirmer par un gestionnaire : "
-            + "; ".join(f"{e.state.value} ({e.source_ref or e.stage})" for e in upstream)
-            + "."
-        )
-    state = dominant_state(decision.errors)
-    if state == "ok" and decision.route != "automatic":
-        state = ErrorState.NEEDS_HUMAN_REVIEW
-    decision.state = state
-    return decision, downgraded
 
 
 def _finish(
@@ -134,23 +113,34 @@ def _finish(
     return {"decision": decision, "evidence_store": store, "trace": trace}
 
 
-def process(raw: dict[str, Any], retriever: ClauseRetriever | None = None) -> dict[str, Any]:
+_DEFAULT = object()
+
+
+def process(
+    raw: dict[str, Any],
+    retriever: ClauseRetriever | None = None,
+    explainer: explain.LLMClient | None | object = _DEFAULT,
+) -> dict[str, Any]:
     """Process one raw claim record.
 
     Args:
         raw: Claim record in either supported format (see ``intake``).
         retriever: Clause retriever; the default contract when None.
+        explainer: LLM client that rephrases the arbiter's sentences (``explain.py``); by
+            default the one set by ``VERICLAIM_EXPLAIN_LLM`` (off: template sentences only).
 
     Returns:
         ``{"decision": Decision, "evidence_store": EvidenceStore | None, "trace": ClaimTrace}``.
     """
     retriever = retriever or default_retriever()
+    if explainer is _DEFAULT:
+        explainer = explain.default_client()
     t_start = time.perf_counter()
     trace = ClaimTrace(
         claim_id=str(raw.get("claim_id") or "unknown"),
         run_id=uuid.uuid4().hex[:12],
         started_at=datetime.now(timezone.utc),
-        config=run_config(),
+        config=run_config(retriever.mode, explainer.name if explainer is not None else "off"),
     )
 
     # 1. Intake + validation.
@@ -167,7 +157,7 @@ def process(raw: dict[str, Any], retriever: ClauseRetriever | None = None) -> di
                 errors=[exc.error],
             )
         )
-        decision, _ = _finalize(
+        decision, _ = router.finalize(
             _failed_decision(trace.claim_id, "R0-invalid-input", [exc.error]), [exc.error]
         )
         return _finish(trace, decision, None, t_start)
@@ -214,7 +204,7 @@ def process(raw: dict[str, Any], retriever: ClauseRetriever | None = None) -> di
         trace.stages.append(
             StageTrace(stage="evidence_store", status="error", duration_ms=_ms(t0), errors=[err])
         )
-        decision, _ = _finalize(
+        decision, _ = router.finalize(
             _failed_decision(claim.claim_id, "R0-evidence-store-rejected", [err]), errors + [err]
         )
         return _finish(trace, decision, None, t_start)
@@ -295,21 +285,30 @@ def process(raw: dict[str, Any], retriever: ClauseRetriever | None = None) -> di
         )
     )
 
+    # 6b. Optional LLM rephrasing, bounded by the citation validator (never changes the decision).
+    if explainer is not None and not fell_back:
+        decision, stats = explain.rewrite(decision, store, retriever.ids(), explainer)
+        trace.stages.append(
+            StageTrace(
+                stage="explainer",
+                status="ok" if stats.fallbacks == 0 else "warning",
+                duration_ms=stats.duration_ms,
+                input_refs=["decision", "evidence_store"],
+                retries=stats.regenerations,
+                details=stats.as_dict(),
+            )
+        )
+
     # 7. Routing safety rule and named state.
     t0 = time.perf_counter()
-    route_before = decision.route
-    decision, downgraded = _finalize(decision, errors)
+    decision, routing = router.finalize(decision, errors)
     trace.stages.append(
         StageTrace(
             stage="routing",
-            status="warning" if downgraded else "ok",
+            status="warning" if routing.downgraded else "ok",
             duration_ms=_ms(t0),
             input_refs=["decision"],
-            details={
-                "route_before": route_before,
-                "route": decision.route,
-                "state": getattr(decision.state, "value", decision.state),
-            },
+            details={"route_before": routing.route_before, "route": routing.route, "state": routing.state},
         )
     )
     return _finish(trace, decision, store, t_start)

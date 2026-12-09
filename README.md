@@ -8,13 +8,14 @@ Le système reçoit un dossier, analyse trois modalités (formulaire, devis, pho
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows : .venv\Scripts\activate
 pip install -r requirements.txt
-make run      # ou : PYTHONPATH=src python -m vericlaim --all
-make test     # ou : python -m pytest -q
-make eval     # ou : PYTHONPATH=src python -m vericlaim.eval.evaluate
-make demo     # ou : streamlit run app/streamlit_app.py
+python tasks.py run      # ou : make run   (4 cas officiels -> results/)
+python tasks.py test     # ou : make test
+python tasks.py eval     # ou : make eval  (banc dev/test -> results/metrics.json)
+python tasks.py demo     # ou : make demo  (interface Streamlit)
+python tasks.py report   # ou : make report (report/report.pdf depuis results/)
 ```
 
-Sous Windows sans `make` : `set PYTHONPATH=src` (cmd) ou `$env:PYTHONPATH="src"` (PowerShell), puis les commandes `python -m ...` ci-dessus.
+`tasks.py` fonctionne à l'identique sous Windows, macOS et Linux, sans `make` ni variable `PYTHONPATH` à régler : il ajoute `src/` lui-même. Pour lancer directement un module `python -m vericlaim...`, définir d'abord `PYTHONPATH=src` (`$env:PYTHONPATH="src"` sous PowerShell, `set PYTHONPATH=src` sous cmd). Le `Makefile` ne fait que lui transmettre ses cibles. `python tasks.py help` liste toutes les tâches (`setup`, `run`, `sample`, `generate`, `eval`, `tune`, `plots`, `quality`, `docs`, `test`, `lint`, `format`, `demo`, `report`, `all`).
 
 Aucun téléchargement n'est nécessaire pour la démo : l'agent image utilise un détecteur de base. Le modèle entraîné sur VehiDE s'active avec `VERICLAIM_IMAGE_BACKEND=onnx` (fichier `models/vehide-yolo.onnx`, exécuté avec onnxruntime, sans torch).
 
@@ -65,15 +66,25 @@ Erreurs du split test par étape (première étape fautive) : agent document 11,
 
 Prudence sur ces chiffres : le split test a été examiné pendant la construction du banc. L'agent document a été amélioré à partir de conventions générales de devis, vérifié sur dev et sur des tests unitaires, sans ouvrir les dossiers test en échec ; les chiffres finaux viendront d'un nouveau split test tiré au gel du code, avec de nouveaux types de perturbations ([D-10](docs/DECISIONS.md), [D-14](docs/DECISIONS.md)).
 
-Qualité des données (champs manquants, doublons, équilibre des routages, fuites entre dev et test, VehiDE) : [results/data_quality.md](results/data_quality.md), regénéré par `make eval` ou `make quality`.
+Qualité des données (champs manquants, doublons, équilibre des routages, fuites entre dev et test, VehiDE) : [results/data_quality.md](results/data_quality.md), regénéré par `make eval` ou `make quality` (`python tasks.py eval` ou `python tasks.py quality`).
 
-Fiche modèle (détecteur de dommages et score de fraude) : [docs/MODEL_CARD.md](docs/MODEL_CARD.md), rendue depuis `results/` par `make docs` ; aucun chiffre saisi à la main.
+Fiche modèle (détecteur de dommages et score de fraude) : [docs/MODEL_CARD.md](docs/MODEL_CARD.md), rendue depuis `results/` par `make docs` (ou `python tasks.py docs`) ; aucun chiffre saisi à la main.
 
 Exemples d'erreurs du split test, chacun avec sa trace : [results/error_examples.md](results/error_examples.md), regénéré par `make eval` ou `make errors` (description seulement : aucune règle n'est modifiée à partir de ce fichier).
 
 Sections du rapport (données, modèles, image, fraude, protocole, temps et coût, limites) : [report/sections/](report/sections/), rendues depuis `results/` par `make docs`.
 
 Des dossiers écrits à la main par l'équipe et étiquetés à l'aveugle complètent le banc (`data/hand-labelled/`, protocole avec pré-enregistrement des labels : [D-11](docs/DECISIONS.md)).
+
+## Démonstration
+
+`python tasks.py demo`, puis http://localhost:8501. Trois pages :
+
+- **Dossier** : choix d'un des 4 cas officiels ou du dossier exemple, et d'un **cas dégradé** (devis retiré ou corrompu, pièce absente, dossier mal formé...). Affiche la décision, le routage, le score de risque, le montant éligible, chaque phrase de l'arbitre avec ses citations dépliables, les étapes du pipeline, l'EvidenceStore, les clauses retrouvées, les signaux de fraude, le projet de lettre et la trace JSON à télécharger. Avertissement visible si la confiance est faible.
+- **Portail de revue** : file des dossiers en revue humaine ou fraude ; la décision du gestionnaire (confirmer, modifier avec commentaire obligatoire, demander des pièces) est ajoutée à la trace.
+- **Évaluation** : métriques dev / test, fraude (faux positifs et négatifs), routage, erreurs par étape, recherche de clauses, figures. Lues dans `results/`, rien n'est recalculé.
+
+Script de démonstration en 7 minutes, avec les questions probables : [docs/DEMO.md](docs/DEMO.md).
 
 ## Architecture
 
@@ -86,11 +97,15 @@ Dossier ─► Intake + validation (Pydantic) ─► Orchestrateur déterministe
                          Agrégateur fraude          Auditeur de cohérence
                                    └───────────┬───────────┘
                      Arbitre aveugle (EvidenceStore + clauses uniquement)
-                                   │  ◄── Recherche de clauses (BM25, par section)
+                                   │  ◄── Recherche de clauses (BM25 ; hybride BM25 + dense en option)
                         Validateur de citations (3 niveaux) ─► rejet + nouvelle tentative + repli
                                    │
-                     Décision / routage ─► Projet de lettre ─► Trace JSON
+                     Router (table de routage + règle de sécurité) ─► Projet de lettre ─► Trace JSON
+                                   │
+                     Portail de revue : décision du gestionnaire ajoutée à la trace
 ```
+
+Diagramme détaillé, états d'erreur et parties déterministes / probabilistes : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 | Module | Rôle |
 |---|---|
@@ -99,14 +114,18 @@ Dossier ─► Intake + validation (Pydantic) ─► Orchestrateur déterministe
 | `src/vericlaim/agents/` | Agents formulaire, document (.txt/.pdf), image (base colorimétrique ou modèle VehiDE en ONNX) |
 | `src/vericlaim/vision/` | VehiDE : conversion VIA → YOLO (`vehide.py`), entraînement local optionnel (`train_yolo.py`), inférence ONNX en numpy, letterbox et NMS comme ultralytics (`onnx_yolo.py`) |
 | `notebooks/vehide_train_kaggle.ipynb` | Entraînement et évaluation du détecteur VehiDE sur GPU Kaggle, export ONNX |
-| `src/vericlaim/contract.py` | Découpage du contrat par clause, requêtes par thème de décision (BM25) exécutées avant l'arbitre |
+| `src/vericlaim/contract.py` | Découpage du contrat par clause, requêtes par thème de décision exécutées avant l'arbitre ; BM25 par défaut, hybride BM25 + dense en option, mesure hit@1 / MRR (`results/retrieval.json`, [D-17](docs/DECISIONS.md)) |
 | `src/vericlaim/fraud.py` | Signaux de fraude explicables, score noisy-OR borné dans [0, 1] |
 | `src/vericlaim/history.py` | Historique des dossiers : empreintes des photos des dossiers antérieurs (signal « photo déjà fournie ») |
 | `src/vericlaim/consistency.py` | Contradictions entre modalités : consistent / ambiguous / inconsistent |
-| `src/vericlaim/arbiter.py` | Arbitre aveugle `decide(store, clauses)`, règles de priorité R1 à R7, validateur de citations à 3 niveaux |
+| `src/vericlaim/arbiter.py` | Arbitre aveugle `decide(store, clauses)`, règles de priorité R1 à R7, rejet puis nouvelle tentative puis repli |
+| `src/vericlaim/citations.py` | Validateur de citations à 3 niveaux (existence, clause, support), indicateurs agrégés |
+| `src/vericlaim/router.py` | Table de routage (règle → décision, routage), règle de sécurité, état nommé |
+| `src/vericlaim/review.py` | Humain dans la boucle : file de revue, décision du gestionnaire enregistrée dans la trace |
 | `src/vericlaim/pipeline.py` | Orchestrateur, parallélisme des agents, état nommé de chaque décision, trace typée par dossier |
 | `src/vericlaim/eval/` | Générateur de dossiers avec graine (`generator.py`), banc dev / test et erreurs par étape (`bench.py`), réglage sur dev (`tune.py`), figures (`plots.py`) |
-| `app/streamlit_app.py` | Démonstration |
+| `app/` | Démonstration Streamlit : vue dossier (avec cas dégradés), portail de revue, tableau de bord d'évaluation |
+| `tasks.py` | Lanceur de tâches multiplateforme (`python tasks.py help`) ; le `Makefile` lui transmet ses cibles |
 
 États d'erreur gérés : `invalid_input`, `low_quality`, `extraction_failed`, `citation_invalid`, `needs_human_review`. Le pipeline va toujours jusqu'au bout et produit une trace (`results/traces/`).
 
@@ -118,11 +137,11 @@ Choix techniques : [docs/DECISIONS.md](docs/DECISIONS.md) · Journal : [docs/JOU
 - Labels des cas générés dérivés des règles du contrat et splits rendus avec nos propres gabarits : le banc mesure la logique de décision et la robustesse, pas la perception réelle. À compléter par des cas étiquetés à la main.
 - Cohérence de zone ([D-15](docs/DECISIONS.md)) : la vue d'une photo (avant, arrière, côté) n'est connue que si le dossier la déclare, dans le champ optionnel `view` d'une pièce jointe image (`{"type": "image", "path": ..., "view": "rear"}`), comme le ferait une application de déclaration qui guide la prise de vue. Elle n'est jamais déduite des pixels ni du nom du fichier. Sans vue déclarée, seule la zone du devis est comparée à la déclaration. Sur de vraies photos sans vue déclarée, il faudrait un modèle de segmentation des pièces du véhicule (le modèle VehiDE détecte des types de dommages, pas des pièces).
 - Agent document : règles guidées par les libellés (français et anglais, montants européens et anglo-saxons, dates numériques et en toutes lettres) ; un libellé inconnu fait échouer l'extraction, et le dossier part en revue humaine.
-- Pas de LLM dans la boucle de décision (choix délibéré de traçabilité) ; extraction LLM locale optionnelle prévue avec validation de schéma.
+- Pas de LLM dans la boucle de décision (choix délibéré de traçabilité). Un LLM local peut, en option, reformuler les phrases de la décision : chaque reformulation repasse le validateur de citations, sinon la phrase du gabarit est conservée ([D-18](docs/DECISIONS.md)). Pas encore mesuré avec un vrai modèle.
 
 ## Équipe
 
-**TwinNeurons** — voir le rapport PDF pour la composition de l'équipe.
+**TwinNeurons** : **lamii21** (perception et risque : intake, agents formulaire, document et image, modèle VehiDE, signaux de fraude, banc d'évaluation) et **Saadblkk** (raisonnement et produit : recherche de clauses, cohérence, arbitre aveugle, validateur de citations, routage, lettres, démonstration, portail de revue, rapport). Répartition détaillée et façon de travailler : [docs/TEAM.md](docs/TEAM.md).
 
 ---
 

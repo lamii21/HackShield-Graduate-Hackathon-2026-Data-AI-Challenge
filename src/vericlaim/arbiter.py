@@ -8,7 +8,8 @@ and ``test_blind_arbiter_decides_without_raw_files`` in ``tests/test_traceabilit
 runs it with every raw file made unreadable.
 
 Decision precedence (documented in docs/DECISIONS.md). The rule that fired is written
-in ``Decision.rule``:
+in ``Decision.rule``; the (decision, route) pair of each rule comes from
+``router.ROUTING_TABLE``. Citations are checked by ``citations.check_citations``:
 
 - R1-no-policy: no policy evidence -> undetermined / human_review (C-03)
 - R2-exclusion: excluded peril -> not_covered / automatic (C-02)
@@ -25,23 +26,23 @@ in ``Decision.rule``:
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any
 
 from pydantic import ValidationError
 
-from . import config
+from . import config, router
+from .citations import check_citations, support_values, to_errors, validate_citations
 from .fraud import SEVERITY_ORDER, risk_level
 from .schemas import (
-    CitationCheck,
     CitationReport,
     Decision,
     ErrorState,
-    Evidence,
     EvidenceStore,
     PipelineError,
     RetrievedClause,
     Statement,
 )
+
+__all__ = ["arbitrate", "check_citations", "clause_for", "decide", "support_values", "validate_citations"]
 
 Generator = Callable[[EvidenceStore, list[RetrievedClause]], Decision]
 
@@ -56,6 +57,25 @@ def clause_for(clauses: list[RetrievedClause], tag: str) -> str:
     if not tagged:
         raise LookupError(f"No clause retrieved for topic '{tag}'")
     return tagged[0].clause.clause_id
+
+
+def _state_evidence(text: str, store: EvidenceStore, evidence_ids: list[str]) -> str:
+    """Append what each cited evidence says when the sentence does not already state it.
+
+    A conflict description is written by the fraud aggregator in its own words (e.g. "zone
+    rear") while the evidence holds the raw value ("Pare-chocs arriere"). Citing the evidence
+    then requires stating its value, otherwise the citation validator (level 3) rightly
+    rejects the sentence. Prefers a short value (at most 60 characters) when there is one.
+    """
+    stated = []
+    for eid in evidence_ids:
+        ev = store.get(eid)
+        values = support_values(ev) if ev else []
+        if not values or any(v in text for v in values):
+            continue
+        short = [v for v in values if len(v) <= 60]
+        stated.append(f"{eid} : {(short or values)[0]}")
+    return text if not stated else f"{text} Pieces citees : {' ; '.join(stated)}."
 
 
 def decide(store: EvidenceStore, clauses: list[RetrievedClause]) -> Decision:
@@ -80,7 +100,8 @@ def decide(store: EvidenceStore, clauses: list[RetrievedClause]) -> Decision:
     images = store.find("damage", "image")
     incident_type = itype.attributes["incident_type"] if itype else "unknown"
 
-    def make(rule: str, decision: str, route: str, conf: float, eligible=None, fraud_risk=risk) -> Decision:
+    def make(rule: str, conf: float, eligible: float | None = None, fraud_risk: str = risk) -> Decision:
+        decision, route = router.outcome(rule)
         cites = sorted({c for s in st for c in s.citations})
         return Decision(
             claim_id=store.claim_id,
@@ -107,7 +128,7 @@ def decide(store: EvidenceStore, clauses: list[RetrievedClause]) -> Decision:
                 citations=[clause_for(clauses, "evidence")] + ([itype.evidence_id] if itype else []),
             )
         )
-        return make("R1-no-policy", "undetermined", "human_review", 0.5, fraud_risk="unknown")
+        return make("R1-no-policy", 0.5, fraud_risk="unknown")
 
     coverage = cov.attributes.get("coverage", [])
     # R2. Exclusion / uncovered peril.
@@ -131,7 +152,7 @@ def decide(store: EvidenceStore, clauses: list[RetrievedClause]) -> Decision:
             )
         )
         rule = "R2-exclusion" if excluded else "R2-uncovered-peril"
-        return make(rule, "not_covered", "automatic", 0.95)
+        return make(rule, 0.95)
 
     # R3. Outside policy period.
     if period and not period.attributes.get("incident_in_period"):
@@ -142,7 +163,7 @@ def decide(store: EvidenceStore, clauses: list[RetrievedClause]) -> Decision:
                 citations=[period.evidence_id, clause_for(clauses, "collision")],
             )
         )
-        return make("R3-outside-period", "not_covered", "automatic", 0.9)
+        return make("R3-outside-period", 0.9)
 
     # R4. Missing required evidence (repair estimate or usable damage photo).
     missing = []
@@ -158,23 +179,26 @@ def decide(store: EvidenceStore, clauses: list[RetrievedClause]) -> Decision:
                 citations=[itype.evidence_id, clause_for(clauses, "evidence")],
             )
         )
-        return make("R4-missing-evidence", "undetermined", "human_review", 0.6, fraud_risk="unknown")
+        return make("R4-missing-evidence", 0.6, fraud_risk="unknown")
 
     # R5. Material contradictions / high risk -> fraud review (never an accusation).
     issues = store.consistency.details
     if store.consistency.status == "inconsistent" or risk == "high":
         signal_ids = sorted({i for issue in issues for i in issue.evidence_ids})
+        text = (
+            f"Sinistre {incident_type} avec contradictions materielles entre les pieces "
+            f"(score de risque {score:g}) : "
+            + " ; ".join(f"{i.code}: {i.description.rstrip('.')}" for i in issues)
+            + ". Un signal n'est pas une preuve de fraude : revue fraude requise."
+        )
         st.append(
             Statement(
-                text=f"Sinistre {incident_type} avec contradictions materielles entre les pieces "
-                f"(score de risque {score:g}) : "
-                + " ; ".join(f"{i.code}: {i.description.rstrip('.')}" for i in issues)
-                + ". Un signal n'est pas une preuve de fraude : revue fraude requise.",
+                text=_state_evidence(text, store, signal_ids),
                 citations=[itype.evidence_id, clause_for(clauses, "collision"), clause_for(clauses, "fraud")]
                 + signal_ids,
             )
         )
-        return make("R5-fraud-review", "undetermined", "fraud_review", 0.8)
+        return make("R5-fraud-review", 0.8)
 
     # R6. Ambiguity, medium risk or low confidence -> human review.
     key = [itype, cov, amount, *images]
@@ -191,7 +215,7 @@ def decide(store: EvidenceStore, clauses: list[RetrievedClause]) -> Decision:
                 citations=[itype.evidence_id, clause_for(clauses, "fraud")] + [e.evidence_id for e in low],
             )
         )
-        return make("R6-human-review", "undetermined", "human_review", 0.6)
+        return make("R6-human-review", 0.6)
 
     # R7. Covered.
     est = amount.attributes["amount_eur"]
@@ -223,83 +247,7 @@ def decide(store: EvidenceStore, clauses: list[RetrievedClause]) -> Decision:
         )
     )
     conf = min(e.confidence for e in key)
-    return make("R7-covered", "covered", "automatic", conf, eligible=eligible)
-
-
-# --------------------------------------------------------------------------- #
-# Citation validator (3 levels)
-# --------------------------------------------------------------------------- #
-def _scalars(value: Any) -> list[str]:
-    if isinstance(value, bool) or value is None:
-        return []
-    if isinstance(value, float):
-        return [f"{value:g}"]
-    if isinstance(value, (int, str)):
-        return [str(value)]
-    if isinstance(value, list):
-        return [s for v in value for s in _scalars(v)]
-    return []
-
-
-def support_values(evidence: Evidence) -> list[str]:
-    """Attribute values that can support a statement (the ``field`` tag is not a value)."""
-    return [v for key, attr in evidence.attributes.items() if key != "field" for v in _scalars(attr)]
-
-
-def check_citations(decision: Decision, store: EvidenceStore, clause_ids: set[str]) -> list[CitationCheck]:
-    """Check every citation of every statement.
-
-    Level 1: the evidence id exists in the EvidenceStore. Level 2: the clause exists in
-    the contract. Level 3: the evidence supports the statement (one of its attribute
-    values appears in the statement text).
-    """
-    checks: list[CitationCheck] = []
-    for i, s in enumerate(decision.statements):
-        for c in s.citations:
-            if c.startswith("ev-"):
-                ev = store.get(c)
-                if ev is None:
-                    checks.append(
-                        CitationCheck(
-                            statement_index=i,
-                            citation=c,
-                            level_failed=1,
-                            message=f"L1: evidence '{c}' not in EvidenceStore.",
-                        )
-                    )
-                    continue
-                values = support_values(ev)
-                if values and not any(v in s.text for v in values):
-                    checks.append(
-                        CitationCheck(
-                            statement_index=i,
-                            citation=c,
-                            level_failed=3,
-                            message=f"L3: '{c}' does not support: {s.text[:80]}",
-                        )
-                    )
-                    continue
-            elif c not in clause_ids:
-                checks.append(
-                    CitationCheck(
-                        statement_index=i,
-                        citation=c,
-                        level_failed=2,
-                        message=f"L2: clause '{c}' not in contract.",
-                    )
-                )
-                continue
-            checks.append(CitationCheck(statement_index=i, citation=c))
-    return checks
-
-
-def validate_citations(decision: Decision, store: EvidenceStore, clause_ids: set[str]) -> list[PipelineError]:
-    """Failed citation checks as ``citation_invalid`` pipeline errors (empty when all pass)."""
-    return [
-        PipelineError(stage="citation_validator", state=ErrorState.CITATION_INVALID, message=c.message)
-        for c in check_citations(decision, store, clause_ids)
-        if c.level_failed is not None
-    ]
+    return make("R7-covered", conf, eligible=eligible)
 
 
 def arbitrate(
@@ -337,14 +285,12 @@ def arbitrate(
         if not failed:
             d.citation_report = CitationReport(checks=checks, attempts=attempt, rejected_attempts=attempt - 1)
             return d, rejected, attempt
-        rejected += [
-            PipelineError(stage="citation_validator", state=ErrorState.CITATION_INVALID, message=c.message)
-            for c in failed
-        ]
+        rejected += to_errors(failed)
+    decision, route = router.outcome("R0-citation-fallback")
     fallback = Decision(
         claim_id=store.claim_id,
-        decision="undetermined",
-        route="human_review",
+        decision=decision,
+        route=route,
         fraud_score=store.fraud.score,
         fraud_risk="unknown",
         fraud_signals=store.fraud.signals,

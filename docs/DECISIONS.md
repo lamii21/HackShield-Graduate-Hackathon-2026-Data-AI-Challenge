@@ -136,7 +136,6 @@ Ordre de priorité : police absente → exclusion / garantie absente (C-02) → 
 - **Preuve** : `tests/test_zone_consistency.py`.
 - **Auteur** : lamii21.
 
-
 ## D-16 · Split test final tiré au gel du code
 - **Contexte** : le split test actuel a été examiné pendant la construction du banc (D-10, D-14, analyse d'erreurs) ; ses chiffres sont optimistes. Une mesure honnête demande un split jamais vu, évalué sur du code qui ne bouge plus.
 - **Décision** : `make freeze SEED=<nouvelle graine>` (`src/vericlaim/eval/freeze.py`) tire une seule fois un split `final` de 300 dossiers, évalue le code gelé et écrit `results/metrics-final.json`, `results/eval/final-*.json` et `results/error_examples-final.md`. La commande refuse de s'exécuter :
@@ -148,3 +147,20 @@ Ordre de priorité : police absente → exclusion / garantie absente (C-02) → 
 - **Après le tirage** : aucune règle, aucun seuil ni aucun code ne change ; le résultat est rapporté tel quel, à côté des chiffres du test actuel. Les sections du rapport lisent `metrics-final.json` (valeurs marquées « à compléter après le gel du code » d'ici là).
 - **Vérification** : l'ajout des emplacements ne modifie pas les splits dev et test (empreintes SHA-256 des manifestes identiques).
 - **Auteur** : lamii21 (commande) ; Saadblkk (les deux perturbations).
+
+## D-17 · Recherche de clauses hybride (BM25 + dense), BM25 par défaut
+- **Contexte** : le raisonneur de contrat n'utilisait que BM25. Les requêtes par thème (`QUERIES`) reprennent le vocabulaire du contrat et trouvent toujours la bonne clause, mais une formulation libre (« la boîte de vitesses a lâché sans choc ») ne partage presque aucun mot avec la clause C-02.
+- **Options** : (a) BM25 seul ; (b) dense seul (bge-small via fastembed, ONNX, sans torch) ; (c) fusion `alpha * dense + (1 - alpha) * BM25`, chaque score normalisé par son maximum sur les clauses ; reclasseur cross-encoder écarté (5 clauses : coût sans gain mesurable).
+- **Décision** : (c) disponible via `VERICLAIM_RETRIEVAL=hybrid` (ou `auto`), `alpha = 0,5` fixé a priori ; **BM25 reste le mode par défaut**, car il est hors ligne, déterministe et sans téléchargement (tests et démo). Si fastembed manque ou si le modèle ne se charge pas, retour à BM25 avec un avertissement. Le mode utilisé est écrit dans chaque trace (`config.retrieval`) et chaque clause retrouvée garde ses deux scores (`score_bm25`, `score_dense`).
+- **Preuve** : `python -m vericlaim.contract` → `results/retrieval.json`, 15 requêtes paraphrasées écrites à la main (3 par clause, sans reprendre les mots de `QUERIES`) : BM25 hit@1 = 0,267 (MRR 0,478) ; dense seul 0,600 (0,756) ; hybride 0,400 (0,627). Sur les 4 cas officiels, BM25 et hybride donnent les mêmes clauses et les mêmes décisions.
+- **Pourquoi ne pas choisir le dense seul ou régler `alpha`** : 15 requêtes écrites par la même personne sont trop peu pour régler un paramètre sans surapprendre ; les décisions n'utilisent que les requêtes par thème, sur lesquelles les trois modes sont d'accord. Le gain du dense sert surtout la requête libre (description du sinistre), affichée dans la trace mais non citée par l'arbitre.
+- **Limite** : contrat anglais de 5 clauses ; un modèle multilingue serait nécessaire pour des descriptions en français.
+- **Auteur** : Saadblkk.
+
+## D-18 · Reformulation des explications par un LLM local, bornée par le validateur (approche C)
+- **Contexte** : les phrases de l'arbitre viennent de gabarits : exactes et citées, mais raides pour un client. L'approche « arbitre LLM » (B) a été rejetée, car elle rendrait la décision non reproductible.
+- **Options** : (a) gabarits seuls ; (b) LLM qui rédige l'explication librement ; (c) LLM qui reformule chaque phrase, sous contrôle.
+- **Décision** : (c), désactivée par défaut (`VERICLAIM_EXPLAIN_LLM=off`). Le LLM (Ollama, API REST locale, appelée avec la bibliothèque standard, température 0, graine fixe) reçoit une phrase et les valeurs des preuves qu'elle cite, et répond en JSON contraint par un schéma. Une reformulation est **rejetée** si elle perd ou ajoute un nombre, ou si une de ses citations échoue au validateur à 3 niveaux ; elle est alors régénérée (2 tentatives), puis la phrase du gabarit est conservée. La décision, le routage, le montant, la règle et les citations ne passent jamais par le LLM.
+- **Preuve** : `tests/test_explain.py` (faux client, hors ligne) : reformulation valide acceptée et décision identique ; nombre inventé rejeté puis régénéré ; phrase non appuyée remplacée par le gabarit ; JSON mal formé compté comme erreur de schéma ; serveur injoignable → gabarits, un seul appel. Mesure réelle : `python -m vericlaim.explain` → `results/explainer.json` (appels, acceptées, erreurs de schéma, rejets, régénérations, replis). **Pas encore mesurée** : Ollama n'est pas installé sur la machine de développement.
+- **Limite** : le contrôle porte sur les nombres et l'ancrage lexical des citations, pas sur le sens complet ; une négation ajoutée sans nombre passerait. Un modèle NLI serait le complément naturel.
+- **Auteur** : Saadblkk.
