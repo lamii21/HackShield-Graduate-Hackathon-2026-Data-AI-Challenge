@@ -307,7 +307,10 @@ def s_architecture() -> str:
         ("Auditeur de cohérence", "conflits entre modalités : consistent / ambiguous / inconsistent"),
         ("Recherche de clauses", "BM25 par clause, hybride BM25 + dense en option"),
         ("Arbitre aveugle", "règles R1 à R7 ; ne lit que l'EvidenceStore et les clauses retrouvées"),
-        ("Validateur de citations", "3 niveaux ; rejet, nouvelle tentative, repli en revue humaine"),
+        (
+            "Validateur de citations",
+            "3 niveaux (existence, clause retrouvée, valeur précise) ; rejet, repli en revue humaine",
+        ),
         ("Router", "table règle → (décision, routage) ; pas d'automatique après une erreur amont"),
         ("Lettre et trace", "projet de lettre ; trace JSON complète par dossier"),
         ("Portail de revue", "décision du gestionnaire ajoutée à la trace"),
@@ -399,7 +402,7 @@ def s_models_reasoning(ret: dict | None) -> str:
         ["Arbitre aveugle", "règles R1 à R7 sur l'EvidenceStore et les clauses retrouvées", "déterministe"],
         [
             "Validateur de citations",
-            "existence, clause, support lexical ; rejet, nouvelle tentative, repli",
+            "existence, clause retrouvée, valeur précise de la preuve ; rejet, nouvelle tentative, repli",
             "déterministe",
         ],
         [
