@@ -17,6 +17,7 @@ Page **Dossier**, dossier `CLM-SYN-001`.
 - En-tête : **covered**, routage **automatique**, score de risque 0, **montant éligible 1550 EUR** (devis 1850 − franchise 300, clause C-05). Règle `R7-covered`.
 - Phrases de l'arbitre : ouvrir « Citations » sous chaque phrase → chaque `ev-...` affiche sa source, sa confiance et ce qu'elle dit ; chaque clause affiche son texte.
 - Ligne sous les phrases : 100 % de citations valides, 1 tentative, 0 sortie rejetée.
+- Onglet **EvidenceStore** : la preuve `ev-image-damage-left-side` (dommage détecté, gravité « moderate », détecteur `heuristic-colour-v1`). Le texte `<title>` / `<desc>` du SVG a été retiré avant l'analyse (D-08) : le détecteur ne voit que les pixels du dessin. La preuve indique toujours le détecteur réellement utilisé (`yolo-vehide-onnx` quand le modèle VehiDE est activé).
 - Onglet **Étapes** : les 3 agents ont tourné en parallèle, durée de chaque étape. Onglet **Clauses** : clauses retrouvées par thème avec leur score. Onglet **Trace** : télécharger la trace JSON.
 
 Message : *la décision est automatique parce qu'aucune étape n'a signalé de problème et que toutes les preuves concordent.*
@@ -25,6 +26,7 @@ Message : *la décision est automatique parce qu'aucune étape n'a signalé de p
 
 - En-tête : **undetermined**, routage **revue fraude**, score 0,77 (risque élevé). Règle `R5-fraud-review`.
 - Onglet **Signaux de fraude** : devis du 2026-11-18 **antérieur** à l'incident du 2026-11-25 ; montant déclaré 9800 EUR contre 1850 EUR au devis (×5,3) ; gravité déclarée « severe » contre « moderate » observée ; police souscrite peu avant l'incident ; photo déjà fournie dans un dossier antérieur. Chaque signal a un poids, une contribution au score et ses preuves.
+- Lecture du score (D-05) : combinaison « noisy-OR » de poids a priori, `1 - Π(1 - poids)`, donc lisible signal par signal. Trois signaux sont **matériels** au sens de la clause C-04 (devis antérieur, montant, photo déjà fournie), deux sont **mineurs** (gravité, police récente) : un signal mineur seul ne peut pas envoyer un dossier en revue fraude. La revue fraude vient d'une contradiction matérielle ou d'un risque élevé (règle R5).
 - Onglet **EvidenceStore** : cohérence **inconsistent**, avec la liste des conflits entre modalités.
 - Onglet **Projet de lettre** : la lettre au client annonce un examen, **sans parler de fraude**.
 
@@ -55,6 +57,8 @@ Page **Évaluation** :
 - onglet Routage et erreurs : erreurs par étape, exactitude par perturbation, dont celles **réservées au test** ;
 - onglet Recherche de clauses : BM25, dense et hybride sur des requêtes reformulées.
 
+D'où viennent ces chiffres (banc d'évaluation, D-10) : un générateur avec graine tire un scénario latent (sinistre couvert, exclusion, pièce manquante, devis antidaté, montant gonflé...), produit les pièces d'un assuré, et déduit le label des règles du contrat, jamais de la sortie du pipeline. 200 dossiers dev pour régler, 300 dossiers test pour mesurer. Chaque erreur est attribuée à la première étape fautive. Exemples réels, chacun avec sa trace : `results/error_examples.md`. Le test actuel a été examiné pendant le développement : la mesure finale se fait sur un nouveau split tiré une seule fois au gel du code (D-16).
+
 Message : *le test contient des types de perturbations jamais vus pendant le développement ; aucun seuil n'a été réglé sur le test.*
 
 ## Questions probables
@@ -65,4 +69,9 @@ Message : *le test contient des types de perturbations jamais vus pendant le dé
 | Que se passe-t-il si une citation est fausse ? | Sortie rejetée, nouvelle tentative, puis repli en revue humaine ; le rejet reste dans la trace. | `tests/test_traceability.py` |
 | Les labels du banc ne sont-ils pas circulaires ? | Oui en partie (labels issus des règles du contrat) : d'où les perturbations réservées et les cas écrits à la main, étiquetés à l'aveugle. | D-10, D-11 |
 | Pourquoi pas un LLM pour décider ? | Reproductibilité et vérifiabilité ; un LLM local peut seulement reformuler, sous contrôle du validateur. | D-18 |
+| Le score prouve-t-il une fraude ? | Non. C'est une raison de revue humaine (C-04) : la décision reste « indéterminée », la lettre ne parle pas de fraude, et chaque signal cite ses preuves. | Onglet Signaux de fraude, `docs/MODEL_CARD.md` (B.3) |
+| Combien de faux positifs ? | Le nombre est mesuré sur dev et sur test ; il est faible parce que nos dossiers honnêtes ont des écarts bornés, une limite du générateur que nous signalons. | Onglet Fraude, `report/sections/04-performance-fraude.md` |
+| Le modèle image marche-t-il sur de vraies photos ? | Il est entraîné et mesuré sur VehiDE (photos réelles, split de test réservé) ; le banc synthétique mesure la logique de décision. Les deux mesures sont séparées. | `docs/MODEL_CARD.md` (A.5, A.7) |
+| Comment connaissez-vous la zone d'une photo ? | Seulement si le dossier la déclare (champ `view`) ; elle n'est jamais devinée depuis le nom du fichier. Sinon, seule la comparaison devis / description s'applique. | D-15 |
+| Vos chiffres de test sont-ils fiables ? | Le test actuel a été vu pendant le développement, donc optimiste ; le chiffre de référence vient du split tiré au gel du code. | D-16, `report/sections/05-protocole-evaluation.md` |
 | Les illustrations SVG ne trichent-elles pas ? | Leur texte (`<title>`, `<desc>`) est retiré avant l'analyse ; il ne sert qu'à évaluer l'agent image. | D-08 |
