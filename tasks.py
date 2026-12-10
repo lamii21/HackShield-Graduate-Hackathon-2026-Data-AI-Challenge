@@ -121,11 +121,6 @@ def report() -> None:
     _run(PY, "-m", "vericlaim.report")
 
 
-def slides() -> None:
-    """Build report/slides.pdf (8 slides, 16:9) from the files in results/."""
-    _run(PY, "-m", "vericlaim.slides")
-
-
 def all_() -> None:
     """Install, test, evaluate, then build the report."""
     for task in (setup, test, eval_, report):
@@ -149,7 +144,6 @@ TASKS: dict[str, Callable[[], None]] = {
     "format": fmt,
     "demo": demo,
     "report": report,
-    "slides": slides,
     "all": all_,
 }
 

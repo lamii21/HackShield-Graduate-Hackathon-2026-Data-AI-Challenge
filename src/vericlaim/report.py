@@ -6,8 +6,12 @@ eval``, ``python -m vericlaim.contract``, the VehiDE notebook import, the hand-l
 agreement). Nothing is typed by hand: rerun the scripts, then ``python tasks.py report``.
 A missing results file gives a visible "not produced yet" line, never an invented value.
 
-Team emails are never committed: they are read from ``report/team.local.json``
-(gitignored) when it exists, and shown as placeholders otherwise.
+Team emails and full names are never committed: they are read from ``report/team.local.json``
+(gitignored) when it exists, and shown as placeholders (logins) otherwise.
+
+Layout: a cover page, a table of contents with PDF bookmarks, then the body with a running
+head and page numbers. Body tables use rules, not cell backgrounds (MuPDF stories redraw cell
+backgrounds on later pages).
 
 Rendering uses PyMuPDF's HTML ``Story`` (already a dependency): no LaTeX, pandoc or browser.
 """
@@ -60,17 +64,39 @@ PLOT_CAPTIONS = {
     "tuning_amount_ratio_dev": "Balayage du seuil d'écart de montant (dev uniquement).",
 }
 
-CSS = """
-body { font-family: sans-serif; font-size: 9.5pt; line-height: 1.3; }
-h1 { font-size: 20pt; margin-bottom: 2pt; }
-h2 { font-size: 13pt; margin-top: 12pt; border-bottom: 1px solid #888; }
-h3 { font-size: 10.5pt; margin-top: 8pt; }
-table { border-collapse: collapse; margin: 4pt 0; }
-th, td { border: 1px solid #999; padding: 2pt 4pt; font-size: 8.5pt; vertical-align: top; }
-th { background-color: #e8e8e8; }
-code, pre { font-family: monospace; font-size: 8pt; }
-.muted { color: #555; font-size: 8.5pt; }
+# Palette shared with the Streamlit demo (.streamlit/config.toml).
+ACCENT_HEX, INK_HEX, MUTED_HEX, RULE_HEX, TINT_HEX = "#1D4ED8", "#0F172A", "#475569", "#CBD5E1", "#EEF2FF"
+
+
+def _rgb(hex_color: str) -> tuple[float, float, float]:
+    h = hex_color.lstrip("#")
+    return tuple(int(h[i : i + 2], 16) / 255 for i in (0, 2, 4))  # type: ignore[return-value]
+
+
+ACCENT, INK, MUTED, RULE = _rgb(ACCENT_HEX), _rgb(INK_HEX), _rgb(MUTED_HEX), _rgb(RULE_HEX)
+
+CSS = f"""
+body {{ font-family: sans-serif; font-size: 9.5pt; line-height: 1.4; color: {INK_HEX}; }}
+p {{ margin: 0 0 5pt 0; }}
+h2 {{ font-size: 14pt; color: {ACCENT_HEX}; margin: 16pt 0 6pt 0; padding-bottom: 3pt;
+      border-bottom: 1.5px solid {ACCENT_HEX}; text-align: left; }}
+h3 {{ font-size: 10.5pt; color: {INK_HEX}; margin: 10pt 0 4pt 0; text-align: left; }}
+h4 {{ font-size: 9.5pt; color: {MUTED_HEX}; margin: 8pt 0 3pt 0; }}
+ul, ol {{ margin: 2pt 0 6pt 0; }}
+li {{ margin-bottom: 2pt; }}
+table {{ border-collapse: collapse; margin: 5pt 0 9pt 0; width: 100%; text-align: left; }}
+th, td {{ border: 0.5px solid {RULE_HEX}; padding: 3pt 5pt; font-size: 8.5pt; vertical-align: top; }}
+th {{ color: {ACCENT_HEX}; font-weight: bold; border-top: 1.5px solid {ACCENT_HEX}; border-bottom: 1.5px solid {ACCENT_HEX}; }}
+code, pre {{ font-family: monospace; font-size: 8pt; color: #1E3A8A; }}
+img {{ margin-top: 4pt; }}
+.muted {{ color: {MUTED_HEX}; font-size: 8.5pt; }}
+.figure {{ text-align: center; margin: 6pt 0 10pt 0; }}
 """
+
+
+def _rows(rows: list[str]) -> str:
+    """Join table rows. No zebra shading: MuPDF stories redraw cell backgrounds on later pages."""
+    return "".join(rows)
 
 
 # --------------------------------------------------------------------------- #
@@ -107,7 +133,7 @@ def num(value: float | int | None, digits: int = 2) -> str:
 def table(headers: list[str], rows: list[list[Any]]) -> str:
     """HTML table; cell values are escaped."""
     head = "".join(f"<th>{esc(h)}</th>" for h in headers)
-    body = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in rows)
+    body = _rows(["<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in rows])
     return f'<table border="1"><tr>{head}</tr>{body}</table>'
 
 
@@ -213,7 +239,7 @@ def md_to_html(text: str) -> str:
                     rows.append(_cells(lines[i]))
                 i += 1
             head = "".join(f"<th>{_inline(c)}</th>" for c in rows[0])
-            body = "".join("<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>" for r in rows[1:])
+            body = _rows(["<tr>" + "".join(f"<td>{_inline(c)}</td>" for c in r) + "</tr>" for r in rows[1:]])
             out.append(f'<table border="1"><tr>{head}</tr>{body}</table>')
             continue
         elif re.match(r"^([-*]|\d+\.)\s+", stripped):
@@ -263,12 +289,31 @@ def number_headings(html_text: str) -> str:
 # --------------------------------------------------------------------------- #
 # Sections
 # --------------------------------------------------------------------------- #
+def team_contacts() -> dict[str, dict[str, str]]:
+    """Local contact details by GitHub login: ``{"email": ..., "name": ...}`` (both optional).
+
+    ``report/team.local.json`` maps a login either to an e-mail string or to such an object.
+    The file is gitignored: without it, names stay logins and e-mails stay placeholders.
+    """
+    raw = json.loads(TEAM_FILE.read_text(encoding="utf-8")) if TEAM_FILE.is_file() else {}
+    return {k: ({"email": v} if isinstance(v, str) else dict(v)) for k, v in raw.items()}
+
+
+def member_label(login: str, contacts: dict[str, dict[str, str]]) -> str:
+    """``Full Name (login)`` when a local name is known, else the login."""
+    name = contacts.get(login, {}).get("name")
+    return f"{name} ({login})" if name else login
+
+
 def s_team() -> str:
-    emails = json.loads(TEAM_FILE.read_text(encoding="utf-8")) if TEAM_FILE.is_file() else {}
-    rows = "".join(
-        f"<tr><td>{esc(login)}</td><td>{esc(emails[login]) if login in emails else EMAIL_PLACEHOLDER}</td>"
-        f"<td>{esc(role)}</td></tr>"
-        for login, role in TEAM
+    contacts = team_contacts()
+    rows = _rows(
+        [
+            f"<tr><td>{esc(member_label(login, contacts))}</td>"
+            f"<td>{esc(contacts[login]['email']) if contacts.get(login, {}).get('email') else EMAIL_PLACEHOLDER}</td>"
+            f"<td>{esc(role)}</td></tr>"
+            for login, role in TEAM
+        ]
     )
     return (
         "<h2>1. Équipe</h2><p>Nom d'équipe : <b>TwinNeurons</b>. Défi Data &amp; AI, HackShield Graduate "
@@ -727,7 +772,41 @@ def s_review_rate(m: dict | None, agree: dict | None) -> str:
             ],
         )
     if agree:
-        out += f"<h3>Cas étiquetés à la main : accord entre annotateurs</h3><pre>{esc(json.dumps(agree, indent=1, ensure_ascii=False)[:1500])}</pre>"
+        rows = []
+        for pair, v in (agree.get("pairs") or {}).items():
+            f = v.get("fields", {})
+            dec, route, cit = f.get("decision", {}), f.get("route", {}), f.get("required_citations", {})
+            rows.append(
+                [
+                    pair.replace("->", " → "),
+                    v.get("n", "-"),
+                    pct(dec.get("agreement")),
+                    num(dec.get("kappa")),
+                    pct(route.get("agreement")),
+                    num(route.get("kappa")),
+                    num(cit.get("jaccard_mean")),
+                ]
+            )
+        out += "<h3>Cas étiquetés à la main : accord entre annotateurs</h3>" + (
+            table(
+                [
+                    "Annotateurs",
+                    "Dossiers",
+                    "Décision",
+                    "κ décision",
+                    "Routage",
+                    "κ routage",
+                    "Jaccard citations",
+                ],
+                rows,
+            )
+            if rows
+            else ""
+        )
+        out += (
+            '<p class="muted">Détail par dossier et comparaison avec le pipeline : section « Cas étiquetés à la main » '
+            "du protocole ; données complètes dans <code>results/hand-labelled-agreement.json</code>.</p>"
+        )
     else:
         out += missing("accord sur les cas étiquetés à la main", "python -m vericlaim.eval.handlabel agree")
     return out
@@ -824,18 +903,12 @@ def build_html() -> str:
     ret, tun, example = load("retrieval.json"), load("tuning.json"), load("example-decision.json")
     vision = load("vision/vehide_metrics.json")
     agree = load("hand-labelled-agreement.json")
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    clauses = ", ".join(c.clause_id for c in parse_clauses())
     tests = _test_count()
     plots = "".join(
-        f'<p><img src="{p.name}" width="430"/><br/><span class="muted">{esc(PLOT_CAPTIONS.get(p.stem, p.stem))}</span></p>'
-        for p in sorted((config.RESULTS_DIR / "plots").glob("*.png"))
+        f'<p class="figure"><img src="{p.name}" width="430"/><br/><span class="muted">Figure {i}. {esc(PLOT_CAPTIONS.get(p.stem, p.stem))}</span></p>'
+        for i, p in enumerate(sorted((config.RESULTS_DIR / "plots").glob("*.png")), start=1)
     )
     parts = [
-        "<h1>VeriClaim</h1>",
-        "<p><b>Arbitrage de sinistres automobiles explicable et traçable</b> · équipe TwinNeurons</p>",
-        f'<p class="muted">Rapport généré le {now} depuis results/, commit {esc(_git_commit())}, '
-        f"contrat : clauses {esc(clauses)}.</p>",
         s_team(),
         s_description(),
         s_architecture(),
@@ -865,6 +938,138 @@ def build_html() -> str:
     return number_headings("\n".join(parts))
 
 
+# --------------------------------------------------------------------------- #
+# Page furniture: cover, contents, running head and foot
+# --------------------------------------------------------------------------- #
+MARGIN_X = 54
+REPO_URL = "github.com/lamii21/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge"
+BRANCH = "BRANCH_TwinNeurons"
+DEMO_URL = "vericlaim-twinneurons.streamlit.app"
+TEAM_ROLES = {"lamii21": "Perception et risque", "Saadblkk": "Raisonnement et produit"}
+
+
+def _cover_figures() -> list[tuple[str, str]]:
+    """Headline figures of the frozen final split, read from results/ (empty if absent)."""
+    final = (load("metrics-final.json") or {}).get("final_test")
+    if not final:
+        return []
+    return [
+        (pct(final.get("outcome_accuracy")), "dossiers correctement décidés (test final, gel)"),
+        (pct(final.get("automatic_precision")), "précision des décisions automatiques"),
+        (pct(final.get("invalid_citation_rate")), "citations invalides dans les décisions"),
+        (f"{num(final.get('estimated_cost_eur_per_claim'))} EUR", "coût estimé par dossier, hors ligne"),
+    ]
+
+
+def _draw_cover(page: pymupdf.Page) -> None:
+    w, h = page.rect.width, page.rect.height
+    generated = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    clauses = ", ".join(c.clause_id for c in parse_clauses())
+    band = 372
+    page.draw_rect(pymupdf.Rect(0, 0, w, band), color=None, fill=ACCENT)
+    page.draw_rect(pymupdf.Rect(0, band, w, band + 5), color=None, fill=INK)
+    white = "color: #FFFFFF; font-family: sans-serif;"
+    page.insert_htmlbox(
+        pymupdf.Rect(MARGIN_X, 70, w - MARGIN_X, band - 30),
+        f'<p style="{white} font-size: 10pt; letter-spacing: 1px;">HACKSHIELD GRADUATE HACKATHON 2026 · DÉFI DATA &amp; AI</p>'
+        f'<p style="{white} font-size: 46pt; font-weight: bold; margin-top: 70pt;">VeriClaim</p>'
+        f'<p style="{white} font-size: 16pt; margin-top: 6pt;">Arbitrage de sinistres automobiles<br/>explicable et traçable</p>'
+        f'<p style="{white} font-size: 11pt; margin-top: 22pt;">Rapport technique · équipe TwinNeurons</p>',
+    )
+    figures = _cover_figures()
+    if figures:
+        cells = "".join(
+            f'<td style="width: 25%; padding: 8pt 6pt; border-top: 2px solid {ACCENT_HEX}; vertical-align: top;">'
+            f'<span style="font-size: 17pt; font-weight: bold; color: {ACCENT_HEX};">{esc(v)}</span><br/>'
+            f'<span style="font-size: 8pt; color: {MUTED_HEX};">{esc(label)}</span></td>'
+            for v, label in figures
+        )
+        page.insert_htmlbox(
+            pymupdf.Rect(MARGIN_X, band + 34, w - MARGIN_X, band + 120),
+            f'<table style="width: 100%; border-collapse: separate; border-spacing: 8pt 0; font-family: sans-serif;"><tr>{cells}</tr></table>',
+        )
+    contacts = team_contacts()
+    label = f"font-size: 8pt; color: {MUTED_HEX}; margin: 0;"
+    value = "font-size: 10.5pt; margin: 1pt 0 9pt 0;"
+    members = "".join(
+        f'<p style="{value}"><b>{esc(member_label(login, contacts))}</b>'
+        f'<span style="color: {MUTED_HEX};"> · {esc(TEAM_ROLES.get(login, ""))}</span></p>'
+        for login, _ in TEAM
+    )
+    info = "".join(
+        f'<p style="{label}">{esc(k)}</p><p style="{value}">{esc(v)}</p>'
+        for k, v in [
+            ("Dépôt GitHub", REPO_URL),
+            ("Branche de rendu", BRANCH),
+            ("Démonstration en ligne", DEMO_URL),
+            ("Date", "Décembre 2026"),
+        ]
+    )
+    heading = (
+        f"font-size: 9pt; color: {ACCENT_HEX}; font-weight: bold; letter-spacing: 1px; margin-bottom: 6pt;"
+    )
+    page.insert_htmlbox(
+        pymupdf.Rect(MARGIN_X, band + 145, w / 2 - 10, h - 80),
+        f'<div style="font-family: sans-serif; color: {INK_HEX};">'
+        f'<p style="{heading}">ÉQUIPE TWINNEURONS</p>{members}</div>',
+    )
+    page.insert_htmlbox(
+        pymupdf.Rect(w / 2 + 10, band + 145, w - MARGIN_X, h - 80),
+        f'<div style="font-family: sans-serif; color: {INK_HEX};"><p style="{heading}">RÉFÉRENCES</p>{info}</div>',
+    )
+    page.draw_line((MARGIN_X, h - 62), (w - MARGIN_X, h - 62), color=RULE, width=0.5)
+    page.insert_htmlbox(
+        pymupdf.Rect(MARGIN_X, h - 56, w - MARGIN_X, h - 30),
+        f'<p style="font-family: sans-serif; font-size: 7.5pt; color: {MUTED_HEX};">'
+        f"Document généré à partir des fichiers de results/ : chaque chiffre provient d'un script reproductible "
+        f"(python tasks.py report). Généré le {esc(generated)}, commit {esc(_git_commit())}, contrat : clauses {esc(clauses)}.</p>",
+    )
+
+
+def _draw_contents(page: pymupdf.Page, entries: list[tuple[str, int]]) -> None:
+    w = page.rect.width
+    shade = ' style="background-color: #F5F7FB;"'
+    rows = "".join(
+        f"<tr{shade if i % 2 else ''}>"
+        f'<td style="padding: 5pt 4pt; border-bottom: 0.5px solid {RULE_HEX};">{esc(t)}</td>'
+        f'<td style="padding: 5pt 4pt; border-bottom: 0.5px solid {RULE_HEX}; text-align: right; '
+        f'color: {ACCENT_HEX}; font-weight: bold; width: 12%;">{p}</td></tr>'
+        for i, (t, p) in enumerate(entries)
+    )
+    page.insert_htmlbox(
+        pymupdf.Rect(MARGIN_X, 70, w - MARGIN_X, page.rect.height - 70),
+        f'<div style="font-family: sans-serif; color: {INK_HEX};">'
+        f'<p style="font-size: 22pt; font-weight: bold; color: {ACCENT_HEX}; margin-bottom: 4pt;">Sommaire</p>'
+        f'<p style="font-size: 9pt; color: {MUTED_HEX}; margin-bottom: 16pt;">Sections exigées par les organisateurs, '
+        f"dans l'ordre du rapport.</p>"
+        f'<table style="width: 100%; border-collapse: collapse; font-size: 10pt;">'
+        f"{rows}</table></div>",
+    )
+
+
+def _draw_running_head(page: pymupdf.Page, number: int, total: int) -> None:
+    w, h = page.rect.width, page.rect.height
+    small = 7.5
+    page.insert_text((MARGIN_X, 36), "VeriClaim · Rapport technique", fontsize=small, color=ACCENT)
+    right = "TwinNeurons · HackShield 2026 · Data & AI"
+    page.insert_text(
+        (w - MARGIN_X - pymupdf.get_text_length(right, fontsize=small), 36),
+        right,
+        fontsize=small,
+        color=MUTED,
+    )
+    page.draw_line((MARGIN_X, 42), (w - MARGIN_X, 42), color=RULE, width=0.5)
+    page.draw_line((MARGIN_X, h - 40), (w - MARGIN_X, h - 40), color=RULE, width=0.5)
+    foot = f"{number} / {total}"
+    page.insert_text(
+        (w - MARGIN_X - pymupdf.get_text_length(foot, fontsize=small), h - 28),
+        foot,
+        fontsize=small,
+        color=MUTED,
+    )
+    page.insert_text((MARGIN_X, h - 28), "Défi Data & AI · décembre 2026", fontsize=small, color=MUTED)
+
+
 def render(html_text: str, out: Path = OUT_PDF) -> Path:
     """Render the HTML to an A4 PDF with page numbers.
 
@@ -876,29 +1081,48 @@ def render(html_text: str, out: Path = OUT_PDF) -> Path:
         The path of the written PDF.
     """
     out.parent.mkdir(parents=True, exist_ok=True)
-    story = pymupdf.Story(
-        html=html_text, user_css=CSS, archive=pymupdf.Archive(str(config.RESULTS_DIR / "plots"))
-    )
+    plots_dir = config.RESULTS_DIR / "plots"
+    archive = pymupdf.Archive(str(plots_dir)) if plots_dir.is_dir() else None
+    story = pymupdf.Story(html=html_text, user_css=CSS, archive=archive)
     page_rect = pymupdf.paper_rect("a4")
-    body = page_rect + (40, 40, -40, -48)
+    body = page_rect + (MARGIN_X, 62, -MARGIN_X, -58)
+    headings: list[tuple[str, int]] = []  # (h2 text, body page index from 0)
+
+    def record(pos: Any) -> None:
+        if pos.heading == 2 and pos.open_close & 1 and pos.text:
+            headings.append((pos.text.strip(), pos.page))
+
     buffer = io.BytesIO()
     writer = pymupdf.DocumentWriter(buffer)
-    more = True
+    more, page_index = True, 0
     while more:
         device = writer.begin_page(page_rect)
         more, _ = story.place(body)
+        story.element_positions(record, {"page": page_index})
         story.draw(device)
         writer.end_page()
+        page_index += 1
     writer.close()
     doc = pymupdf.open("pdf", buffer.getvalue())
+
+    front = 2  # cover + contents
+    _draw_cover(doc.new_page(0, width=page_rect.width, height=page_rect.height))
+    _draw_contents(
+        doc.new_page(1, width=page_rect.width, height=page_rect.height),
+        [(title, page + front + 1) for title, page in headings],
+    )
+    total = doc.page_count
     for i, page in enumerate(doc, start=1):
-        page.insert_text(
-            (page_rect.width / 2 - 40, page_rect.height - 24),
-            f"VeriClaim · TwinNeurons · {i}/{doc.page_count}",
-            fontsize=7,
-            color=(0.4, 0.4, 0.4),
-        )
-    doc.set_metadata({"title": "VeriClaim - rapport TwinNeurons", "author": "TwinNeurons"})
+        if i > 1:
+            _draw_running_head(page, i, total)
+    doc.set_toc([[1, title, page + front + 1] for title, page in headings])
+    doc.set_metadata(
+        {
+            "title": "VeriClaim - Rapport technique - TwinNeurons",
+            "author": "TwinNeurons",
+            "subject": "HackShield Graduate Hackathon 2026, défi Data & AI",
+        }
+    )
     doc.subset_fonts()  # embed only the glyphs used: full fonts made the file about 10 MB
     doc.save(str(out), garbage=4, deflate=True)
     doc.close()

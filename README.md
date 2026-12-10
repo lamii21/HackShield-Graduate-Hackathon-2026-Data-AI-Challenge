@@ -34,7 +34,7 @@ python tasks.py demo     # ou : make demo  (interface Streamlit)
 python tasks.py report   # ou : make report (report/report.pdf depuis results/)
 ```
 
-`tasks.py` fonctionne à l'identique sous Windows, macOS et Linux, sans `make` ni variable `PYTHONPATH` à régler : il ajoute `src/` lui-même. Pour lancer directement un module `python -m vericlaim...`, définir d'abord `PYTHONPATH=src` (`$env:PYTHONPATH="src"` sous PowerShell, `set PYTHONPATH=src` sous cmd). Le `Makefile` ne fait que lui transmettre ses cibles. `python tasks.py help` liste toutes les tâches (`setup`, `run`, `sample`, `generate`, `eval`, `tune`, `plots`, `quality`, `errors`, `docs`, `freeze`, `test`, `lint`, `format`, `demo`, `report`, `slides`, `all`).
+`tasks.py` fonctionne à l'identique sous Windows, macOS et Linux, sans `make` ni variable `PYTHONPATH` à régler : il ajoute `src/` lui-même. Pour lancer directement un module `python -m vericlaim...`, définir d'abord `PYTHONPATH=src` (`$env:PYTHONPATH="src"` sous PowerShell, `set PYTHONPATH=src` sous cmd). Le `Makefile` ne fait que lui transmettre ses cibles. `python tasks.py help` liste toutes les tâches (`setup`, `run`, `sample`, `generate`, `eval`, `tune`, `plots`, `quality`, `errors`, `docs`, `freeze`, `test`, `lint`, `format`, `demo`, `report`, `all`).
 
 Aucun téléchargement n'est nécessaire pour la démo : l'agent image utilise un détecteur de base. Le modèle entraîné sur VehiDE s'active avec `VERICLAIM_IMAGE_BACKEND=onnx` (fichier `models/vehide-yolo.onnx`, exécuté avec onnxruntime, sans torch).
 
@@ -152,7 +152,7 @@ Réponses courtes aux questions de [SUBMISSION.md](SUBMISSION.md), avec le code 
 | Cas d'erreur ou de revue humaine | [results/error_examples-final.md](results/error_examples-final.md), [results/perturbations.json](results/perturbations.json), cas `CLM-SYN-002` et `CLM-SYN-003` |
 | Évaluation avec protocole et chiffres | [rapport, section 5](report/sections/05-protocole-evaluation.md), [results/metrics-final.json](results/metrics-final.json), [results/metrics.json](results/metrics.json), [results/bootstrap-final.json](results/bootstrap-final.json) |
 | Limites, coût, latence et risques | [rapport, sections 6 et 7](report/sections/07-limites-et-ameliorations.md), [Limites connues](#limites-connues-à-ce-stade) |
-| Présentation de 5 à 8 minutes | [report/slides.pdf](report/slides.pdf) (8 diapositives), [docs/DEMO.md](docs/DEMO.md) (déroulé de la démonstration) |
+| Présentation de 5 à 8 minutes | [docs/DEMO.md](docs/DEMO.md) (déroulé de la démonstration en 7 minutes) et la [démo en ligne](https://vericlaim-twinneurons.streamlit.app) |
 | Aucune donnée personnelle ni secret dans le dépôt | [.gitignore](.gitignore) (`.env`, données VehiDE, poids `.pt` exclus) ; données synthétiques uniquement |
 | Fichier `results/example-decision.json` | [results/example-decision.json](results/example-decision.json) |
 | Les 4 cas de `data/synthetic-dataset/` | [results/official-cases.json](results/official-cases.json), [tests/test_official_cases.py](tests/test_official_cases.py) |

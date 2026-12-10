@@ -52,6 +52,20 @@ def test_report_renders_a_pdf(monkeypatch, tmp_path):
     assert "VeriClaim" in doc[0].get_text()
 
 
+def test_report_opens_with_a_cover_and_a_linked_table_of_contents(monkeypatch, tmp_path):
+    monkeypatch.setattr(report, "_test_count", lambda: "0")
+    monkeypatch.setattr(report, "TEAM_FILE", tmp_path / "absent.json")
+    doc = pymupdf.open(str(report.render(report.build_html(), tmp_path / "r.pdf")))
+    cover, contents = doc[0].get_text(), doc[1].get_text()
+    assert "Rapport technique" in cover and "TwinNeurons" in cover
+    assert not re.search(r"[\w.+-]+@[\w-]+\.[\w.]+", cover)  # no e-mail without the local file
+    assert "Sommaire" in contents and "1. Équipe" in contents
+    toc = doc.get_toc()
+    assert toc and toc[0][1] == "1. Équipe"
+    assert all(3 <= page <= doc.page_count for _, _, page in toc)  # bookmarks point at body pages
+    assert "Équipe" in doc[toc[0][2] - 1].get_text()
+
+
 def test_markdown_sections_are_converted():
     html = report.md_to_html(
         "<!-- generated -->\n## 4. Fraude\n\nTexte **gras** et `code`.\n\n"

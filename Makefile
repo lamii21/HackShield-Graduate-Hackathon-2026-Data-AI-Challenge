@@ -1,7 +1,7 @@
 # Thin alias: every target forwards to tasks.py, which also works on Windows without make.
 PY ?= python
 
-TASKS := setup run sample generate eval tune plots quality errors docs test lint format demo report slides all
+TASKS := setup run sample generate eval tune plots quality errors docs test lint format demo report all
 
 .PHONY: $(TASKS) freeze help
 

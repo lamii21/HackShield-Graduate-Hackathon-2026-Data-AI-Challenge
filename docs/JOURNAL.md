@@ -305,3 +305,15 @@ Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une
 
 **Bloquants** : aucun.
 
+
+## Jeu. 10 déc., 19:30 — mise en page du rapport, slides retirées
+
+**Fait** :
+- rapport PDF : page de garde (chiffres clés du test final lus dans `results/metrics-final.json`, équipe, dépôt, branche, démo en ligne), sommaire avec signets PDF, en-tête et pied de page numérotés, titres et tableaux aux couleurs de la démo, figures numérotées ; l'accord entre annotateurs est présenté en tableau au lieu du JSON brut ;
+- noms complets lus dans `report/team.local.json` (non versionné), comme les e-mails ;
+- diapositives retirées (`report/slides.pdf`, `vericlaim.slides`, tâche `slides`) : elles ne font pas partie des livrables demandés ;
+- test ajouté : page de garde sans e-mail sans fichier local, sommaire et signets qui pointent vers le corps.
+
+**Contenu du rapport** : texte et chiffres inchangés (comparaison mot à mot avec la version précédente) ; seuls la date, le commit et le nombre de tests sont régénérés.
+
+**Bloquants** : aucun.
