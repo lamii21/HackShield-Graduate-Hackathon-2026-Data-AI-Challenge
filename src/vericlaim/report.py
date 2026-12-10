@@ -334,6 +334,12 @@ def s_description() -> str:
         "routage <b>automatique</b>, <b>revue humaine</b> ou <b>revue fraude</b>, et un projet de lettre. "
         "Chaque phrase de la décision cite des identifiants de preuves et de clauses, vérifiés "
         "automatiquement. Un score élevé déclenche une revue, jamais une accusation de fraude (clause C-04).</p>"
+        "<h3>Démonstration en ligne</h3>"
+        f"<p>L'application est accessible sans installation : <b>https://{DEMO_URL}</b> (Streamlit Community "
+        "Cloud, déployée depuis la branche <code>BRANCH_TwinNeurons</code>). Elle réunit l'espace assuré "
+        "(déclaration en ligne d'un sinistre) et l'espace assureur (dossiers et cas dégradés, portail de revue, "
+        "évaluation). La même application se lance en local avec <code>python tasks.py demo</code>. "
+        f"Code source : <b>https://{REPO_URL}</b>.</p>"
     )
 
 
@@ -1070,6 +1076,24 @@ def _draw_running_head(page: pymupdf.Page, number: int, total: int) -> None:
     page.insert_text((MARGIN_X, h - 28), "Défi Data & AI · décembre 2026", fontsize=small, color=MUTED)
 
 
+def _link_urls(doc: pymupdf.Document) -> None:
+    """Make every printed demo and repository address clickable."""
+    repo_start = "https://" + REPO_URL.split("/", 1)[0] + "/" + REPO_URL.split("/")[1] + "/"
+    for page in doc:
+        linked: list[pymupdf.Rect] = []
+        # Longest form first; a wrapped repository address is linked on its first line.
+        for text, url in (
+            (f"https://{DEMO_URL}", DEMO_URL),
+            (DEMO_URL, DEMO_URL),
+            (f"https://{REPO_URL}", REPO_URL),
+            (repo_start, REPO_URL),
+        ):
+            for rect in page.search_for(text):
+                if not any(rect.intersects(done) for done in linked):
+                    page.insert_link({"kind": pymupdf.LINK_URI, "from": rect, "uri": f"https://{url}"})
+                    linked.append(rect)
+
+
 def render(html_text: str, out: Path = OUT_PDF) -> Path:
     """Render the HTML to an A4 PDF with page numbers.
 
@@ -1116,6 +1140,7 @@ def render(html_text: str, out: Path = OUT_PDF) -> Path:
         if i > 1:
             _draw_running_head(page, i, total)
     doc.set_toc([[1, title, page + front + 1] for title, page in headings])
+    _link_urls(doc)
     doc.set_metadata(
         {
             "title": "VeriClaim - Rapport technique - TwinNeurons",
