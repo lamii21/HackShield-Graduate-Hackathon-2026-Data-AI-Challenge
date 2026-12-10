@@ -22,6 +22,8 @@ Le système reçoit un dossier, analyse trois modalités (formulaire, devis, pho
 
 > **Pannes simulées** (test final, code gelé) : en coupant l'agent formulaire, l'agent devis ou l'agent photos, aucun des 300 dossiers n'est décidé automatiquement et **aucun n'est payé à tort** ; tous partent en revue ([results/faults-final.md](results/faults-final.md), `python tasks.py faults`).
 
+> **Tests d'attaque** (31 dossiers piégés dérivés des cas officiels : texte injecté, montants absurdes, dates impossibles, hors périmètre, pièces jointes manquantes ou réutilisées, dossiers mal formés) : 28 / 31 contrôles réussis, aucun dossier piégé payé avec un mauvais montant. Trois défauts sont rapportés tels quels, sans correction puisque le code est gelé : un montant déclaré négatif accepté (le paiement vient du devis), un bloc « incident » mal formé qui fait planter l'entrée au lieu d'être rejeté, et une injection qui fait passer un dossier suspect de la revue fraude à la revue humaine ([results/attacks.md](results/attacks.md), `python tasks.py attacks`).
+
 ## Démarrage rapide
 
 Prérequis : **Python 3.12 ou 3.13** (3.12 est le minimum imposé par numpy 2.5 ; les deux versions sont testées par l'intégration continue, sous Linux et Windows, `.github/workflows/ci.yml`). Dépendances directes épinglées dans `requirements.txt` ; verrouillage complet, dépendances indirectes comprises, dans `requirements-lock.txt` (`pip install -r requirements-lock.txt` pour reconstruire exactement notre environnement).

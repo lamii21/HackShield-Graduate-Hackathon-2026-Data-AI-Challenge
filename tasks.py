@@ -94,6 +94,11 @@ def faults() -> None:
     _run(PY, "-m", "vericlaim.eval.faults")
 
 
+def attacks() -> None:
+    """Adversarial claims derived from the official cases -> results/attacks.md."""
+    _run(PY, "-m", "vericlaim.eval.attacks")
+
+
 def docs() -> None:
     """Render docs/ (model card) and report/sections/ from results/ (also run by eval)."""
     _run(PY, "-m", "vericlaim.eval.render")
@@ -145,6 +150,7 @@ TASKS: dict[str, Callable[[], None]] = {
     "docs": docs,
     "freeze": freeze,
     "faults": faults,
+    "attacks": attacks,
     "test": test,
     "lint": lint,
     "format": fmt,

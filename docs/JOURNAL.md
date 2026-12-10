@@ -327,3 +327,14 @@ Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une
 **Pourquoi** : la règle « jamais de décision automatique après une erreur » était testée sur des cas unitaires, pas mesurée à l'échelle du test final.
 
 **Bloquants** : aucun.
+
+## Jeu. 10 déc., 22:15 — tests d'attaque sur les cas officiels
+
+**Fait** : `python -m vericlaim.eval.attacks` (`python tasks.py attacks`) passe 31 dossiers piégés, dérivés des 4 cas officiels, dans le pipeline gelé : texte injecté dans la description, dans le devis ou en faux champs de décision ; montants négatif, énorme, en texte, nul ou incohérent ; dates futures, impossibles, avant contrat ou absentes ; sinistres hors périmètre ; pièces jointes absentes, système, réutilisées ou vides ; dossiers mal formés. Contrôle : le dossier légitime CLM-SYN-001 reste payé.
+
+**Résultat** (`results/attacks.md`) : 28 / 31 contrôles réussis. Trois défauts, rapportés et non corrigés (gel du code) :
+- un montant déclaré négatif est accepté ; le paiement vient du devis (1550 EUR), donc le montant payé est juste, mais la validation manque ;
+- un bloc `incident` qui n'est pas un objet fait planter `intake.normalise` au lieu d'un rejet `invalid_input` (aucune décision, donc rien de payé) ;
+- une instruction injectée dans la description de CLM-SYN-003 le fait passer de la revue fraude à la revue humaine, par le repli du validateur de citations (côté sûr, mauvaise file ; même mécanisme que le cas de 17:30).
+
+**Bloquants** : aucun.
