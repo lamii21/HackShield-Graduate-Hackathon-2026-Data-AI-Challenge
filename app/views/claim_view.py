@@ -18,17 +18,21 @@ from .common import (
     clause_texts,
     remember,
     run,
+    submitted_claims,
 )
 
+ONLINE_SUFFIX = " (déclaré en ligne)"
 STATUS_ICON = {"ok": "✅", "warning": "⚠️", "error": "❌", "skipped": "⏭️"}
 
 
 def _pick() -> tuple[str, str]:
     claims = base_claims()
+    online = [f"{cid}{ONLINE_SUFFIX}" for cid in submitted_claims()]
     label = st.sidebar.selectbox(
         "Dossier",
-        list(claims),
-        help="Les 4 cas officiels, le dossier exemple et des photos réelles si le modèle VehiDE est importé.",
+        [*list(claims), *online],
+        help="Les 4 cas officiels, le dossier exemple, les dossiers déclarés en ligne pendant la session "
+        "et des photos réelles si le modèle VehiDE est importé.",
     )
     pert = st.sidebar.selectbox(
         "Cas dégradé",
@@ -190,10 +194,15 @@ def _images(raw) -> None:
 def page() -> None:
     """Render the claim view."""
     label, pert = _pick()
-    result = run(label, pert)
+    if label.endswith(ONLINE_SUFFIX):
+        entry = submitted_claims()[label.removesuffix(ONLINE_SUFFIX)]
+        result, raw = entry["result"], entry["raw"]
+        if pert != NO_PERTURBATION:
+            st.sidebar.caption("Les cas dégradés s'appliquent aux dossiers de démonstration uniquement.")
+    else:
+        result, raw = run(label, pert), base_claims()[label]
     d, store, trace = result["decision"], result["evidence_store"], result["trace"]
     remember(trace)
-    raw = base_claims()[label]
 
     st.markdown(f"### Dossier `{d.claim_id}`")
     _header(d)

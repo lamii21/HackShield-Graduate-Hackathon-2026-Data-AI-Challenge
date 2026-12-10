@@ -103,17 +103,20 @@ Des dossiers écrits à la main et étiquetés à l'aveugle complètent le banc 
 
 ## Démonstration
 
-`python tasks.py demo`, puis http://localhost:8501. Trois pages :
+`python tasks.py demo`, puis http://localhost:8501. Quatre pages, en deux espaces :
 
+- **Déclarer un sinistre** (espace assuré) : l'assuré choisit son contrat, décrit le sinistre, joint son devis et ses photos, et reçoit un accusé de réception avec un numéro de dossier. Le dossier passe aussitôt dans le même pipeline que les autres ; l'assuré voit « pris en charge » avec le montant, « non pris en charge » avec le motif, ou « en cours d'examen » (même message en revue humaine et en revue fraude : un signal n'est pas une accusation, C-04). Côté assureur, le dossier apparaît dans la page Dossier et, s'il attend un gestionnaire, dans le portail de revue. Les fichiers restent dans un dossier temporaire de la session, jamais dans `data/`.
 - **Dossier** : choix d'un des 4 cas officiels ou du dossier exemple, et d'un **cas dégradé** (devis retiré ou corrompu, pièce absente, dossier mal formé...). Affiche la décision, le routage, le score de risque, le montant éligible, chaque phrase de l'arbitre avec ses citations dépliables, les étapes du pipeline, l'EvidenceStore, les clauses retrouvées, les signaux de fraude, le projet de lettre et la trace JSON à télécharger. Avertissement visible si la confiance est faible.
 - **Portail de revue** : file des dossiers en revue humaine ou fraude ; la décision du gestionnaire (confirmer, modifier avec commentaire obligatoire, demander des pièces) est ajoutée à la trace.
-- **Évaluation** : métriques dev / test, fraude (faux positifs et négatifs), routage, erreurs par étape, recherche de clauses, figures. Lues dans `results/`, rien n'est recalculé.
+- **Évaluation** : métriques dev / test et test final (référence), fraude (faux positifs et négatifs), routage, erreurs par étape, recherche de clauses, figures. Lues dans `results/`, rien n'est recalculé.
 
 Script de démonstration en 7 minutes, avec les questions probables : [docs/DEMO.md](docs/DEMO.md).
 
 | Décision expliquée | Portail de revue | Évaluation |
 |---|---|---|
 | ![Décision d'un dossier avec ses citations](docs/img/demo-decision.png) | ![File de revue humaine](docs/img/demo-review.png) | ![Page d'évaluation](docs/img/demo-eval.png) |
+
+![Déclaration en ligne : accusé de réception, décision et courrier de l'assuré](docs/img/demo-declaration.png)
 
 **Photos réelles** : avec le modèle VehiDE (versionné) et les images de référence du carnet (locales), la page Dossier propose aussi des cas « photo réelle VehiDE », traités par le modèle VehiDE, les autres cas gardant le détecteur par défaut. `python -m vericlaim.eval.real_photos` fait passer les 20 images de test de référence (locales, jamais versionnées) dans tout le pipeline, chacune à la place de la photo du cas officiel 001, et écrit `results/vision/real-photo-demo.json` (noms de fichiers et chiffres seulement). C'est une démonstration, pas une mesure : les scores du détecteur sont dans `results/vision/vehide_metrics.json`.
 
@@ -203,7 +206,7 @@ Diagramme détaillé, états d'erreur et parties déterministes / probabilistes 
 | `src/vericlaim/review.py` | Humain dans la boucle : file de revue, décision du gestionnaire enregistrée dans la trace |
 | `src/vericlaim/pipeline.py` | Orchestrateur, parallélisme des agents, état nommé de chaque décision, trace typée par dossier |
 | `src/vericlaim/eval/` | Générateur de dossiers avec graine (`generator.py`), banc dev / test et erreurs par étape (`bench.py`), réglage sur dev (`tune.py`), figures (`plots.py`) |
-| `app/` | Démonstration Streamlit : vue dossier (avec cas dégradés), portail de revue, tableau de bord d'évaluation |
+| `app/` | Démonstration Streamlit : déclaration en ligne de l'assuré, vue dossier (avec cas dégradés), portail de revue, tableau de bord d'évaluation |
 | `tasks.py` | Lanceur de tâches multiplateforme (`python tasks.py help`) ; le `Makefile` lui transmet ses cibles |
 
 États d'erreur gérés : `invalid_input`, `low_quality`, `extraction_failed`, `citation_invalid`, `needs_human_review`. Le pipeline va toujours jusqu'au bout et produit une trace (`results/traces/`).
