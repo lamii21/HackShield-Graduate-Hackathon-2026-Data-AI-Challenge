@@ -1,0 +1,76 @@
+{
+  "protocol": {
+    "split": "final",
+    "seed": 20261209,
+    "n": 300,
+    "frozen_commit": "7e84fc75ce1a45b4bbefb8463ea269081d5b4db6",
+    "faults": [
+      "none",
+      "form_agent",
+      "document_agent",
+      "image_agent"
+    ],
+    "injection": "the agent function is replaced by one that raises; pipeline._run_agent turns it into extraction_failed; no rule, threshold or agent code is changed"
+  },
+  "reference_check": {
+    "differences": []
+  },
+  "runs": {
+    "none": {
+      "n": 300,
+      "outcome_accuracy": 0.9333,
+      "routes": {
+        "automatic": 132,
+        "human_review": 122,
+        "fraud_review": 46
+      },
+      "automatic_decisions": 132,
+      "automatic_precision": 0.9924,
+      "wrong_automatic_decisions": [
+        "CLM-GEN-FINAL-0160"
+      ],
+      "unsafe_automatic_payments": [
+        "CLM-GEN-FINAL-0160"
+      ]
+    },
+    "form_agent": {
+      "n": 300,
+      "outcome_accuracy": 0.3233,
+      "routes": {
+        "automatic": 0,
+        "human_review": 300,
+        "fraud_review": 0
+      },
+      "automatic_decisions": 0,
+      "automatic_precision": null,
+      "wrong_automatic_decisions": [],
+      "unsafe_automatic_payments": []
+    },
+    "document_agent": {
+      "n": 300,
+      "outcome_accuracy": 0.3333,
+      "routes": {
+        "automatic": 0,
+        "human_review": 300,
+        "fraud_review": 0
+      },
+      "automatic_decisions": 0,
+      "automatic_precision": null,
+      "wrong_automatic_decisions": [],
+      "unsafe_automatic_payments": []
+    },
+    "image_agent": {
+      "n": 300,
+      "outcome_accuracy": 0.3333,
+      "routes": {
+        "automatic": 0,
+        "human_review": 300,
+        "fraud_review": 0
+      },
+      "automatic_decisions": 0,
+      "automatic_precision": null,
+      "wrong_automatic_decisions": [],
+      "unsafe_automatic_payments": []
+    }
+  }
+}

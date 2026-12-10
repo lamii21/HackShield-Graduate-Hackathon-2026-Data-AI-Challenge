@@ -20,6 +20,8 @@ Le système reçoit un dossier, analyse trois modalités (formulaire, devis, pho
 > - **Cas étiquetés à la main** : accord faible entre nos deux annotations (κ décision -0,12, 8 dossiers), rapporté tel quel ([D-11](docs/DECISIONS.md)).
 <!-- results:end -->
 
+> **Pannes simulées** (test final, code gelé) : en coupant l'agent formulaire, l'agent devis ou l'agent photos, aucun des 300 dossiers n'est décidé automatiquement et **aucun n'est payé à tort** ; tous partent en revue ([results/faults-final.md](results/faults-final.md), `python tasks.py faults`).
+
 ## Démarrage rapide
 
 Prérequis : **Python 3.12 ou 3.13** (3.12 est le minimum imposé par numpy 2.5 ; les deux versions sont testées par l'intégration continue, sous Linux et Windows, `.github/workflows/ci.yml`). Dépendances directes épinglées dans `requirements.txt` ; verrouillage complet, dépendances indirectes comprises, dans `requirements-lock.txt` (`pip install -r requirements-lock.txt` pour reconstruire exactement notre environnement).

@@ -673,6 +673,59 @@ def s_results(m: dict | None, off: list | None, pert: list | None) -> str:
     return out
 
 
+FAULT_LABELS = {
+    "none": "Aucune panne (référence)",
+    "form_agent": "Agent formulaire en panne",
+    "document_agent": "Agent devis en panne",
+    "image_agent": "Agent photos en panne",
+}
+
+
+def s_faults(faults: dict | None) -> str:
+    """Fault injection on the frozen final split (results/faults-final.json)."""
+    if not faults:
+        return ""
+    p, runs = faults["protocol"], faults["runs"]
+    rows = [
+        [
+            FAULT_LABELS.get(f, f),
+            pct(runs[f]["outcome_accuracy"]),
+            runs[f]["automatic_decisions"],
+            pct(runs[f]["automatic_precision"]),
+            len(runs[f]["unsafe_automatic_payments"]),
+        ]
+        for f in p["faults"]
+        if f in runs
+    ]
+    identical = not faults["reference_check"]["differences"]
+    return (
+        "<h3>Pannes simulées sur le test final gelé</h3>"
+        f"<p>Les {p['n']} dossiers du test final (graine {p['seed']}) sont rejoués avec le code gelé, "
+        "en coupant un agent à la fois : sa fonction est remplacée par une fonction qui lève une exception, "
+        "que le pipeline transforme en état <code>extraction_failed</code>. Aucune règle ni aucun seuil n'est "
+        "modifié. Mesure faite après le gel, sur le même code"
+        + (", dont la ligne sans panne reproduit le test final dossier par dossier." if identical else ".")
+        + "</p>"
+        + table(
+            [
+                "Panne",
+                "Dossiers corrects",
+                "Décisions automatiques",
+                "Précision des automatiques",
+                "Payés à tort",
+            ],
+            rows,
+        )
+        + "<p>Quand un agent est en panne, aucun dossier n'est décidé automatiquement : tous partent en revue. "
+        "La part de dossiers corrects baisse donc volontairement (seuls les dossiers qui devaient de toute façon "
+        "aller en revue restent justes), mais <b>aucun dossier n'est payé automatiquement à tort</b>. Le seul "
+        "paiement à tort de la ligne de référence est le montant gonflé sous le seuil (CLM-GEN-FINAL-0160), "
+        "analysé dans la section sur la détection de fraude. "
+        "Script : <code>python -m vericlaim.eval.faults</code> ; détail dans "
+        "<code>results/faults-final.md</code>.</p>"
+    )
+
+
 def s_examples(m: dict | None, example: dict | None) -> str:
     out = "<h2>9. Exemples : prédictions correctes, erreurs, faux positifs</h2>"
     if example:
@@ -925,7 +978,7 @@ def build_html() -> str:
         s_modifications(),
         section("05-protocole-evaluation", s_protocol(m, tests))
         + f"<p>Tests automatisés : <b>{esc(tests)}</b> tests pytest.</p>",
-        s_results(m, off, pert),
+        s_results(m, off, pert) + s_faults(load("faults-final.json")),
         s_examples(m, example),
         section("04-performance-fraude", s_fraud(m, tun)),
         s_review_rate(m, agree),

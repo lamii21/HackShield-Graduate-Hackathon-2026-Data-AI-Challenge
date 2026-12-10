@@ -89,6 +89,11 @@ def freeze(*args: str) -> None:
     _run(PY, "-m", "vericlaim.eval.freeze", *args)
 
 
+def faults() -> None:
+    """Fault injection on the frozen final split, one agent down at a time -> results/faults-final.md."""
+    _run(PY, "-m", "vericlaim.eval.faults")
+
+
 def docs() -> None:
     """Render docs/ (model card) and report/sections/ from results/ (also run by eval)."""
     _run(PY, "-m", "vericlaim.eval.render")
@@ -139,6 +144,7 @@ TASKS: dict[str, Callable[[], None]] = {
     "errors": errors,
     "docs": docs,
     "freeze": freeze,
+    "faults": faults,
     "test": test,
     "lint": lint,
     "format": fmt,

@@ -317,3 +317,13 @@ Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une
 **Contenu du rapport** : texte et chiffres inchangés (comparaison mot à mot avec la version précédente) ; seuls la date, le commit et le nombre de tests sont régénérés.
 
 **Bloquants** : aucun.
+
+## Jeu. 10 déc., 21:45 — pannes simulées sur le test final gelé
+
+**Fait** : `python -m vericlaim.eval.faults` (`python tasks.py faults`) rejoue les 300 dossiers du test final avec le code gelé, en coupant un agent à la fois (formulaire, devis, photos) : la fonction de l'agent est remplacée par une fonction qui lève une exception, que le pipeline transforme en `extraction_failed`. Aucune règle, aucun seuil, aucun agent n'est modifié.
+
+**Résultat** (`results/faults-final.md`) : la ligne sans panne reproduit le test final dossier par dossier (300 décisions et routages identiques) ; avec un agent en panne, 0 décision automatique et 0 paiement automatique à tort, tous les dossiers partent en revue. Ajouté au rapport (section des résultats) et au README.
+
+**Pourquoi** : la règle « jamais de décision automatique après une erreur » était testée sur des cas unitaires, pas mesurée à l'échelle du test final.
+
+**Bloquants** : aucun.
