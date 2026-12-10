@@ -2,6 +2,8 @@
 
 [![Intégration continue](https://github.com/lamii21/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/workflows/ci.yml/badge.svg?branch=BRANCH_TwinNeurons)](https://github.com/lamii21/HackShield-Graduate-Hackathon-2026-Data-AI-Challenge/actions/workflows/ci.yml?query=branch%3ABRANCH_TwinNeurons)
 
+**Démo en ligne** : https://vericlaim-twinneurons.streamlit.app (rien à installer ; voir [Démonstration](#démonstration)).
+
 Prototype d'arbitrage de sinistres automobiles **explicable et traçable** (HackShield Graduate Hackathon 2026, défi Data & AI).
 Le système reçoit un dossier, analyse trois modalités (formulaire, devis, photos), écrit des preuves structurées dans un **EvidenceStore**, recherche les clauses du contrat, calcule un **score de risque de fraude explicable** et décide : **couvert**, **non couvert** ou **revue humaine / revue fraude**. Chaque affirmation de la décision cite un `evidence_id` ou une clause existante, vérifiée automatiquement.
 
