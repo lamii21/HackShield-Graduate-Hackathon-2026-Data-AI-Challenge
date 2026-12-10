@@ -40,7 +40,7 @@ Aucun téléchargement n'est nécessaire pour la démo : l'agent image utilise u
 
 Les tests et la démo n'en ont pas besoin. Le modèle exporté est versionné une seule fois : `models/vehide-yolo.onnx`, empreinte SHA-256 et résultats dans la [fiche modèle](docs/MODEL_CARD.md).
 
-**Licences** : le fichier `models/vehide-yolo.onnx` est une œuvre dérivée des poids YOLO11 d'Ultralytics et est distribué sous **AGPL-3.0** ; les données d'entraînement VehiDE sont sous Apache-2.0 (attribution dans la fiche modèle). Le reste du dépôt garde sa propre licence.
+**Licences** : le fichier `models/vehide-yolo.onnx` est une œuvre dérivée des poids YOLO11 d'Ultralytics et est distribué sous **AGPL-3.0** ; les données d'entraînement VehiDE sont sous Apache-2.0 (attribution dans la fiche modèle). Le code de l'équipe est sous licence MIT ([LICENSE](LICENSE)) ; les fichiers et données fournis par les organisateurs gardent leurs propres conditions.
 
 Le détecteur de dommages est entraîné sur [VehiDE](https://www.kaggle.com/datasets/hendrichscullen/vehide-dataset-automatic-vehicle-damage-detection) (13 945 photos, licence Apache 2.0). Les images, le jeton Kaggle et les poids `.pt` restent hors du dépôt.
 
@@ -109,11 +109,9 @@ Des dossiers écrits à la main et étiquetés à l'aveugle complètent le banc 
 
 Script de démonstration en 7 minutes, avec les questions probables : [docs/DEMO.md](docs/DEMO.md).
 
-<!-- Captures d'écran : retirer ce commentaire une fois docs/img/demo-decision.png, demo-review.png et demo-eval.png ajoutées.
 | Décision expliquée | Portail de revue | Évaluation |
 |---|---|---|
 | ![Décision d'un dossier avec ses citations](docs/img/demo-decision.png) | ![File de revue humaine](docs/img/demo-review.png) | ![Page d'évaluation](docs/img/demo-eval.png) |
--->
 
 **Photos réelles** : avec le modèle VehiDE (versionné) et les images de référence du carnet (locales), la page Dossier propose aussi des cas « photo réelle VehiDE », traités par le modèle VehiDE, les autres cas gardant le détecteur par défaut. `python -m vericlaim.eval.real_photos` fait passer les 20 images de test de référence (locales, jamais versionnées) dans tout le pipeline, chacune à la place de la photo du cas officiel 001, et écrit `results/vision/real-photo-demo.json` (noms de fichiers et chiffres seulement). C'est une démonstration, pas une mesure : les scores du détecteur sont dans `results/vision/vehide_metrics.json`.
 
