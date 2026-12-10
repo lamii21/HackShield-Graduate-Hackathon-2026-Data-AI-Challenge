@@ -61,6 +61,15 @@ D'où viennent ces chiffres (banc d'évaluation, D-10) : un générateur avec gr
 
 Message : *le test contient des types de perturbations jamais vus pendant le développement ; aucun seuil n'a été réglé sur le test.*
 
+## 6. Option : déclaration en ligne (45 s)
+
+Page **Déclarer un sinistre** (espace assuré). Message : *la même chaîne sert le gestionnaire et l'assuré ; la déclaration devient numérique de bout en bout.*
+
+- Choisir le contrat `POL-SYN-AUTO-001`, type « Collision ou accrochage », date du 17/11/2026, circonstances « Lateral impact while parking. », montant 1850 EUR ; joindre `data/sample-claim/repair-estimate.txt` et `data/sample-claim/damage-left-side.svg` ; cocher la certification ; envoyer.
+- Accusé de réception : numéro `CLM-WEB-...`, frise d'avancement, « Sinistre pris en charge », montant éligible 1550 EUR, courrier. Ce sont les faits du cas officiel 001 : même décision.
+- Sans pièce jointe, le même formulaire donne « Dossier en cours d'examen ». L'assuré ne lit jamais « fraude », même quand le dossier part en revue fraude (C-04).
+- Espace assureur : le dossier apparaît dans **Dossier** (« déclaré en ligne ») et, s'il attend un gestionnaire, dans le **Portail de revue**.
+
 ## Questions probables
 
 | Question | Réponse courte | Où le montrer |

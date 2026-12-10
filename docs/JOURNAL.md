@@ -290,3 +290,18 @@ Même règle dans le convertisseur local (`vision/vehide.py`). Vérifié par une
 **Après le gel** : aucune règle, aucun seuil ni aucun code mesuré par le banc n'a changé. Les modifications suivantes ne touchent que la documentation, le rendu et les diapositives.
 
 **Bloquants** : aucun.
+
+## Jeu. 10 déc., 18:30 — déclaration en ligne, thème de la démo (Saadblkk)
+
+**Fait** :
+- page **Déclarer un sinistre** (espace assuré) : contrat, circonstances, montant, devis et photos, certification ; contrôles du formulaire (date future, description trop courte, formats, 10 Mo par fichier, 6 photos) ; fichiers enregistrés sous des noms choisis par le serveur, dans un dossier temporaire. Le dossier passe dans le pipeline sans modification ; l'assuré lit « pris en charge », « non pris en charge » ou « en cours d'examen », jamais « fraude ». Le dossier rejoint la page Dossier et le portail de revue ;
+- thème de l'application : bandeau, logo, navigation en deux espaces (assuré, assureur), cartes ; `.streamlit/config.toml` ;
+- la barre latérale et la page Évaluation affichent le test final (référence) à côté des splits dev et test ;
+- 18 tests (`tests/test_submission.py`) : contrôles, noms de fichiers sûrs, déclaration en ligne du cas 001 (même décision : couvert, automatique, 1550 EUR), panne mécanique, dossier sans pièce, message identique en revue humaine et en revue fraude, page du formulaire, dossier visible côté assureur.
+
+**Code mesuré par le banc** : inchangé (`src/vericlaim/` n'est pas modifié). La page ne fait qu'appeler `pipeline.process`.
+
+**Observé, non corrigé (gel)** : un dossier qui cumule un devis antérieur au sinistre et une photo déjà fournie pour un autre dossier (cas 001 re-déclaré à une autre date) part en revue humaine par le repli R0 au lieu de la revue fraude : la phrase de revue fraude cite la preuve « photo déjà fournie » sans reprendre sa valeur précise, et le validateur de niveau 3 la rejette deux fois. L'échec est sûr (aucune décision automatique, l'assuré lit le même message), mais l'étiquette « fraude » est perdue pour le gestionnaire. Sur le test final, aucune sortie n'a été rejetée (`rejected_attempts` = 0) : la combinaison n'y apparaît pas.
+
+**Bloquants** : aucun.
+

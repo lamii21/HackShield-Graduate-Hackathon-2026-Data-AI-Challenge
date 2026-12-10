@@ -29,16 +29,26 @@ def _fmt(v, kind: str) -> str:
     return f"{v:.1%}" if kind == "pct" else f"{v:g}"
 
 
+SPLIT_NAMES = {
+    "official_cases": "cas officiels",
+    "dev": "dev",
+    "test": "test (vu en dév.)",
+    "final_test": "test final (référence)",
+}
+
+
 def _headline(m: dict) -> None:
-    splits = [s for s in ("official_cases", "dev", "test") if s in m]
+    splits = [s for s in SPLIT_NAMES if s in m]
     rows = []
     for key, label, kind in HEADLINE:
-        rows.append({"métrique": label, **{s: _fmt(m[s].get(key), kind) for s in splits}})
-    rows.append({"métrique": "Nombre de dossiers", **{s: str(m[s].get("n", "-")) for s in splits}})
+        rows.append({"métrique": label, **{SPLIT_NAMES[s]: _fmt(m[s].get(key), kind) for s in splits}})
+    rows.append(
+        {"métrique": "Nombre de dossiers", **{SPLIT_NAMES[s]: str(m[s].get("n", "-")) for s in splits}}
+    )
     st.dataframe(rows, hide_index=True, width="stretch")
 
 
-def _fraud(t: dict) -> None:
+def _fraud(t: dict, split: str) -> None:
     det = t.get("fraud_review_detection", {})
     c = st.columns(4)
     c[0].metric("Précision revue fraude", _fmt(det.get("precision"), "num"))
@@ -48,7 +58,7 @@ def _fraud(t: dict) -> None:
     for name, key in (("Faux négatifs", "fraud_false_negatives"), ("Faux positifs", "fraud_false_positives")):
         rows = t.get(key) or []
         if rows:
-            st.markdown(f"**{name} (test)**")
+            st.markdown(f"**{name} ({split})**")
             st.dataframe(
                 [
                     {
@@ -69,19 +79,20 @@ def _fraud(t: dict) -> None:
             )
 
 
-def _confusion(t: dict) -> None:
+def _confusion(t: dict, split: str) -> None:
     conf = t.get("route_confusion") or {}
     if conf:
-        st.markdown("**Routage : attendu (lignes) × obtenu (colonnes), split test**")
+        st.markdown(f"**Routage : attendu (lignes) × obtenu (colonnes), {split}**")
         st.dataframe([{"attendu": k, **v} for k, v in conf.items()], hide_index=True, width="stretch")
     errs = t.get("errors_by_stage") or {}
     if errs:
-        st.markdown("**Erreurs attribuées à la première étape en échec (test)**")
+        st.markdown(f"**Erreurs attribuées à la première étape en échec ({split})**")
         st.dataframe([{"étape": k, "erreurs": v} for k, v in errs.items()], hide_index=True, width="stretch")
     by_p = t.get("by_perturbation") or {}
     if by_p:
-        st.markdown("**Exactitude par perturbation (test)**")
+        st.markdown(f"**Exactitude par perturbation ({split})**")
         held = set((load_json("metrics.json") or {}).get("protocol", {}).get("held_out_perturbations", []))
+        held |= set((load_json("metrics-final.json") or {}).get("protocol", {}).get("held_out_types", []))
         st.dataframe(
             [
                 {
@@ -118,12 +129,21 @@ def page() -> None:
         st.warning("`results/metrics.json` absent : lancer `python tasks.py eval`.")
         return
     st.caption(m.get("note", ""))
+    final = (load_json("metrics-final.json") or {}).get("final_test")
+    if final:
+        m = {**m, "final_test": final}
+        st.caption(
+            "« test final (référence) » : split tiré une seule fois au gel du code, avec une graine jamais "
+            "utilisée (D-16). Les onglets ci-dessous le détaillent."
+        )
     _headline(m)
+    key = "final_test" if final else "test"
+    detail = m.get(key, {})
     tabs = st.tabs(["Fraude", "Routage et erreurs", "Recherche de clauses", "Figures"])
     with tabs[0]:
-        _fraud(m.get("test", {}))
+        _fraud(detail, SPLIT_NAMES[key])
     with tabs[1]:
-        _confusion(m.get("test", {}))
+        _confusion(detail, SPLIT_NAMES[key])
     with tabs[2]:
         _retrieval()
     with tabs[3]:
